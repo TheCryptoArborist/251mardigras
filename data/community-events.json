@@ -847,5 +847,24 @@
     "ticketLabel": "Toomey’s website",
     "eventArtworkUrl": "/images/event-flyers/toomeys-black-friday-2026.webp",
     "organizationLogoUrl": "/images/food-stops/toomeys-mardi-gras.png"
+  },
+  {
+    "id": "mardi-gras-5k-prediction-run-2027",
+    "slug": "mardi-gras-5k-prediction-run-2027",
+    "status": "approved",
+    "title": "Mardi Gras 5K Prediction Run",
+    "organization": "Fleet Feet Mobile-Pensacola",
+    "eventType": "Celebration",
+    "startDateTime": "2027-02-07T08:00:00-06:00",
+    "endDateTime": "2027-02-07T10:00:00-06:00",
+    "venueName": "Downtown Mobile (across from The Ice Box)",
+    "venueAddress": "199 S. Broad Street",
+    "cityStateZip": "Mobile, AL 36602",
+    "description": "Kick off Joe Cain Day with the inaugural Mardi Gras 5K Prediction Run. Runners and walkers can compete by predicting their finish time; the closest prediction wins that category, and timing devices are not permitted for the prediction award. The chip-timed race features costume contests, a team bead toss, finisher medals and event shirts. Awards begin at 9:45 AM at the post-race celebration at Oyster City Brewing Company, 600 Government Street. Packet pickup is February 1–6, 10 AM–6 PM at Fleet Feet Mobile, 3972 Airport Boulevard, or race morning from 6–7:30 AM at the race site. See official registration for current prices and eligibility.",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=199%20S.%20Broad%20Street%2C%20Mobile%2C%20AL%2036602",
+    "ticketUrl": "https://runsignup.com/Race/Info/AL/Mobile/MardiGras5kRacePrediction",
+    "ticketLabel": "Register on RunSignup",
+    "cost": "Paid registration; standard 5K $35 + fees, scheduled to increase to $40 + fees December 1, 2026; under 16 $12 + fees; non-running celebration $25 + fees. See registration for current pricing.",
+    "audience": "All-Ages"
   }
 ]
