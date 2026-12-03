@@ -904,5 +904,25 @@
     "description": "The Panini Senior Bowl presents a free downtown street party concert headlined by New Orleans rock band The Revivalists. The band returns after headlining the inaugural 2019 street party. The concert follows the Senior Bowl Player Parade. Check the organizer's official event page for updates.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mardi+Gras+Park+109+Government+Street+Mobile+AL",
     "ticketUrl": "https://www.seniorbowl.com/concert/"
+  },
+  {
+    "id": "queens-with-dreams-enchanted-queens-ball-2027",
+    "slug": "queens-with-dreams-enchanted-queens-ball-2027",
+    "status": "approved",
+    "title": "13th Annual Queens with Dreams Ball — Enchanted Queens",
+    "organization": "Queens with Dreams",
+    "eventType": "Ball",
+    "carnivalSeason": 2027,
+    "startDateTime": "2027-01-09T18:00:00-06:00",
+    "endDateTime": "2027-01-09T23:59:00-06:00",
+    "endTimeUnconfirmed": true,
+    "dateLabel": "Sat, Jan 9, 2027 • Doors open at 6:00 PM CT; close at 7:00 PM and reopen after tableau",
+    "venueName": "The Grounds",
+    "venueAddress": "1035 Cody Road North",
+    "cityStateZip": "Mobile, AL 36608",
+    "description": "Queens with Dreams presents its 13th annual ball, Enchanted Queens, celebrating friendship, creativity, service and sisterhood with fairytale-inspired tables and immersive royal décor. Doors open at 6 PM and close promptly at 7 PM, reopening immediately following the tableau. Two bands perform on two stages, with an open bar included, catering by Naman’s Catering and photo experiences by Magic Memories Photobooth. Tickets are available exclusively through Queens with Dreams members. Ticket price, event end time, dress code and guest eligibility were not specified in the supplied invitation.",
+    "cost": "Tickets available exclusively through Queens with Dreams members; price not announced",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Grounds%201035%20Cody%20Road%20North%20Mobile%2C%20AL%2036608",
+    "eventArtworkUrl": "https://www.jotform.com/uploads/PeterToler/form_files/IMG_0362-6b11654e0ceb10.81782362.jpeg"
   }
 ]
