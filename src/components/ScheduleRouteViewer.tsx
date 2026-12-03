@@ -421,21 +421,6 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
           </div>
         </section>
 
-        <section className="rounded-[1.35rem] border border-parade-gold/45 bg-parade-goldSoft p-5 text-amber-950 shadow-civic">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-purple">Planning note</p>
-          <h2 className="mt-2 text-2xl font-black text-parade-ink">Verify before you roll downtown</h2>
-          <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
-            MG251 is not the official parade authority. This page reformats the official City schedule and includes separately identified organizer-confirmed special parades for easier browsing. Parade dates, start times, routes, road closures, parking rules, towing, and public-safety guidance can change.
-          </p>
-          <a
-            href={schedule.source.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-parade-purple px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-parade-purpleDark sm:w-auto"
-          >
-            Check official City source <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </section>
       </div>
 
       {selectedRoute ? <RouteMapDialog key={selectedRoute.name} route={selectedRoute} schedule={schedule} onClose={closeRouteMap} /> : null}
