@@ -9,7 +9,7 @@
   "displayDateRange": "January 22 – February 9, 2027",
   "mardiGrasDay": "February 9, 2027",
   "defaultRouteNote": "The official source notes that downtown Mobile parades roll on Route A unless otherwise noted.",
-  "scheduleStatus": "Official source posted; MG251 transcription for visitor planning.",
+  "scheduleStatus": "City of Mobile schedule with separately identified organizer-confirmed special parade.",
   "days": [
     {
       "date": "2027-01-22",
@@ -69,6 +69,15 @@
       "date": "2027-01-29",
       "label": "Friday, January 29",
       "parades": [
+        {
+          "id": "senior-bowl-player-parade-2027",
+          "time": "6:00 PM",
+          "name": "Senior Bowl Mardi Gras Player Parade",
+          "route": "Shortened Route A",
+          "routeNote": "Organizer-confirmed special parade: starts near the Renaissance hotel on Royal Street, then west on St. Francis Street past Bienville Square. Complete shortened route pending; not the full Route A loop.",
+          "sourceUrl": "https://www.seniorbowl.com/mardi-gras-player-parade/",
+          "endTime": "7:00 PM"
+        },
         {
           "id": "order-of-inca-2027",
           "time": "6:30 PM",

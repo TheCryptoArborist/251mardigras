@@ -866,5 +866,43 @@
     "ticketLabel": "Register on RunSignup",
     "cost": "Paid registration; standard 5K $35 + fees, scheduled to increase to $40 + fees December 1, 2026; under 16 $12 + fees; non-running celebration $25 + fees. See registration for current pricing.",
     "audience": "All-Ages"
+  },
+  {
+    "status": "approved",
+    "organization": "Panini Senior Bowl",
+    "cityStateZip": "Mobile, AL 36602",
+    "cost": "Free admission",
+    "audience": "All-Ages",
+    "ticketLabel": "Official event information",
+    "id": "senior-bowl-player-parade-2027",
+    "slug": "senior-bowl-player-parade-2027",
+    "title": "Senior Bowl Mardi Gras Player Parade",
+    "eventType": "Celebration / Parade",
+    "startDateTime": "2027-01-29T18:00:00-06:00",
+    "endDateTime": "2027-01-29T19:00:00-06:00",
+    "venueName": "Downtown Mobile — shortened Route A",
+    "venueAddress": "Renaissance Riverview Plaza Hotel, Royal Street side",
+    "description": "The Panini Senior Bowl hosts its free annual Player Parade with football players, Mardi Gras floats, beads, college mascots and the New Orleans Saints Cheer Krewe. The organizer says the parade begins on Royal Street near the Renaissance hotel and proceeds west on St. Francis Street past Bienville Square, ahead of the Order of Inca parade. The complete shortened route is not yet confirmed; use the official event page for updates. The organizer's published event window is 6–7 PM Central.",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Renaissance+Riverview+Plaza+Hotel+Mobile+AL",
+    "ticketUrl": "https://www.seniorbowl.com/mardi-gras-player-parade/"
+  },
+  {
+    "status": "approved",
+    "organization": "Panini Senior Bowl",
+    "cityStateZip": "Mobile, AL 36602",
+    "cost": "Free admission",
+    "audience": "All-Ages",
+    "ticketLabel": "Official event information",
+    "id": "senior-bowl-friday-night-street-party-2027",
+    "slug": "senior-bowl-friday-night-street-party-2027",
+    "title": "Senior Bowl Friday Night Street Party — The Revivalists",
+    "eventType": "Celebration",
+    "startDateTime": "2027-01-29T19:30:00-06:00",
+    "endDateTime": "2027-01-29T21:00:00-06:00",
+    "venueName": "Mardi Gras Park",
+    "venueAddress": "109 Government Street",
+    "description": "The Panini Senior Bowl presents a free downtown street party concert headlined by New Orleans rock band The Revivalists. The band returns after headlining the inaugural 2019 street party. The concert follows the Senior Bowl Player Parade. Check the organizer's official event page for updates.",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mardi+Gras+Park+109+Government+Street+Mobile+AL",
+    "ticketUrl": "https://www.seniorbowl.com/concert/"
   }
 ]
