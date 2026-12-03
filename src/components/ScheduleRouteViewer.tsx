@@ -16,6 +16,8 @@ export type ParadeEntry = {
   name: string;
   route: string;
   routeNote?: string;
+  sourceUrl?: string;
+  endTime?: string;
 };
 
 export type ParadeDay = {
@@ -347,11 +349,14 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
                               {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
                             </div>
                             {parade.routeNote ? (
-                              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">Route exception listed by official schedule</p>
+                              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">{parade.sourceUrl ? parade.routeNote : "Route exception listed by official schedule"}</p>
                             ) : null}
                           </div>
 
                           <div className="flex flex-wrap gap-2 md:justify-end">
+                            {parade.sourceUrl ? (
+                              <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
+                            ) : (
                             <button
                               type="button"
                               onClick={() => openRouteMap(parade.route)}
@@ -359,6 +364,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
                             >
                               {parade.route} map <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => shareParade(parade, day)}
@@ -419,7 +425,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
           <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-purple">Planning note</p>
           <h2 className="mt-2 text-2xl font-black text-parade-ink">Verify before you roll downtown</h2>
           <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
-            MG251 is not the official parade authority. This page reformats the official schedule for easier browsing. Parade dates, start times, routes, road closures, parking rules, towing, and public-safety guidance can change.
+            MG251 is not the official parade authority. This page reformats the official City schedule and includes separately identified organizer-confirmed special parades for easier browsing. Parade dates, start times, routes, road closures, parking rules, towing, and public-safety guidance can change.
           </p>
           <a
             href={schedule.source.url}
@@ -506,9 +512,13 @@ function FeaturedParadePanel({
           <a href={`#${entry.id}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ffd45a] px-4 py-2.5 text-sm font-black text-[#3b075f] shadow-md transition hover:-translate-y-0.5 hover:bg-[#ffe584]">
             View listing <ChevronDown className="h-4 w-4" aria-hidden="true" />
           </a>
+          {entry.sourceUrl ? (
+            <a href={entry.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#fff2b5] bg-[#fffaf0] px-4 py-2.5 text-sm font-black text-[#4a0b70]">Organizer route info <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+          ) : (
           <button type="button" onClick={() => onMap(entry.route)} className="inline-flex items-center justify-center gap-2 rounded-full border border-[#fff2b5] bg-[#fffaf0] px-4 py-2.5 text-sm font-black text-[#4a0b70] shadow-sm transition hover:-translate-y-0.5 hover:bg-white">
             {entry.route} map <MapPinned className="h-4 w-4" aria-hidden="true" />
           </button>
+          )}
           <button type="button" onClick={() => onCalendar(entry, entry.day)} className="inline-flex items-center justify-center gap-2 rounded-full border border-[#ffd45a]/70 bg-[#2b0645]/35 px-4 py-2.5 text-sm font-black text-[#fffaf0] transition hover:-translate-y-0.5 hover:bg-[#2b0645]/55">
             Calendar <CalendarPlus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -836,12 +846,12 @@ function getParadeStatus(parade: ParadeEntry, day: ParadeDay, now: Date, current
 
 function buildGoogleCalendarUrl(parade: ParadeEntry, day: ParadeDay) {
   const start = getParadeStart(parade, day);
-  const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+  const end = parade.endTime ? getParadeStart({ ...parade, time: parade.endTime }, day) : new Date(start.getTime() + 3 * 60 * 60 * 1000);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: parade.name,
     dates: `${formatCalendarUtc(start)}/${formatCalendarUtc(end)}`,
-    details: `Mobile Mardi Gras 2027 parade. ${parade.route}. Verify schedule details before attending. ${buildParadeShareUrl(parade.id)}`,
+    details: `Mobile Mardi Gras 2027 parade. ${parade.route}. Verify schedule details before attending. ${parade.sourceUrl ?? buildParadeShareUrl(parade.id)}`,
     location: `Mobile, Alabama — ${parade.route}`
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
