@@ -243,6 +243,8 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
           </div>
         </section>
 
+        {(!currentDateKey || currentDateKey <= "2026-12-22") && !focusParadeId ? <WarmupParade /> : null}
+
         {featuredParade ? (
           <FeaturedParadePanel
             entry={featuredParade}
@@ -443,6 +445,111 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
         <span className="hidden sm:inline">Back to top</span>
       </button>
     </main>
+  );
+}
+
+const WARMUP_SOURCE = "https://68venturesbowl.com/events-2/greers-markets-cashsaversal-com-mardi-gras/";
+const WARMUP_MAP = "https://68venturesbowl.com/wp-content/uploads/2026/11/2026-Parade-Map_10.22.26-pdf.jpg";
+const WARMUP_GREERS_LOGO = "https://upload.brickinc.net/chainfiles/340/creative/201509/635787543834952931-635713022864539120-greers_logo_black.png";
+const WARMUP_BOWL_LOGO = "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit%2Ch_1200%2Cq_75%2Cw_1200/v1/crm/mobilebay/68-Ventures-Bowl-Primary-Logo_B1511365-DD00-3522-35FE8FB6EAB6F470-b1510e5cf941c9d_b1512dba-f22c-6c0b-a1f870463c3f8b1f.png";
+const WARMUP_SHARE_URL = "https://mg251.xyz/schedule#warmup-to-mardi-gras";
+const WARMUP_TITLE = "68 Ventures Bowl — Greer’s Markets Mardi Gras Parade";
+
+function WarmupParade() {
+  const [shareStatus, setShareStatus] = useState("");
+  const [showCalendar, setShowCalendar] = useState(false);
+  const calendar = new URLSearchParams({
+    action: "TEMPLATE",
+    text: WARMUP_TITLE,
+    dates: "20261223T003000Z/20261223T033000Z",
+    details: "Warmup to Mardi Gras Season. Free public parade. Three-hour planning window; actual end time not confirmed. " + WARMUP_SOURCE,
+    location: "Downtown Mobile, Alabama"
+  });
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MG251//Parade Schedule//EN", "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT", "UID:68-ventures-bowl-2026@mg251.xyz", "DTSTAMP:20261203T150000Z",
+    "DTSTART:20261223T003000Z", "DTEND:20261223T033000Z",
+    "SUMMARY:68 Ventures Bowl - Greer’s Markets Mardi Gras Parade",
+    "LOCATION:Downtown Mobile\\, Alabama",
+    "DESCRIPTION:Warmup to Mardi Gras Season. Free public parade. Three-hour planning window. " + WARMUP_SOURCE,
+    "URL:" + WARMUP_SOURCE, "END:VEVENT", "END:VCALENDAR", ""
+  ].join("\r\n");
+
+  function downloadCalendar() {
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "68-ventures-bowl-parade-2026.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function shareWarmup() {
+    const text = "Warmup to Mardi Gras Season — December 22, 2026 at 6:30 PM CT, Downtown Mobile.";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: WARMUP_TITLE, text, url: WARMUP_SHARE_URL });
+        setShareStatus("");
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text + " " + WARMUP_SHARE_URL);
+        setShareStatus("Parade link copied.");
+      } else {
+        setShareStatus("Copy the parade link below.");
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) setShareStatus("Copy the parade link below.");
+    }
+  }
+
+  return (
+    <section id="warmup-to-mardi-gras" className="scroll-mt-28 space-y-3" aria-labelledby="warmup-heading">
+      <div className="flex items-center gap-3">
+        <span className="h-0.5 flex-1 bg-parade-gold" aria-hidden="true" />
+        <h2 id="warmup-heading" className="rounded-lg bg-parade-gold px-4 py-2 text-center text-sm font-black uppercase tracking-wide text-parade-purpleDark sm:text-xl">Warmup to Mardi Gras Season</h2>
+        <span className="h-0.5 flex-1 bg-parade-gold" aria-hidden="true" />
+      </div>
+      <div className="grid gap-5 rounded-[1.55rem] border border-parade-gold bg-[#fff8e9] p-4 text-parade-purpleDark shadow-card sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="min-w-0 space-y-4">
+          <div className="flex items-center gap-4">
+            <a href={WARMUP_SOURCE} target="_blank" rel="noreferrer" aria-label="68 Ventures Bowl official parade details" className="relative block h-24 w-32 shrink-0">
+              <Image src={WARMUP_BOWL_LOGO} alt="68 Ventures Bowl primary logo" fill unoptimized sizes="128px" className="object-contain" />
+            </a>
+            <span className="h-20 w-px bg-parade-purpleDark/25" aria-hidden="true" />
+            <a href="https://www.greers.com/" target="_blank" rel="noreferrer" aria-label="Greer’s Markets official website" className="relative block h-20 w-full max-w-[14rem]">
+              <Image src={WARMUP_GREERS_LOGO} alt="Greer’s Markets official logo" fill unoptimized sizes="224px" className="object-contain" />
+            </a>
+          </div>
+          <div>
+            <p className="text-lg font-black text-parade-purple">68 Ventures Bowl</p>
+            <h3 className="mt-1 text-2xl font-black leading-tight sm:text-3xl">Greer’s Markets Mardi Gras Parade</h3>
+          </div>
+          <p className="flex items-start gap-2 font-bold"><Clock3 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Tuesday, December 22, 2026 • 6:30 PM CT</p>
+          <p className="flex items-start gap-2 font-bold"><MapPinned className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Downtown Mobile, Alabama • Free admission</p>
+          <p className="text-sm font-semibold leading-6">Mobile’s annual warmup to Carnival season, with floats from 20 mystic societies, beads and MoonPies.</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setShowCalendar((value) => !value)} aria-expanded={showCalendar} aria-controls="warmup-calendar-options" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-parade-purpleDark px-4 py-2 text-sm font-black text-white"><CalendarPlus className="h-4 w-4" aria-hidden="true" /> Add to Calendar</button>
+            <button type="button" onClick={shareWarmup} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-parade-purpleDark px-4 py-2 text-sm font-black"><Share2 className="h-4 w-4" aria-hidden="true" /> Share Parade</button>
+          </div>
+          {showCalendar ? <div id="warmup-calendar-options" className="flex flex-wrap items-center gap-3 rounded-xl border border-parade-purpleDark/25 p-3 text-sm">
+            <a className="font-bold underline" href={`https://calendar.google.com/calendar/render?${calendar.toString()}`} target="_blank" rel="noreferrer">Google Calendar</a>
+            <button type="button" onClick={downloadCalendar} className="font-bold underline">Apple / Outlook (.ics)</button>
+            <p className="w-full text-xs">Calendar uses a three-hour planning window, not an official end time.</p>
+          </div> : null}
+          <p role="status" className="text-sm font-semibold">{shareStatus}</p>
+          {shareStatus.startsWith("Copy") ? <a href={WARMUP_SHARE_URL} className="break-all text-sm underline">{WARMUP_SHARE_URL}</a> : null}
+          <a href={WARMUP_SOURCE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold underline underline-offset-2">Official parade details <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+        </div>
+        <div className="min-w-0">
+          <a href={WARMUP_MAP} target="_blank" rel="noreferrer" className="block rounded-2xl border border-parade-gold/50 bg-white p-2 shadow-civic" aria-label="Open full 2026 Bowl parade route map">
+            <div className="relative h-80 w-full sm:h-[27rem]"><Image src={WARMUP_MAP} alt="Official December 22, 2026 68 Ventures Bowl parade route map, including start and finish" fill unoptimized sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" /></div>
+            <span className="mt-2 flex items-center justify-center gap-2 text-sm font-black">Enlarge official parade route <ExternalLink className="h-4 w-4" aria-hidden="true" /></span>
+          </a>
+          <p className="mt-2 text-center text-xs font-semibold">Route source: 68 Ventures Bowl • 2026</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
