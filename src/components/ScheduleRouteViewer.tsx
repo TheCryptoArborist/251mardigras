@@ -438,7 +438,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
         </section>
       </div>
 
-      {selectedRoute ? <RouteMapDialog route={selectedRoute} schedule={schedule} onClose={closeRouteMap} /> : null}
+      {selectedRoute ? <RouteMapDialog key={selectedRoute.name} route={selectedRoute} schedule={schedule} onClose={closeRouteMap} /> : null}
       {selectedCalendar ? <CalendarDialog selection={selectedCalendar} onClose={() => setSelectedCalendar(null)} /> : null}
       {selectedShare ? <CountdownShareDialog key={`${selectedShare.event.paradeId}-${selectedShare.at}`} snapshot={selectedShare} onClose={() => setSelectedShare(null)} /> : null}
 
@@ -628,6 +628,31 @@ function CalendarDialog({ selection, onClose }: { selection: CalendarSelection; 
   );
 }
 
+function RouteMapImage({ route, eager = false }: { route: RouteMap; eager?: boolean }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className="absolute inset-0 grid place-items-center px-4 text-center text-sm font-semibold text-parade-purpleDark">
+        Map image unavailable. Open the official PDF to view the route.
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      src={`/route-maps/${route.anchor.slice(-1)}.webp`}
+      alt={`${route.name} — full official City of Mobile parade map`}
+      fill
+      unoptimized
+      sizes={eager ? "100vw" : "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"}
+      loading={eager ? "eager" : "lazy"}
+      className="object-contain"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: string) => void }) {
   return (
     <article id={route.anchor} className="scroll-mt-48 overflow-hidden rounded-[1.35rem] border border-parade-gold/35 bg-parade-purpleDeep/65 text-white shadow-card backdrop-blur sm:scroll-mt-28">
@@ -647,18 +672,9 @@ function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: 
         </div>
       </div>
       <button type="button" onClick={() => onOpen(route.name)} className="block w-full bg-white/10 p-2 text-left" aria-label={`Open ${route.name} map`}>
-        <div className="relative h-56 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-civic sm:h-64">
-          <iframe
-            src={`${route.officialMapUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-            title={`${route.name} map preview`}
-            className="pointer-events-none h-full w-full border-0 bg-white"
-            loading="lazy"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-          <span className="pointer-events-none absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full border border-parade-gold/55 bg-parade-purpleDark/95 text-parade-goldBright shadow-glow" aria-hidden="true">
-            <MapPinned className="h-5 w-5" />
-          </span>
+        <div className="relative h-72 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-civic sm:h-80">
+          <RouteMapImage route={route} />
+           
         </div>
       </button>
       <p className="px-4 pb-4 text-sm font-semibold leading-6 text-purple-100">{route.note}</p>
@@ -668,6 +684,7 @@ function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: 
 
 function RouteMapDialog({ route, schedule, onClose }: { route: RouteMap; schedule: ParadeSchedule; onClose: () => void }) {
   const dialogRef = useScheduleDialog();
+  const [zoom, setZoom] = useState(1);
   const routeParades = schedule.days.flatMap((day) =>
     day.parades
       .filter((parade) => parade.route === route.name)
@@ -701,15 +718,29 @@ function RouteMapDialog({ route, schedule, onClose }: { route: RouteMap; schedul
 
         <div className="max-h-[calc(100dvh-7rem)] overflow-y-auto p-3 text-white sm:p-5">
           <div className="overflow-hidden rounded-2xl border border-parade-gold/35 bg-white shadow-civic">
-            <iframe
-              src={`${route.officialMapUrl}#view=FitH`}
-              title={`${route.name} official City of Mobile Mardi Gras parade route map`}
-              className="h-[52dvh] min-h-[24rem] w-full bg-white sm:h-[68vh]"
-            />
+            <div className="flex flex-wrap items-center gap-2 border-b border-parade-gold/35 bg-parade-purpleDark px-3 py-2 text-white">
+              <button type="button" onClick={() => setZoom((value) => Math.max(1, value - 1))} disabled={zoom === 1} aria-label="Zoom out" className="min-h-11 min-w-11 rounded-lg border border-white/40 text-lg font-black disabled:opacity-40">−</button>
+              <button type="button" onClick={() => setZoom(1)} className="min-h-11 rounded-lg border border-white/40 px-3 text-sm font-bold">Fit map</button>
+              <button type="button" onClick={() => setZoom((value) => Math.min(4, value + 1))} disabled={zoom === 4} aria-label="Zoom in" className="min-h-11 min-w-11 rounded-lg border border-white/40 text-lg font-black disabled:opacity-40">+</button>
+              <span className="text-sm font-semibold" aria-live="polite">{zoom * 100}%</span>
+            </div>
+            <div role="region" aria-label="Route map, scroll to pan when zoomed" tabIndex={0} className="h-[52dvh] min-h-[14rem] w-full overflow-auto bg-white sm:h-[68vh]">
+              <div className="relative" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
+                <RouteMapImage route={route} eager />
+              </div>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-parade-gold/35 bg-parade-purpleDark px-3 py-2 text-white">
               <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-parade-goldBright">
                 <BannerArtworkIcon kind="logo" size="small" /> MG251 Route Map
               </span>
+              <a
+                href={route.officialMapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold leading-6 text-white underline underline-offset-2"
+              >
+                Open original PDF <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
               <a
                 href={route.officialSourceUrl}
                 target="_blank"
