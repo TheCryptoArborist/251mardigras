@@ -984,10 +984,10 @@
     "audience": "All-Ages",
     "ticketUrl": "https://68venturesbowl.com/events-2/greers-markets-cashsaversal-com-mardi-gras/",
     "ticketLabel": "Official event information",
-    "flyerUrl": "https://68venturesbowl.com/wp-content/uploads/2026/11/2026-Parade-Map_10.22.26-pdf.jpg",
+    "flyerUrl": "/images/event-flyers/greers-markets-mardi-gras-parade-2026.webp",
     "flyerDimensions": {
-      "width": 773,
-      "height": 1000
+      "width": 1088,
+      "height": 1408
     },
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bienville%20Square%20Mobile%20AL"
   }
