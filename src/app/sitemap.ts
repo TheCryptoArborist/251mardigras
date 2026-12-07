@@ -26,6 +26,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/weather"), changeFrequency: "daily", priority: 0.8 },
   { url: absoluteUrl("/mardi-gras-gear"), changeFrequency: "weekly", priority: 0.75 },
   { url: absoluteUrl("/mardi-gras-gear/lemontees"), changeFrequency: "weekly", priority: 0.7 },
+  { url: absoluteUrl("/mardi-gras-gear/pops-midtown"), changeFrequency: "weekly", priority: 0.7 },
   { url: absoluteUrl("/history"), changeFrequency: "monthly", priority: 0.8 },
   { url: absoluteUrl("/mystic-societies/etruscans"), changeFrequency: "monthly", priority: 0.72 },
   { url: absoluteUrl("/schedule"), changeFrequency: "weekly", priority: 0.8 }
