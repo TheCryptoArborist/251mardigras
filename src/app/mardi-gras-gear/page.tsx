@@ -29,7 +29,7 @@ const gearResourceDetails: Record<
   "Pop's Midtown": {
     logoPath: "/images/food-stops/pops-midtown.jpg",
     description: "Mardi Gras apparel, local gear, and seasonal shop resources.",
-    actionLabel: "Visit shop"
+    actionLabel: "Shop Pop’s Midtown"
   },
   "Lemon T's": {
     logoPath: "/images/food-stops/lemon-ts.jpg",
@@ -95,17 +95,20 @@ export default async function MardiGrasGearPage() {
 }
 
 function GearResourceCard({ resource }: { resource: ResourceItem }) {
-  const isLemontees = /^lemon t[’']s$/i.test(resource.title);
-  const details = gearResourceDetails[isLemontees ? "Lemon T's" : resource.title];
+  const title = resource.title.replaceAll("’", "'");
+  const details = gearResourceDetails[title];
+  const storefront = title === "Lemon T's"
+    ? "/mardi-gras-gear/lemontees"
+    : title === "Pop's Midtown" ? "/mardi-gras-gear/pops-midtown" : undefined;
   const logoPath = details?.logoPath;
   const description = details?.description ?? resource.description;
   const actionLabel = details?.actionLabel ?? "Open shop";
 
   return (
     <Link
-      href={isLemontees ? "/mardi-gras-gear/lemontees" : resource.url}
-      target={isLemontees ? undefined : "_blank"}
-      rel={isLemontees ? undefined : "noreferrer"}
+      href={storefront ?? resource.url}
+      target={storefront ? undefined : "_blank"}
+      rel={storefront ? undefined : "noreferrer"}
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-[1.6rem] border border-parade-gold/35 bg-gradient-to-br from-white via-parade-cream to-parade-purpleMist p-5 shadow-card transition hover:-translate-y-1 hover:shadow-glow"
     >
       <span className="pointer-events-none absolute right-[-2.5rem] top-[-2.5rem] h-28 w-28 rounded-full bg-parade-gold/20 blur-2xl" aria-hidden="true" />
@@ -121,7 +124,7 @@ function GearResourceCard({ resource }: { resource: ResourceItem }) {
 
       <span className="relative z-10 mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-parade-purple px-4 py-2 text-sm font-black text-white shadow-sm transition group-hover:bg-parade-purpleDark">
         {actionLabel}
-        {isLemontees ? <ShoppingBag className="h-4 w-4" aria-hidden="true" /> : <ExternalLink className="h-4 w-4" aria-hidden="true" />}
+        {storefront ? <ShoppingBag className="h-4 w-4" aria-hidden="true" /> : <ExternalLink className="h-4 w-4" aria-hidden="true" />}
       </span>
     </Link>
   );
