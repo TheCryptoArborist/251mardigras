@@ -3,7 +3,7 @@ import Link from "next/link";
 import { breadcrumbJsonLd, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { LemonteesCatalogs } from "./LemonteesCatalogs";
 
-const storefrontPath = "/mardi-gras-gear/lemontees";
+const storefrontPath = "/mardi-gras-gear/lemon-ts";
 export const metadata = createPageMetadata({
   title: "Lemon T’s Storefront",
   description: "Shop Lemon T’s Our Trees Grow Beads collection and online store through the MG251 Mardi Gras Gear guide.",

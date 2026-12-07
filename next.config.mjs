@@ -17,6 +17,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/mardi-gras-gear/lemontees",
+        destination: "/mardi-gras-gear/lemon-ts",
+        permanent: true
+      },
+      {
         source: "/arcade",
         destination: "/play",
         permanent: false
