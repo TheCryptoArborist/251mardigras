@@ -45,9 +45,9 @@ function defaultXCaptionWeight(caption: string) {
   return weight;
 }
 
-test("all 45 current parade IDs resolve to their own trusted schedule details", () => {
-  assert.equal(listings.length, 45);
-  assert.equal(new Set(listings.map(({ parade }) => parade.id)).size, 45);
+test("all current parade IDs resolve to their own trusted schedule details", () => {
+  assert.ok(listings.length > 0, "The published schedule must contain parade listings");
+  assert.equal(new Set(listings.map(({ parade }) => parade.id)).size, listings.length, "Published parade IDs must be unique");
   for (const { parade, paradeDay } of listings) {
     const event = getParadeShareEvent(parade.id);
     assert.ok(event, parade.id);

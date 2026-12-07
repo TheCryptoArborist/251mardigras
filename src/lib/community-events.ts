@@ -10,6 +10,8 @@ export type CommunityEvent = {
   id: string;
   slug: string;
   status: CommunityEventStatus;
+  /** Organizer-confirmed event state, separate from publication approval. */
+  eventStatus?: "scheduled" | "cancelled" | "postponed" | "sold-out";
   title: string;
   organization: string;
   eventType: string;
