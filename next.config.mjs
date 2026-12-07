@@ -7,6 +7,10 @@ const nextConfig = {
     "/api/countdown-card": ["./public/images/parade-share-banner.jpg"],
     "/api/events/*/share-card": [
       "./public/images/event-flyers/**/*",
+      "./public/images/event-logos/**/*",
+      "./public/images/profile-studio/societies/**/*",
+      "./public/images/mystic-societies/**/*",
+      "./public/images/food-stops/**/*",
       "./public/images/mardi-gras-mobile-logo.png"
     ]
   },

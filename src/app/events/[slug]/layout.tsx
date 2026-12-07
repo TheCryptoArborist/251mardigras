@@ -4,6 +4,8 @@ import { getCommunityEventBySlug, fullEventLocation, communityEventSummary, hasC
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { buildCommunityEventCardUrl, EVENT_CARD_SIZES } from "@/lib/community-event-share";
 
+export const revalidate = 300;
+
 type EventLayoutProps = {
   children: ReactNode;
   params: Promise<{ slug: string }>;
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...metadata,
     openGraph: {
       ...metadata.openGraph,
-      images: [{ url: image, ...EVENT_CARD_SIZES.preview, alt: imageAlt }]
+      images: [{ url: image, ...EVENT_CARD_SIZES.preview, type: "image/png", alt: imageAlt }]
     }
   };
 }
@@ -70,7 +72,7 @@ type ApprovedEvent = NonNullable<ReturnType<typeof getCommunityEventBySlug>>;
 
 function communityEventJsonLd(event: ApprovedEvent) {
   const cityStateZip = parseCityStateZip(event.cityStateZip);
-  const image = event.flyerUrl ? [absoluteUrl(event.flyerUrl)] : undefined;
+  const image = [absoluteUrl(event.flyerUrl ?? event.eventArtworkUrl ?? buildCommunityEventCardUrl(event, "preview"))];
 
   return {
     "@context": "https://schema.org",
@@ -80,7 +82,8 @@ function communityEventJsonLd(event: ApprovedEvent) {
     url: absoluteUrl(`/events/${event.slug}`),
     startDate: event.startDateTime,
     endDate: event.endTimeUnconfirmed ? undefined : event.endDateTime,
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: event.eventStatus === "cancelled" ? "https://schema.org/EventCancelled"
+      : event.eventStatus === "postponed" ? "https://schema.org/EventPostponed" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     image,
     location: {
@@ -100,9 +103,11 @@ function communityEventJsonLd(event: ApprovedEvent) {
       name: event.organization
     },
     offers: event.ticketUrl && /^https?:\/\//i.test(event.ticketUrl) && !hasCommunityEventEnded(event)
+      && event.eventStatus !== "cancelled" && event.eventStatus !== "postponed"
       ? {
           "@type": "Offer",
-          url: event.ticketUrl
+          url: event.ticketUrl,
+          ...(event.eventStatus === "sold-out" ? { availability: "https://schema.org/SoldOut" } : {})
         }
       : undefined,
     about: "Mobile Mardi Gras community event",

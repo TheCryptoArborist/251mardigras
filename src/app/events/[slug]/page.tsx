@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarCheck, ChevronDown, Download, ExternalLink, MapPinned, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, ChevronDown, Download, ExternalLink, Info, MapPinned, ShieldCheck } from "lucide-react";
 import { EventFlyerImage } from "@/components/EventFlyerImage";
 import { CommunityEventShareButton } from "@/components/CommunityEventShareButton";
 import {
@@ -35,8 +35,17 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
 
   const locationDetails = [event.venueAddress, event.cityStateZip].filter(Boolean).join(", ");
   const hasEnded = hasCommunityEventEnded(event);
+  const attendanceUnavailable = event.eventStatus === "cancelled" || event.eventStatus === "postponed";
+  const soldOut = event.eventStatus === "sold-out" && !hasEnded;
+  const statusNotice = event.eventStatus === "cancelled"
+    ? { title: "This event is canceled", description: "Check with the organizer for any updates. The original event details are kept below for reference." }
+    : event.eventStatus === "postponed"
+      ? { title: "This event is postponed", description: "Check with the organizer for a new date. The previously announced details are kept below for reference." }
+      : soldOut
+        ? { title: "This event is sold out", description: "Check with the organizer for any availability updates. If you already have tickets, you can still save the event to your calendar." }
+        : null;
   const hasArtwork = Boolean(event.flyerUrl || event.eventArtworkUrl);
-  const ticketUrl = hasEnded ? undefined : event.ticketUrl;
+  const ticketUrl = hasEnded || attendanceUnavailable ? undefined : event.ticketUrl;
   const primaryActionClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full border px-3 py-2 text-center text-sm font-black transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright";
 
   return (
@@ -50,7 +59,19 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
             Back to Events
           </Link>
 
-          {hasEnded ? (
+          {statusNotice ? (
+            <div role="status" className="mt-6 rounded-2xl border border-parade-gold/50 bg-parade-goldSoft p-4 text-parade-purpleDark sm:p-5">
+              <div className="flex items-start gap-3">
+                <Info className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-base font-black">{statusNotice.title}</p>
+                  <p className="mt-1 text-sm leading-6">{statusNotice.description}</p>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {hasEnded && !attendanceUnavailable ? (
             <div className="mt-6 rounded-2xl border border-parade-gold/50 bg-parade-goldSoft p-4 text-parade-purpleDark sm:p-5">
               <div className="flex items-start gap-3">
                 <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
@@ -104,7 +125,7 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
               <div className={`mt-5 grid max-w-md gap-2 ${ticketUrl && event.mapUrl ? "grid-cols-2" : "justify-start"}`}>
                 {ticketUrl ? (
                   <a href={ticketUrl} target="_blank" rel="noreferrer" className={`${primaryActionClass} border-parade-gold bg-parade-gold text-parade-purpleDark hover:bg-parade-goldBright`}>
-                    {event.ticketLabel ?? "Event / RSVP Link"} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {soldOut ? "Organizer / ticket information" : event.ticketLabel ?? "Event / RSVP Link"} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
                 ) : null}
                 {event.mapUrl ? (
@@ -117,7 +138,7 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
 
             <div className="mt-2 flex flex-wrap items-start gap-2">
               <CommunityEventShareButton event={event} variant="dark" label="Share" />
-              {!hasEnded ? (
+              {!hasEnded && !attendanceUnavailable ? (
                 <details className="group relative">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-white/25 px-3 py-2 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright [&::-webkit-details-marker]:hidden">
                     Add to Calendar <ChevronDown className="h-4 w-4 group-open:rotate-180" aria-hidden="true" />
