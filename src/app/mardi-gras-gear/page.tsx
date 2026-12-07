@@ -98,7 +98,7 @@ function GearResourceCard({ resource }: { resource: ResourceItem }) {
   const title = resource.title.replaceAll("’", "'");
   const details = gearResourceDetails[title];
   const storefront = title === "Lemon T's"
-    ? "/mardi-gras-gear/lemontees"
+    ? "/mardi-gras-gear/lemon-ts"
     : title === "Pop's Midtown" ? "/mardi-gras-gear/pops-midtown" : undefined;
   const logoPath = details?.logoPath;
   const description = details?.description ?? resource.description;
