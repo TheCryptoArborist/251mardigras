@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { breadcrumbJsonLd, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { PopsMidtownStore } from "./PopsMidtownStore";
 
@@ -21,9 +20,10 @@ export default function PopsMidtownPage() {
       ]))} />
 
       <nav aria-label="Breadcrumb">
-        <Link href="/mardi-gras-gear" className="inline-flex min-h-11 items-center font-bold text-parade-purple underline underline-offset-4 hover:text-parade-purpleDark">
+        {/* Reload the document to cleanly unload Ecwid’s checkout runtime. */}
+        <a href="/mardi-gras-gear" className="inline-flex min-h-11 items-center font-bold text-parade-purple underline underline-offset-4 hover:text-parade-purpleDark">
           Back to Mardi Gras Gear
-        </Link>
+        </a>
       </nav>
 
       <header className="rounded-[1.6rem] border border-parade-gold/45 bg-gradient-to-br from-white via-parade-cream to-parade-purpleMist p-5 shadow-card sm:p-8">
