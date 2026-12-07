@@ -3,8 +3,15 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, ShoppingBag } from "lucide-react";
 import { CategoryResourcePage } from "@/components/CategoryResourcePage";
 import { getResources, type ResourceItem } from "@/lib/data-access";
+import { breadcrumbJsonLd, createPageMetadata, jsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = createPageMetadata({
+  title: "Mobile Mardi Gras Gear and Throws",
+  description: "Find Mobile Mardi Gras throws, shirts, apparel, gear, and shopping resources for parade season.",
+  path: "/mardi-gras-gear"
+});
 
 const gearResourceDetails: Record<
   string,
@@ -27,7 +34,7 @@ const gearResourceDetails: Record<
   "Lemon T's": {
     logoPath: "/images/food-stops/lemon-ts.jpg",
     description: "Custom shirts, apparel, and Mardi Gras-ready designs.",
-    actionLabel: "Shop shirts"
+    actionLabel: "Shop Lemon T’s"
   },
   "Toomey's Mardi Gras": {
     logoPath: "/images/food-stops/toomeys-mardi-gras.png",
@@ -51,6 +58,10 @@ export default async function MardiGrasGearPage() {
       showResourceSection={false}
       showOfficialReminder={false}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Mardi Gras Gear", path: "/mardi-gras-gear" }
+      ]))} />
       <section className="space-y-4">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-black text-parade-purple transition hover:text-parade-purpleDark hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -84,16 +95,17 @@ export default async function MardiGrasGearPage() {
 }
 
 function GearResourceCard({ resource }: { resource: ResourceItem }) {
-  const details = gearResourceDetails[resource.title];
+  const isLemontees = /^lemon t[’']s$/i.test(resource.title);
+  const details = gearResourceDetails[isLemontees ? "Lemon T's" : resource.title];
   const logoPath = details?.logoPath;
   const description = details?.description ?? resource.description;
   const actionLabel = details?.actionLabel ?? "Open shop";
 
   return (
-    <a
-      href={resource.url}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      href={isLemontees ? "/mardi-gras-gear/lemontees" : resource.url}
+      target={isLemontees ? undefined : "_blank"}
+      rel={isLemontees ? undefined : "noreferrer"}
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-[1.6rem] border border-parade-gold/35 bg-gradient-to-br from-white via-parade-cream to-parade-purpleMist p-5 shadow-card transition hover:-translate-y-1 hover:shadow-glow"
     >
       <span className="pointer-events-none absolute right-[-2.5rem] top-[-2.5rem] h-28 w-28 rounded-full bg-parade-gold/20 blur-2xl" aria-hidden="true" />
@@ -109,9 +121,9 @@ function GearResourceCard({ resource }: { resource: ResourceItem }) {
 
       <span className="relative z-10 mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-parade-purple px-4 py-2 text-sm font-black text-white shadow-sm transition group-hover:bg-parade-purpleDark">
         {actionLabel}
-        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        {isLemontees ? <ShoppingBag className="h-4 w-4" aria-hidden="true" /> : <ExternalLink className="h-4 w-4" aria-hidden="true" />}
       </span>
-    </a>
+    </Link>
   );
 }
 
