@@ -990,5 +990,24 @@
       "height": 1408
     },
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bienville%20Square%20Mobile%20AL"
+  },
+  {
+    "id": "braided-river-twelfth-night-2027",
+    "slug": "braided-river-twelfth-night-2027",
+    "status": "approved",
+    "title": "Twelfth Night Celebration at Braided River",
+    "organization": "Braided River Brewing Co.",
+    "eventType": "Carnival Celebration",
+    "carnivalSeason": 2027,
+    "startDateTime": "2027-01-05T16:00:00-06:00",
+    "endDateTime": "2027-01-05T23:59:59-06:00",
+    "endTimeUnconfirmed": true,
+    "dateLabel": "Tuesday, January 5, 2027 • Starts at 4:00 PM CT",
+    "venueName": "Braided River Brewing Co.",
+    "venueAddress": "420 Saint Louis Street",
+    "cityStateZip": "Mobile, AL 36602",
+    "description": "Count down to sunset with Chief Slac and City of Mobile officials for the opening-of-Carnival ribbon cutting. The RSA Tower will light up in purple and gold, and the Blow House Brass Band will perform. Bread by Beck Bakeshop and Dropout Bakery & Company will have king cakes, and Big Brothers Big Sisters will have King Cake-Off tickets. Braided River will release five Mardi Gras beers and bring back its Carnival merchandise, including custom glass beads by Muffinjaw Designs and a limited-edition Twelfth Night T-shirt designed by The Nutria Rodeo Trading Co.",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Braided%20River%20Brewing%20Co.%2C%20420%20Saint%20Louis%20Street%2C%20Mobile%2C%20AL%2036602",
+    "eventArtworkUrl": "/images/event-flyers/braided-river-twelfth-night-2027.webp"
   }
 ]
