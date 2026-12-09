@@ -54,6 +54,21 @@ const nextConfig = {
         protocol: "https",
         hostname: "www.jotform.com",
         pathname: "/uploads/**"
+      },
+      {
+        protocol: "https",
+        hostname: "68venturesbowl.com",
+        pathname: "/wp-content/uploads/2026/11/2026-Parade-Map_10.22.26-pdf.jpg"
+      },
+      {
+        protocol: "https",
+        hostname: "upload.brickinc.net",
+        pathname: "/chainfiles/340/creative/201509/635787543834952931-635713022864539120-greers_logo_black.png"
+      },
+      {
+        protocol: "https",
+        hostname: "assets.simpleviewinc.com",
+        pathname: "/simpleview/image/upload/**/68-Ventures-Bowl-Primary-Logo_*.png"
       }
     ]
   }
