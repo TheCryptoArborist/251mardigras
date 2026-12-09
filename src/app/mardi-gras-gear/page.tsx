@@ -19,6 +19,7 @@ const gearResourceDetails: Record<
     logoPath: string;
     description: string;
     actionLabel: string;
+    storefront?: string;
   }
 > = {
   "Port City Throws": {
@@ -29,17 +30,25 @@ const gearResourceDetails: Record<
   "Pop's Midtown": {
     logoPath: "/images/food-stops/pops-midtown.jpg",
     description: "Mardi Gras apparel, local gear, and seasonal shop resources.",
-    actionLabel: "Shop Pop’s Midtown"
+    actionLabel: "Shop Pop’s Midtown",
+    storefront: "/mardi-gras-gear/pops-midtown"
   },
   "Lemon T's": {
     logoPath: "/images/food-stops/lemon-ts.jpg",
     description: "Custom shirts, apparel, and Mardi Gras-ready designs.",
-    actionLabel: "Shop Lemon T’s"
+    actionLabel: "Shop Lemon T’s",
+    storefront: "/mardi-gras-gear/lemon-ts"
   },
   "Toomey's Mardi Gras": {
     logoPath: "/images/food-stops/toomeys-mardi-gras.png",
     description: "Throws, costumes, party supplies, and Mardi Gras gear.",
     actionLabel: "Visit store"
+  },
+  "Meyer's Den": {
+    logoPath: "/images/mardi-gras-gear/meyers-den/logo.webp",
+    description: "Costume hats, feather plumes, and accessories.",
+    actionLabel: "Browse Meyer’s Den",
+    storefront: "/mardi-gras-gear/meyers-den"
   }
 };
 
@@ -97,9 +106,7 @@ export default async function MardiGrasGearPage() {
 function GearResourceCard({ resource }: { resource: ResourceItem }) {
   const title = resource.title.replaceAll("’", "'");
   const details = gearResourceDetails[title];
-  const storefront = title === "Lemon T's"
-    ? "/mardi-gras-gear/lemon-ts"
-    : title === "Pop's Midtown" ? "/mardi-gras-gear/pops-midtown" : undefined;
+  const storefront = details?.storefront;
   const logoPath = details?.logoPath;
   const description = details?.description ?? resource.description;
   const actionLabel = details?.actionLabel ?? "Open shop";
