@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const FORMATS = Object.keys(COUNTDOWN_CARD_SIZES) as CardFormat[];
 // OpenNext otherwise varies Netlify's cache only by framework query parameters.
-const NETLIFY_VARY = "query=at|parade|society|theme|format|download|v";
+const NETLIFY_VARY = "query=at|parade|society|theme|milestone|format|download|v";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -19,10 +19,11 @@ export async function GET(request: Request) {
   const paradeId = url.searchParams.get("parade");
   const societyId = url.searchParams.get("society");
   const theme = url.searchParams.get("theme");
-  if ((paradeId !== null && societyId !== null) || (theme !== null && societyId === null)) {
+  const milestone = url.searchParams.get("milestone");
+  if ((paradeId !== null && societyId !== null) || ((theme !== null || milestone !== null) && societyId === null) || (theme !== null && milestone !== null)) {
     return Response.json({ error: "Choose one countdown event." }, { status: 400, headers: { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store", "Netlify-Vary": NETLIFY_VARY } });
   }
-  const event: CountdownEvent | null | undefined = societyId !== null ? getSocietyCountdown(societyId, theme)?.event
+  const event: CountdownEvent | null | undefined = societyId !== null ? getSocietyCountdown(societyId, theme, milestone)?.event
     : paradeId === null ? DEFAULT_COUNTDOWN_EVENT : getParadeShareEvent(paradeId);
   if (!event) {
     return Response.json({ error: societyId === null ? "This parade was not found in the schedule." : "This society countdown was not found." }, { status: 404, headers: { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store", "Netlify-Vary": NETLIFY_VARY } });
@@ -40,6 +41,7 @@ export async function GET(request: Request) {
     "X-Countdown-Snapshot-At": String(snapshot.at),
     ...(societyId === null ? { "X-Countdown-Parade-Id": event.paradeId ?? "first-downtown" } : { "X-Countdown-Society-Id": societyId }),
     ...(event.theme ? { "X-Countdown-Theme": event.theme } : {}),
+    ...(event.milestone ? { "X-Countdown-Milestone": event.milestone } : {}),
     "X-Content-Type-Options": "nosniff"
   };
 

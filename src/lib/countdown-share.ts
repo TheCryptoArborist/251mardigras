@@ -1,3 +1,5 @@
+import { ETRUSCANS_2028_MILESTONES, ETRUSCANS_2028_PATH, formatEtruscansMilestone } from "./etruscans-2028";
+
 export const FIRST_DOWNTOWN_PARADE_TARGET = "2027-01-22T18:30:00-06:00";
 export const COUNTDOWN_PROGRESS_START = "2026-02-17T00:00:00-06:00";
 export const TARGET_EVENT_NAME = "Conde Cavaliers";
@@ -39,6 +41,7 @@ export type CountdownEvent = {
   /** Present only for registered mystic society countdowns. */
   societyId?: string;
   theme?: "fantasy-island";
+  milestone?: (typeof ETRUSCANS_2028_MILESTONES)[number]["id"];
   name: string;
   date: string;
   dateLabel: string;
@@ -90,8 +93,37 @@ export const FANTASY_ISLAND_COUNTDOWN = {
   event: { ...ETRUSCANS_BALL_COUNTDOWN.event, theme: "fantasy-island" } satisfies CountdownEvent
 } as const;
 
-export function getSocietyCountdown(id: string, theme: string | null = null) {
+const dateParts = { day: "numeric", year: "numeric", timeZone: "America/Chicago" } as const;
+const milestoneDate = new Intl.DateTimeFormat("en-US", { ...dateParts, month: "long" });
+const shortMilestoneDate = new Intl.DateTimeFormat("en-US", { ...dateParts, month: "short" });
+
+export const ETRUSCANS_2028_COUNTDOWNS = ETRUSCANS_2028_MILESTONES.map((milestone) => {
+  const date = new Date(milestone.dateTime);
+  const { dateLabel: weekdayDateLabel, timeLabel } = formatEtruscansMilestone(milestone.dateTime);
+  const dateLabel = milestoneDate.format(date);
+  return {
+    ...milestone,
+    path: ETRUSCANS_2028_PATH,
+    logoPath: ETRUSCANS_BALL_COUNTDOWN.logoPath,
+    logoAlt: ETRUSCANS_BALL_COUNTDOWN.logoAlt,
+    event: {
+      societyId: ETRUSCANS_BALL_COUNTDOWN.event.societyId,
+      milestone: milestone.id,
+      name: milestone.id === "ball" ? "77th Etruscans Mystic Society Ball" : "2028 Etruscans Ball Theme Reveal",
+      date: milestone.dateTime.slice(0, 10),
+      dateLabel,
+      shortDateLabel: shortMilestoneDate.format(date),
+      weekdayDateLabel,
+      fullDateLabel: `${dateLabel} • ${timeLabel}`,
+      timeLabel,
+      startsAt: date.getTime()
+    } satisfies CountdownEvent
+  };
+});
+
+export function getSocietyCountdown(id: string, theme: string | null = null, milestone: string | null = null) {
   if (id !== ETRUSCANS_BALL_COUNTDOWN.event.societyId) return undefined;
+  if (milestone !== null) return theme === null ? ETRUSCANS_2028_COUNTDOWNS.find((item) => item.id === milestone) : undefined;
   if (theme === null) return ETRUSCANS_BALL_COUNTDOWN;
   if (theme === FANTASY_ISLAND_COUNTDOWN.event.theme) return FANTASY_ISLAND_COUNTDOWN;
   return undefined;
@@ -240,10 +272,11 @@ export function formatCountdownRemaining(snapshot: CountdownSnapshot, compact = 
 }
 
 export function buildCountdownShareUrl(snapshot: CountdownSnapshot, source: SharePlatform | "share" | "sms" = "share") {
-  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme) : undefined;
+  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme, snapshot.event.milestone) : undefined;
   const path = society?.path ?? (snapshot.event.paradeId ? `/schedule/${encodeURIComponent(snapshot.event.paradeId)}` : "/countdown");
   const url = new URL(path, "https://mg251.xyz");
   url.searchParams.set("at", String(snapshot.at));
+  if (snapshot.event.milestone) url.searchParams.set("milestone", snapshot.event.milestone);
   url.searchParams.set("utm_source", source);
   url.searchParams.set("utm_medium", "social");
   url.searchParams.set("utm_campaign", society ? "society_countdown" : snapshot.event.paradeId ? "parade_share" : "mardi_gras_countdown");
@@ -255,6 +288,7 @@ export function buildCountdownCardUrl(snapshot: CountdownSnapshot, format: CardF
   if (snapshot.event.paradeId) params.set("parade", snapshot.event.paradeId);
   if (snapshot.event.societyId) params.set("society", snapshot.event.societyId);
   if (snapshot.event.theme) params.set("theme", snapshot.event.theme);
+  if (snapshot.event.milestone) params.set("milestone", snapshot.event.milestone);
   if (download) params.set("download", "1");
   return `/api/countdown-card?${params.toString()}`;
 }
@@ -266,8 +300,9 @@ export function getCountdownShareTitle(snapshot: CountdownSnapshot) {
 
 export function getCountdownCardFilename(snapshot: CountdownSnapshot, format: CardFormat) {
   const eventId = (snapshot.event.societyId ?? snapshot.event.paradeId)?.replace(/[^a-z0-9-]/gi, "-").slice(0, 100);
-  const label = snapshot.expired ? (snapshot.event.societyId ? "ball-details" : "parade-plans") : !snapshot.hasScheduledTime ? "parade-details" : snapshot.totalMilliseconds < 60_000 ? "under-1-minute" : `${snapshot.days}d-${snapshot.hours}h-${snapshot.minutes}m`;
-  return `mg251-${eventId ? `${eventId}-` : ""}${snapshot.event.theme ? `${snapshot.event.theme}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
+  const label = snapshot.expired ? (snapshot.event.milestone ? "details" : snapshot.event.societyId ? "ball-details" : "parade-plans") : !snapshot.hasScheduledTime ? "parade-details" : snapshot.totalMilliseconds < 60_000 ? "under-1-minute" : `${snapshot.days}d-${snapshot.hours}h-${snapshot.minutes}m`;
+  const variant = snapshot.event.milestone ? `2028-${snapshot.event.milestone}` : snapshot.event.theme;
+  return `mg251-${eventId ? `${eventId}-` : ""}${variant ? `${variant}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
 }
 
 export function buildCountdownCaption(snapshot: CountdownSnapshot, platform: SharePlatform) {

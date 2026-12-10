@@ -1,0 +1,46 @@
+.mystery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 92% 0%, #a56ad941, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, #65218f49, transparent 51%);
+}
+
+.mist {
+  position: absolute;
+  inset: -35% -20%;
+  background: conic-gradient(from 244deg at 64% 59%, transparent 0%, transparent 11%, #bc78ed52 18%, transparent 33%, transparent 60%, #8c54d058 68%, transparent 83%);
+  filter: blur(22px);
+  opacity: .62;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.glint {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: #e7ccff;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  opacity: .42;
+  animation: glimmer 7s ease-in-out infinite;
+}
+
+.glint:nth-child(2) { right: 9%; top: 12%; }
+.glint:nth-child(3) { right: 5%; top: 25%; width: 7px; height: 7px; animation-delay: -2s; }
+.glint:nth-child(4) { right: 14%; bottom: 9%; width: 10px; height: 10px; animation-delay: -4s; }
+
+@keyframes drift {
+  from { transform: translate3d(-4%, 2%, 0) rotate(-8deg); }
+  to { transform: translate3d(6%, -5%, 0) rotate(14deg); }
+}
+
+@keyframes glimmer {
+  0%, 100% { opacity: .27; transform: scale(.78); }
+  48% { opacity: .67; transform: scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist, .glint { animation: none; }
+}
