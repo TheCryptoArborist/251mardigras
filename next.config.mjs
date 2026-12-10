@@ -7,7 +7,8 @@ const nextConfig = {
     "/api/countdown-card": [
       "./public/images/parade-share-banner.jpg",
       "./public/images/mystic-societies/etruscans-logo.svg",
-      "./public/images/mystic-societies/etruscans-fantasy-island-2027-logo.webp"
+      "./public/images/mystic-societies/etruscans-fantasy-island-2027-logo.webp",
+      "./public/images/mystic-societies/mobile-mystics-ball-2027.webp"
     ],
     "/api/events/*/share-card": [
       "./public/images/event-flyers/**/*",

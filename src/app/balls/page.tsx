@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 import { formatCommunityEventDate, getApprovedBalls } from "@/lib/community-events";
+import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
 import BallDirectory from "./BallDirectory";
 
 export const metadata: Metadata = {
@@ -57,7 +58,10 @@ export default function BallsPage() {
                   {ball.venueName && <p className="mt-2 flex items-start gap-2 text-sm"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />{ball.venueName}</p>}
                   {ball.ballVisibility === "schedule-only"
                     ? <p className="mt-3 text-sm font-bold text-parade-purple">Invitation only</p>
-                    : <Link href={`/events/${ball.slug}`} className="mt-3 inline-block text-sm font-bold text-parade-purple underline">View ball details</Link>}
+                    : <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-parade-purple underline">
+                        <Link href={`/events/${ball.slug}`}>View ball details</Link>
+                        {ball.slug === MOBILE_MYSTICS_BALL_COUNTDOWN.eventSlug && <Link href={MOBILE_MYSTICS_BALL_COUNTDOWN.path}>View ball countdown</Link>}
+                      </div>}
                 </div>
               </article>
             );

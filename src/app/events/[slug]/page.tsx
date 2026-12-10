@@ -12,6 +12,8 @@ import {
   hasCommunityEventEnded
 } from "@/lib/community-events";
 
+import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
+
 // Refresh the archived/upcoming state automatically after the event ends.
 export const revalidate = 300;
 
@@ -137,6 +139,11 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
             ) : null}
 
             <div className="mt-2 flex flex-wrap items-start gap-2">
+              {event.slug === MOBILE_MYSTICS_BALL_COUNTDOWN.eventSlug && !hasEnded && !attendanceUnavailable ? (
+                <Link href={MOBILE_MYSTICS_BALL_COUNTDOWN.path} className={`${primaryActionClass} border-parade-gold/60 bg-white/10 text-white hover:bg-white/20`}>
+                  View ball countdown
+                </Link>
+              ) : null}
               <CommunityEventShareButton event={event} variant="dark" label="Share" />
               {!hasEnded && !attendanceUnavailable ? (
                 <details className="group relative">

@@ -1,5 +1,7 @@
 import { ETRUSCANS_2028_MILESTONES, ETRUSCANS_2028_PATH, formatEtruscansMilestone } from "./etruscans-2028";
 
+import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "./mobile-mystics";
+
 export const FIRST_DOWNTOWN_PARADE_TARGET = "2027-01-22T18:30:00-06:00";
 export const COUNTDOWN_PROGRESS_START = "2026-02-17T00:00:00-06:00";
 export const TARGET_EVENT_NAME = "Conde Cavaliers";
@@ -122,6 +124,9 @@ export const ETRUSCANS_2028_COUNTDOWNS = ETRUSCANS_2028_MILESTONES.map((mileston
 });
 
 export function getSocietyCountdown(id: string, theme: string | null = null, milestone: string | null = null) {
+  if (id === MOBILE_MYSTICS_BALL_COUNTDOWN.event.societyId) {
+    return theme === null && milestone === null ? MOBILE_MYSTICS_BALL_COUNTDOWN : undefined;
+  }
   if (id !== ETRUSCANS_BALL_COUNTDOWN.event.societyId) return undefined;
   if (milestone !== null) return theme === null ? ETRUSCANS_2028_COUNTDOWNS.find((item) => item.id === milestone) : undefined;
   if (theme === null) return ETRUSCANS_BALL_COUNTDOWN;
@@ -311,7 +316,8 @@ export function buildCountdownCaption(snapshot: CountdownSnapshot, platform: Sha
   const selectedEvent = snapshot.event;
   if (selectedEvent.societyId) {
     const title = snapshot.expired ? `🎭 The scheduled start for the ${selectedEvent.name} has arrived.` : `🎭 ${remaining} until the ${selectedEvent.name}!`;
-    const link = COUNTDOWN_PLATFORM_PRESETS[platform].includeLinkInCaption ? url : "Find The Etruscans on MG251.xyz.";
+    const organizer = selectedEvent.societyId === MOBILE_MYSTICS_BALL_COUNTDOWN.event.societyId ? "Mobile Mystics" : "The Etruscans";
+    const link = COUNTDOWN_PLATFORM_PRESETS[platform].includeLinkInCaption ? url : `Find ${organizer} on MG251.xyz.`;
     const theme = selectedEvent.theme === FANTASY_ISLAND_COUNTDOWN.event.theme ? `🌺 ${FANTASY_ISLAND_COUNTDOWN.themeName}\n` : "";
     const date = platform === "x" ? selectedEvent.shortDateLabel : selectedEvent.weekdayDateLabel;
     return `${theme}${title}\n📅 ${date} • ${selectedEvent.timeLabel}\n${link}\nCountdown as of ${snapshot.dateLabel}. #MG251`;
