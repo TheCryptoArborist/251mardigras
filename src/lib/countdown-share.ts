@@ -85,8 +85,8 @@ export const FANTASY_ISLAND_COUNTDOWN = {
   ...ETRUSCANS_BALL_COUNTDOWN,
   path: "/mystic-societies/etruscans/ball-countdown",
   themeName: "Fantasy Island",
-  artwork: "/images/mystic-societies/etruscans-fantasy-island-2027.webp",
-  artworkAlt: "Fantasy Island 2027 Etruscans medallion with a tropical island, pavilion, seaplane and hibiscus flowers",
+  artwork: "/images/mystic-societies/etruscans-fantasy-island-2027-logo.webp",
+  artworkAlt: "Fantasy Island 2027 logo with a tropical island, pavilion, seaplane and hibiscus flowers",
   event: { ...ETRUSCANS_BALL_COUNTDOWN.event, theme: "fantasy-island" } satisfies CountdownEvent
 } as const;
 
@@ -251,7 +251,7 @@ export function buildCountdownShareUrl(snapshot: CountdownSnapshot, source: Shar
 }
 
 export function buildCountdownCardUrl(snapshot: CountdownSnapshot, format: CardFormat, download = false) {
-  const params = new URLSearchParams({ at: String(snapshot.at), format, v: "6" });
+  const params = new URLSearchParams({ at: String(snapshot.at), format, v: snapshot.event.theme === FANTASY_ISLAND_COUNTDOWN.event.theme ? "7" : "6" });
   if (snapshot.event.paradeId) params.set("parade", snapshot.event.paradeId);
   if (snapshot.event.societyId) params.set("society", snapshot.event.societyId);
   if (snapshot.event.theme) params.set("theme", snapshot.event.theme);
