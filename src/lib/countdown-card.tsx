@@ -44,7 +44,7 @@ function getSocietyLogo(path: string) {
 }
 
 export async function renderCountdownCard(snapshot: CountdownSnapshot, format: CardFormat, headers?: HeadersInit) {
-  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme) : undefined;
+  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme, snapshot.event.milestone) : undefined;
   const artwork = await (society ? getSocietyLogo(society.logoPath) : getShareBanner());
   if (snapshot.event.theme === "fantasy-island") return renderFantasyIslandCard(snapshot, format, artwork, headers);
   const size = COUNTDOWN_CARD_SIZES[format];
@@ -115,17 +115,20 @@ function SocietyCard({ snapshot, logo, logoAlt, format }: { snapshot: CountdownS
   const square = format === "square";
   const mark = wide ? 254 : story ? 368 : square ? 250 : 320;
   const event = snapshot.event;
-  const showNumbers = !snapshot.expired && snapshot.totalMilliseconds >= 60_000;
+  const reveal = event.milestone === "theme-reveal";
+  const accent = reveal ? "#e5c5ff" : gold;
+  const title = event.milestone === "ball" ? "77th Annual Ball" : reveal ? "Theme Reveal" : event.name;
+  const showNumbers = !snapshot.expired && (event.milestone || snapshot.totalMilliseconds >= 60_000);
   return (
     <div style={{ ...flex, position: "absolute", top: wide ? 70 : story ? 238 : square ? 75 : 105, bottom: wide ? 62 : story ? 238 : square ? 73 : 100, left: wide ? 76 : 82, right: wide ? 76 : 82, alignItems: "center", flexDirection: wide ? "row" : "column", justifyContent: "center", gap: wide ? 58 : story ? 55 : square ? 28 : 36 }}>
-      <div style={{ ...flex, width: mark, height: mark, alignItems: "center", justifyContent: "center", flexShrink: 0, background: cream, border: `4px solid ${gold}`, borderRadius: wide ? 32 : 45 }}>
+      <div style={{ ...flex, width: mark, height: mark, alignItems: "center", justifyContent: "center", flexShrink: 0, background: cream, border: `4px solid ${accent}`, borderRadius: wide ? 32 : 45 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logo} width={mark - 24} height={mark - 24} alt={logoAlt} />
       </div>
       <div style={{ ...flex, width: wide ? 672 : "100%", flexDirection: "column", alignItems: wide ? "flex-start" : "center", textAlign: wide ? "left" : "center", gap: wide ? 15 : story ? 34 : 23 }}>
-        <div style={{ ...flex, color: goldSoft, fontWeight: 700, fontSize: wide ? 21 : story ? 30 : 24, letterSpacing: wide ? 3 : 4 }}>MOBILE MARDI GRAS 2027</div>
+        <div style={{ ...flex, color: goldSoft, fontWeight: 700, fontSize: wide ? 21 : story ? 30 : 24, letterSpacing: wide ? 3 : 4 }}>{event.milestone ? "THE ETRUSCANS • 2028 BALL" : "MOBILE MARDI GRAS 2027"}</div>
         <div style={{ ...flex, flexDirection: "column", alignItems: wide ? "flex-start" : "center", fontSize: wide ? 53 : story ? 72 : square ? 59 : 66, fontWeight: 700, lineHeight: 1.06, letterSpacing: -1.7 }}>
-          {eventNameLines(event.name).map((line) => <div key={line} style={flex}>{line}</div>)}
+          {eventNameLines(title).map((line) => <div key={line} style={flex}>{line}</div>)}
         </div>
         <div style={{ ...flex, color: goldSoft, fontSize: wide ? 28 : story ? 38 : 32, fontWeight: 700 }}>{event.fullDateLabel}</div>
         {showNumbers ? (
@@ -133,10 +136,11 @@ function SocietyCard({ snapshot, logo, logoAlt, format }: { snapshot: CountdownS
             {[
               { value: String(snapshot.days), label: "DAYS" },
               { value: String(snapshot.hours).padStart(2, "0"), label: "HOURS" },
-              { value: String(snapshot.minutes).padStart(2, "0"), label: "MINUTES" }
+              { value: String(snapshot.minutes).padStart(2, "0"), label: "MINUTES" },
+              ...(event.milestone ? [{ value: String(snapshot.seconds).padStart(2, "0"), label: "SECONDS" }] : [])
             ].map(({ value, label }) => (
-              <div key={label} style={{ ...flex, flex: 1, flexDirection: "column", alignItems: "center", padding: wide ? "10px 5px" : story ? "22px 8px" : "16px 8px", border: "1px solid rgba(255,201,40,0.45)", borderRadius: wide ? 15 : 22, background: "rgba(23,4,47,0.65)" }}>
-                <div style={{ ...flex, color: gold, fontWeight: 700, fontSize: wide ? 72 : story ? 112 : 90, lineHeight: 1 }}>{value}</div>
+              <div key={label} style={{ ...flex, flex: 1, flexDirection: "column", alignItems: "center", padding: wide ? "10px 5px" : story ? "22px 8px" : "16px 8px", border: reveal ? "1px solid rgba(229,197,255,0.48)" : "1px solid rgba(255,201,40,0.45)", borderRadius: wide ? 15 : 22, background: "rgba(23,4,47,0.65)" }}>
+                <div style={{ ...flex, color: accent, fontWeight: 700, fontSize: wide ? 72 : story ? 112 : 90, lineHeight: 1 }}>{value}</div>
                 <div style={{ ...flex, marginTop: 5, color: cream, fontWeight: 700, fontSize: wide ? 17 : story ? 27 : 22, letterSpacing: 2 }}>{label}</div>
               </div>
             ))}

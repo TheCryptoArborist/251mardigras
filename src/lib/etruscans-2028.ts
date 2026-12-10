@@ -2,16 +2,16 @@ export const ETRUSCANS_2028_PATH = "/mystic-societies/etruscans/2028-ball-countd
 
 export const ETRUSCANS_2028_MILESTONES = [
   {
-    id: "ball",
-    title: "77th Annual Ball",
-    dateTime: "2028-01-29T20:00:00-06:00",
-    reached: "The scheduled ball time has arrived."
-  },
-  {
     id: "theme-reveal",
     title: "Theme Reveal",
     dateTime: "2027-04-08T19:00:00-05:00",
     reached: "The scheduled theme reveal time has arrived."
+  },
+  {
+    id: "ball",
+    title: "77th Annual Ball",
+    dateTime: "2028-01-29T20:00:00-06:00",
+    reached: "The scheduled ball time has arrived."
   }
 ] as const;
 

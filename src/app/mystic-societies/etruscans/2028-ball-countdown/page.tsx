@@ -1,17 +1,46 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Etruscans2028Countdowns } from "@/components/Etruscans2028Countdowns";
-import { ETRUSCANS_BALL_COUNTDOWN } from "@/lib/countdown-share";
+import { COUNTDOWN_CARD_SIZES, ETRUSCANS_2028_COUNTDOWNS, ETRUSCANS_BALL_COUNTDOWN, buildCountdownCardUrl, formatCountdownRemaining, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot } from "@/lib/countdown-share";
 import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
-import { createPageMetadata } from "@/lib/seo";
+import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import styles from "./countdown.module.css";
 
-export const metadata = createPageMetadata({
-  title: "77th Etruscans Ball Countdown | 2028",
-  description: "Count down to the 77th Etruscans Mystic Society Ball on January 29, 2028 and the theme reveal on April 8, 2027. Both countdowns are in Central Time.",
-  path: ETRUSCANS_2028_PATH
-});
+type PageProps = { searchParams: Promise<{ at?: string | string[]; milestone?: string | string[] }> };
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const { at, milestone } = await searchParams;
+  const selection = ETRUSCANS_2028_COUNTDOWNS.find((item) => item.id === milestone);
+  const event = (selection ?? ETRUSCANS_2028_COUNTDOWNS[0]).event;
+  const now = Date.now();
+  const value = typeof at === "string" ? at : undefined;
+  const shared = selection !== undefined && isValidCountdownSnapshotTimestamp(value, now);
+  const snapshot = parseCountdownSnapshot(shared ? value : undefined, now, event);
+  const title = "77th Etruscans Ball Countdown | 2028";
+  const socialTitle = selection ? (shared && !snapshot.expired
+    ? `${formatCountdownRemaining(snapshot)} until the ${event.name}`
+    : event.name) : title;
+  const description = selection
+    ? `${event.name} • ${event.fullDateLabel}.${shared ? ` Countdown as of ${snapshot.dateLabel}.` : ""} See the live countdown on MG251.xyz.`
+    : "Count down to the 77th Etruscans Mystic Society Ball on January 29, 2028 and the theme reveal on April 8, 2027. Both countdowns are in Central Time.";
+  const image = absoluteUrl(buildCountdownCardUrl(snapshot, "preview"));
+  const metadata = createPageMetadata({ title, description, path: ETRUSCANS_2028_PATH, image, imageAlt: socialTitle });
+  const socialParams = new URLSearchParams();
+  if (selection) socialParams.set("milestone", selection.id);
+  if (shared) socialParams.set("at", String(snapshot.at));
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      title: socialTitle,
+      url: absoluteUrl(`${ETRUSCANS_2028_PATH}${socialParams.size ? `?${socialParams}` : ""}`),
+      images: [{ url: image, ...COUNTDOWN_CARD_SIZES.preview, type: "image/png", alt: socialTitle }]
+    },
+    twitter: { ...metadata.twitter, title: socialTitle }
+  };
+}
 
 export default function Etruscans2028BallCountdownPage() {
   return (

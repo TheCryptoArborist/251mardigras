@@ -59,12 +59,12 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
   const { event } = snapshot;
   const isParadeShare = Boolean(event.paradeId);
   const isEventShare = Boolean(event.paradeId || event.societyId);
-  const hasQuickShare = event.theme === "fantasy-island";
+  const hasQuickShare = event.theme === "fantasy-island" || Boolean(event.milestone);
   const preset = COUNTDOWN_PLATFORM_PRESETS[platform];
   const size = COUNTDOWN_CARD_SIZES[format];
   const eventKey = event.societyId ?? event.paradeId ?? "first-downtown";
   const identityHeader = event.societyId ? "X-Countdown-Society-Id" : "X-Countdown-Parade-Id";
-  const cardKey = `${eventKey}-${event.theme ?? "classic"}-${platform}-${snapshot.at}-${format}`;
+  const cardKey = `${eventKey}-${event.theme ?? event.milestone ?? "classic"}-${platform}-${snapshot.at}-${format}`;
   const card = preparedCard?.key === cardKey ? preparedCard : null;
   const shareUrl = buildCountdownShareUrl(snapshot, platform);
   const shareTitle = getCountdownShareTitle(snapshot);
@@ -113,7 +113,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
         if (response.headers.get("X-Countdown-Snapshot-At") !== String(snapshot.at)) {
           throw new RangeError("The card time doesn’t match your device. Check your device’s clock, then choose Update time.");
         }
-        if (response.headers.get(identityHeader) !== eventKey || response.headers.get("X-Countdown-Theme") !== (event.theme ?? null)) {
+        if (response.headers.get(identityHeader) !== eventKey || response.headers.get("X-Countdown-Theme") !== (event.theme ?? null) || response.headers.get("X-Countdown-Milestone") !== (event.milestone ?? null)) {
           throw new Error("The card doesn’t match the selected event.");
         }
         const blob = await response.blob();
@@ -144,7 +144,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
       window.clearTimeout(timeout);
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [snapshot, platform, format, eventKey, identityHeader, cardKey, event.theme, retry]);
+  }, [snapshot, platform, format, eventKey, identityHeader, cardKey, event.theme, event.milestone, retry]);
 
   useEffect(() => {
     if (!copied) return;
