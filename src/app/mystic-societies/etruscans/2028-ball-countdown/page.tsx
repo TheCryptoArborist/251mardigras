@@ -5,6 +5,7 @@ import { Etruscans2028Countdowns } from "@/components/Etruscans2028Countdowns";
 import { ETRUSCANS_BALL_COUNTDOWN } from "@/lib/countdown-share";
 import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
 import { createPageMetadata } from "@/lib/seo";
+import styles from "./countdown.module.css";
 
 export const metadata = createPageMetadata({
   title: "77th Etruscans Ball Countdown | 2028",
@@ -14,7 +15,7 @@ export const metadata = createPageMetadata({
 
 export default function Etruscans2028BallCountdownPage() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white">
+    <section className={`${styles.page} relative isolate overflow-hidden bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white`}>
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 -z-10 h-96 w-96 rounded-full bg-parade-gold/15 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 -z-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
       <div className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-8 sm:pb-20 sm:pt-6">
