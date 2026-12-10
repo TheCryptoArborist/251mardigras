@@ -1,3 +1,17 @@
+/* Only the dedicated countdown takes over the full viewport. */
+:global(body):has(.scene) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #071e2b;
+}
+
+:global(#main-content):has(> .scene) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .scene {
   --fi-cream: #fff4d8;
   --fi-gold: #ffdb8a;
@@ -5,6 +19,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-height: 744px;
   overflow: hidden;
@@ -216,7 +231,7 @@
   .scenery { width: 154%; left: -34%; }
   .wrap { width: calc(100% - 36px); }
   .back { margin-top: 5px; font-size: 12px; }
-  .content { grid-template-columns: 1fr; grid-template-areas: "intro" "logo" "timer"; gap: 0; padding: 4px 0 25px; }
+  .content { grid-template-columns: 1fr; grid-template-areas: "intro" "logo" "timer"; align-content: start; gap: 0; padding: 4px 0 25px; }
   .society { gap: 9px; }
   .societyLogo { width: 40px; height: 40px; padding: 4px; }
   .eyebrow { font-size: 9px; }
