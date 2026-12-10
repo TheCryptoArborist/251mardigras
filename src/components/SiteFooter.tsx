@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ExternalLink, HeartHandshake } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
 import { BUY_ME_COFFEE_URL, MOBILE_CARNIVAL_MUSEUM_URL, PATREON_SUPPORT_URL, YOUTUBE_SUPPORTER_URL } from "@/lib/seed-data";
 
 const FACEBOOK_SUPPORTER_URL =
@@ -97,6 +98,29 @@ const dataSources = [
 export function SiteFooter() {
   const pathname = usePathname();
   const showSupportLinks = pathname !== "/";
+
+  if (pathname === FANTASY_ISLAND_COUNTDOWN.path) {
+    return (
+      <footer className="border-t border-[#d5c593]/25 bg-[#071e2b] text-[#b2d0cb]">
+        <div className="mx-auto flex min-h-[61px] max-w-[1276px] flex-wrap items-center justify-between gap-x-4 gap-y-0 px-[18px] py-1.5 min-[681px]:px-[27px] min-[921px]:px-12">
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-sm text-[10px] font-semibold hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffdb8a] sm:text-xs">MG251.xyz</Link>
+          <nav aria-label="Support the coverage" className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-[7px] text-[10px] sm:gap-x-[11px] sm:text-[11px]">
+            <span className="text-[9px] font-bold sm:text-[10px]">Support the coverage</span>
+            {[
+              { label: "Patreon", href: PATREON_SUPPORT_URL },
+              { label: "YouTube", href: YOUTUBE_SUPPORTER_URL },
+              { label: "Coffee", href: BUY_ME_COFFEE_URL }
+            ].map(({ label, href }, index) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-x-[7px] rounded-sm font-bold text-[#ffdb8a] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffdb8a] sm:gap-x-[11px]">
+                {index > 0 ? <span className="h-2.5 w-px bg-[#9cbbab]/35" aria-hidden="true" /> : null}
+                {label}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="border-t border-parade-line bg-gradient-to-r from-white via-parade-cream to-parade-purpleMist">

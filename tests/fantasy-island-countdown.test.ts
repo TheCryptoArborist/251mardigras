@@ -48,10 +48,12 @@ test("every share-card format identifies the event theme without changing the cl
     assert.equal(themedCard.searchParams.get("society"), "etruscans");
     assert.equal(themedCard.searchParams.get("theme"), "fantasy-island");
     assert.equal(themedCard.searchParams.get("format"), format);
+    assert.equal(themedCard.searchParams.get("v"), "7");
     assert.equal(themedCard.searchParams.get("download"), "1");
     assert.match(getCountdownCardFilename(themed, format), /^mg251-etruscans-fantasy-island-/);
     const classicCard = new URL(buildCountdownCardUrl(classic, format), "https://mg251.xyz");
     assert.equal(classicCard.searchParams.has("theme"), false);
+    assert.equal(classicCard.searchParams.get("v"), "6");
     assert.doesNotMatch(getCountdownCardFilename(classic, format), /fantasy-island/);
   }
 });
