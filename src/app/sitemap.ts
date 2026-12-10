@@ -7,6 +7,8 @@ import { ARCADE_GAMES } from "@/lib/arcade";
 import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
 import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
 
+import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
+
 const paradeSchedule = paradeSchedule2027 as ParadeSchedule;
 
 const staticRoutes: MetadataRoute.Sitemap = [
@@ -33,6 +35,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/history"), changeFrequency: "monthly", priority: 0.8 },
   { url: absoluteUrl("/mystic-societies/etruscans"), changeFrequency: "monthly", priority: 0.72 },
   { url: absoluteUrl(FANTASY_ISLAND_COUNTDOWN.path), changeFrequency: "weekly", priority: 0.72 },
+  { url: absoluteUrl(MOBILE_MYSTICS_BALL_COUNTDOWN.path), changeFrequency: "weekly", priority: 0.72 },
   { url: absoluteUrl(ETRUSCANS_2028_PATH), changeFrequency: "weekly", priority: 0.72 },
   { url: absoluteUrl("/schedule"), changeFrequency: "weekly", priority: 0.8 }
 ];

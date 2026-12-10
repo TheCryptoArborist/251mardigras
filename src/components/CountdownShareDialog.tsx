@@ -21,6 +21,8 @@ import {
   type SharePlatform
 } from "@/lib/countdown-share";
 
+import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
+
 type PreparedCard = { file: File; url: string; key: string };
 type ShareDraft = { snapshot: CountdownSnapshot; caption: string; edited: boolean };
 const focusStyle = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright";
@@ -59,7 +61,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
   const { event } = snapshot;
   const isParadeShare = Boolean(event.paradeId);
   const isEventShare = Boolean(event.paradeId || event.societyId);
-  const hasQuickShare = event.theme === "fantasy-island" || Boolean(event.milestone);
+  const hasQuickShare = event.theme === "fantasy-island" || Boolean(event.milestone) || event.societyId === MOBILE_MYSTICS_BALL_COUNTDOWN.event.societyId;
   const preset = COUNTDOWN_PLATFORM_PRESETS[platform];
   const size = COUNTDOWN_CARD_SIZES[format];
   const eventKey = event.societyId ?? event.paradeId ?? "first-downtown";
