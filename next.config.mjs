@@ -4,7 +4,7 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/play/moonpie-motorway": ["./games/moonpie-motorway/dist/**/*"],
     "/play/moonpie-motorway/**": ["./games/moonpie-motorway/dist/**/*"],
-    "/api/countdown-card": ["./public/images/parade-share-banner.jpg"],
+    "/api/countdown-card": ["./public/images/parade-share-banner.jpg", "./public/images/mystic-societies/etruscans-logo.svg"],
     "/api/events/*/share-card": [
       "./public/images/event-flyers/**/*",
       "./public/images/event-logos/**/*",

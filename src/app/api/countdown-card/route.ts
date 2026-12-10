@@ -1,5 +1,5 @@
 import { renderCountdownCard } from "@/lib/countdown-card";
-import { COUNTDOWN_CARD_SIZES, DEFAULT_COUNTDOWN_EVENT, getCountdownCardFilename, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot, type CardFormat } from "@/lib/countdown-share";
+import { COUNTDOWN_CARD_SIZES, DEFAULT_COUNTDOWN_EVENT, getCountdownCardFilename, getSocietyCountdown, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot, type CardFormat, type CountdownEvent } from "@/lib/countdown-share";
 import { getParadeShareEvent } from "@/lib/parade-share";
 
 export const runtime = "nodejs";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const FORMATS = Object.keys(COUNTDOWN_CARD_SIZES) as CardFormat[];
 // OpenNext otherwise varies Netlify's cache only by framework query parameters.
-const NETLIFY_VARY = "query=at|parade|format|download|v";
+const NETLIFY_VARY = "query=at|parade|society|format|download|v";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -17,9 +17,14 @@ export async function GET(request: Request) {
   }
 
   const paradeId = url.searchParams.get("parade");
-  const event = paradeId === null ? DEFAULT_COUNTDOWN_EVENT : getParadeShareEvent(paradeId);
+  const societyId = url.searchParams.get("society");
+  if (paradeId !== null && societyId !== null) {
+    return Response.json({ error: "Choose one countdown event." }, { status: 400, headers: { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store", "Netlify-Vary": NETLIFY_VARY } });
+  }
+  const event: CountdownEvent | null | undefined = societyId !== null ? getSocietyCountdown(societyId)?.event
+    : paradeId === null ? DEFAULT_COUNTDOWN_EVENT : getParadeShareEvent(paradeId);
   if (!event) {
-    return Response.json({ error: "This parade was not found in the schedule." }, { status: 404, headers: { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store", "Netlify-Vary": NETLIFY_VARY } });
+    return Response.json({ error: societyId === null ? "This parade was not found in the schedule." : "This society countdown was not found." }, { status: 404, headers: { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store", "Netlify-Vary": NETLIFY_VARY } });
   }
 
   const now = Date.now();
@@ -32,7 +37,7 @@ export async function GET(request: Request) {
     "Netlify-CDN-Cache-Control": frozenSnapshot ? "public, durable, s-maxage=3600" : "no-store",
     "Netlify-Vary": NETLIFY_VARY,
     "X-Countdown-Snapshot-At": String(snapshot.at),
-    "X-Countdown-Parade-Id": event.paradeId ?? "first-downtown",
+    ...(societyId === null ? { "X-Countdown-Parade-Id": event.paradeId ?? "first-downtown" } : { "X-Countdown-Society-Id": societyId }),
     "X-Content-Type-Options": "nosniff"
   };
 

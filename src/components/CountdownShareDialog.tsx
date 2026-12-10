@@ -58,9 +58,11 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
   const { snapshot, caption } = draft;
   const { event } = snapshot;
   const isParadeShare = Boolean(event.paradeId);
+  const isEventShare = Boolean(event.paradeId || event.societyId);
   const preset = COUNTDOWN_PLATFORM_PRESETS[platform];
   const size = COUNTDOWN_CARD_SIZES[format];
-  const eventKey = event.paradeId ?? "first-downtown";
+  const eventKey = event.societyId ?? event.paradeId ?? "first-downtown";
+  const identityHeader = event.societyId ? "X-Countdown-Society-Id" : "X-Countdown-Parade-Id";
   const cardKey = `${eventKey}-${platform}-${snapshot.at}-${format}`;
   const card = preparedCard?.key === cardKey ? preparedCard : null;
   const shareUrl = buildCountdownShareUrl(snapshot, platform);
@@ -69,8 +71,8 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
   const cardAlt = !snapshot.hasScheduledTime
     ? `${event.name}. ${eventDetails}. ${remaining}. Captured ${snapshot.dateLabel}. MG251.xyz.`
     : snapshot.expired
-      ? `MG251: ${event.name}. ${eventDetails}. The scheduled start has arrived. Check the current schedule.`
-      : `${remaining} until ${isParadeShare ? event.name : "Mobile’s first downtown parade"}. ${isParadeShare ? eventDetails : `${event.name}, ${eventDetails}`}. Captured ${snapshot.dateLabel}. MG251.xyz.`;
+      ? `MG251: ${event.name}. ${eventDetails}. The scheduled start has arrived.`
+      : `${remaining} until ${isEventShare ? event.name : "Mobile’s first downtown parade"}. ${isEventShare ? eventDetails : `${event.name}, ${eventDetails}`}. Captured ${snapshot.dateLabel}. MG251.xyz.`;
   const facebookLinkShare = platform === "facebook" && format === "preview";
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: shareUrl })}`;
   // The caption already contains its snapshot URL, so do not append it twice.
@@ -108,8 +110,8 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
         if (response.headers.get("X-Countdown-Snapshot-At") !== String(snapshot.at)) {
           throw new RangeError("The card time doesn’t match your device. Check your device’s clock, then choose Update time.");
         }
-        if (response.headers.get("X-Countdown-Parade-Id") !== eventKey) {
-          throw new Error("The card doesn’t match the selected parade.");
+        if (response.headers.get(identityHeader) !== eventKey) {
+          throw new Error("The card doesn’t match the selected event.");
         }
         const blob = await response.blob();
         if (!blob.type.startsWith("image/png") || !blob.size) throw new Error("Invalid card");
@@ -139,7 +141,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
       window.clearTimeout(timeout);
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [snapshot, platform, format, eventKey, cardKey, retry]);
+  }, [snapshot, platform, format, eventKey, identityHeader, cardKey, retry]);
 
   useEffect(() => {
     if (!copied) return;
@@ -256,7 +258,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
             ))}
           </div>
 
-          {isParadeShare ? (
+          {isEventShare ? (
             <div className="mt-3 rounded-xl border border-parade-gold/25 bg-white/5 px-3 py-2.5">
               <p className="break-words text-sm font-black text-parade-goldBright">{event.name}</p>
               <p className="mt-1 text-xs leading-5 text-purple-100">{eventDetails}</p>
@@ -298,7 +300,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
                   </div>
                 ) : <p className="flex items-center gap-2 text-sm text-purple-100" role="status"><LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Preparing your {preset.label} card…</p>}
               </div>
-              <p className="mt-2 text-center text-xs leading-5 text-purple-200">{size.width} × {size.height} PNG • {!snapshot.hasScheduledTime ? remaining : snapshot.expired ? "Parade planning" : `${remaining} to go`}</p>
+              <p className="mt-2 text-center text-xs leading-5 text-purple-200">{size.width} × {size.height} PNG • {!snapshot.hasScheduledTime ? remaining : snapshot.expired ? (event.societyId ? remaining : "Parade planning") : `${remaining} to go`}</p>
             </section>
 
             <section aria-labelledby="countdown-caption-heading" className="min-w-0">
