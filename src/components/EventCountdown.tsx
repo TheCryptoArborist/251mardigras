@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
+import { Share2 } from "lucide-react";
+import { createCountdownSnapshot, type CountdownEvent, type CountdownSnapshot } from "@/lib/countdown-share";
 import { useEffect, useMemo, useState } from "react";
+
+const CountdownShareDialog = dynamic(() => import("@/components/CountdownShareDialog").then((module) => module.CountdownShareDialog), { ssr: false });
 
 type CountdownParts = {
   days: number;
@@ -20,6 +25,7 @@ type EventCountdownProps = {
   locationLabel?: string;
   logoSrc?: string;
   logoAlt?: string;
+  shareEvent?: CountdownEvent;
 };
 
 function getCountdownParts(targetTime: number): CountdownParts {
@@ -47,10 +53,12 @@ export function EventCountdown({
   dateLabel,
   locationLabel,
   logoSrc,
-  logoAlt
+  logoAlt,
+  shareEvent
 }: EventCountdownProps) {
   const targetTime = useMemo(() => new Date(targetDateTime).getTime(), [targetDateTime]);
   const [timeLeft, setTimeLeft] = useState<CountdownParts | null>(null);
+  const [shareSnapshot, setShareSnapshot] = useState<CountdownSnapshot | null>(null);
 
   useEffect(() => {
     const updateCountdown = () => setTimeLeft(getCountdownParts(targetTime));
@@ -107,6 +115,12 @@ export function EventCountdown({
           </div>
         )}
       </div>
+      {shareEvent ? (
+        <button type="button" aria-haspopup="dialog" onClick={() => setShareSnapshot(createCountdownSnapshot(Date.now(), shareEvent))} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-parade-goldBright px-4 py-2 text-sm font-black text-parade-purpleDark transition hover:bg-parade-goldSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright">
+          <Share2 className="h-4 w-4" aria-hidden="true" /> Share countdown
+        </button>
+      ) : null}
+      {shareSnapshot ? <CountdownShareDialog snapshot={shareSnapshot} onClose={() => setShareSnapshot(null)} /> : null}
     </section>
   );
 }

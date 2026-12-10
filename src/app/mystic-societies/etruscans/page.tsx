@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CalendarDays, ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { EventCountdown } from "@/components/EventCountdown";
+import { COUNTDOWN_CARD_SIZES, ETRUSCANS_BALL_COUNTDOWN, buildCountdownCardUrl, formatCountdownRemaining, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot } from "@/lib/countdown-share";
+import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import {
   formatCommunityEventDate,
   fullEventLocation,
@@ -14,20 +16,34 @@ import {
 const officialWebsiteUrl = "https://theetruscans.org";
 const officialEmail = "etruscanswebmasters@gmail.com";
 const officialEmailComposeUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=etruscanswebmasters%40gmail.com&su=Question%20about%20The%20Etruscans";
-const etruscansLogoUrl = "/images/mystic-societies/etruscans-logo.svg";
-const etruscansBallDateTime = "2027-01-09T20:00:00-06:00";
-const etruscansBallDateLabel = "Saturday, January 9, 2027 • 8:00 PM CT";
+const { logoPath: etruscansLogoUrl, logoAlt: etruscansLogoAlt, event: etruscansBall, path: societyPath } = ETRUSCANS_BALL_COUNTDOWN;
 const kingQueenPhotoUrl = "https://theetruscans.org/wp-content/uploads/2026/03/IMG_2476-1-576x1024.jpeg";
 const emblemCouplePhotoUrl = "https://theetruscans.org/wp-content/uploads/2026/03/Emblem.jpg";
 
-export const metadata: Metadata = {
-  title: "The Etruscans Mystic Society | Mobile Mardi Gras",
-  description:
-    "Learn about The Etruscans Mystic Society, a Mobile Mardi Gras husband-and-wife non-parading organization organized in 1950, with a countdown to the 76th Etruscans Mystic Society Ball.",
-  alternates: {
-    canonical: "/mystic-societies/etruscans"
-  }
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ at?: string | string[] }> }): Promise<Metadata> {
+  const { at } = await searchParams;
+  const now = Date.now();
+  const value = typeof at === "string" ? at : undefined;
+  const shared = isValidCountdownSnapshotTimestamp(value, now);
+  const snapshot = parseCountdownSnapshot(value, now, etruscansBall);
+  const title = "The Etruscans Mystic Society | Mobile Mardi Gras";
+  const socialTitle = shared && !snapshot.expired ? `${formatCountdownRemaining(snapshot)} until the ${etruscansBall.name}` : title;
+  const description = shared
+    ? `${etruscansBall.name} • ${etruscansBall.fullDateLabel}. Countdown as of ${snapshot.dateLabel}. See the live countdown on MG251.xyz.`
+    : "Learn about The Etruscans Mystic Society, a Mobile Mardi Gras husband-and-wife non-parading organization organized in 1950, with a countdown to its 76th ball.";
+  const image = absoluteUrl(buildCountdownCardUrl(snapshot, "preview"));
+  const metadata = createPageMetadata({ title, description, path: societyPath, image, imageAlt: socialTitle });
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      title: socialTitle,
+      url: absoluteUrl(shared ? `${societyPath}?at=${snapshot.at}` : societyPath),
+      images: [{ url: image, ...COUNTDOWN_CARD_SIZES.preview, type: "image/png", alt: socialTitle }]
+    },
+    twitter: { ...metadata.twitter, title: socialTitle }
+  };
+}
 
 const ballPhotos = [
   {
@@ -66,7 +82,7 @@ export default function EtruscansMysticSocietyPage() {
                 <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[1.4rem] border border-parade-gold/45 bg-white p-2 shadow-glow ring-1 ring-white/20">
                   <Image
                     src={etruscansLogoUrl}
-                    alt="The Etruscans Mystic Society logo"
+                    alt={etruscansLogoAlt}
                     fill
                     sizes="96px"
                     className="object-contain p-1"
@@ -121,11 +137,12 @@ export default function EtruscansMysticSocietyPage() {
           eyebrow="Etruscans ball countdown"
           title="Countdown to the 76th Etruscans Mystic Society Ball"
           eventName="The Etruscans Mystic Society"
-          targetDateTime={etruscansBallDateTime}
-          dateLabel={etruscansBallDateLabel}
+          targetDateTime={ETRUSCANS_BALL_COUNTDOWN.targetDateTime}
+          dateLabel={`${etruscansBall.weekdayDateLabel} • ${etruscansBall.timeLabel}`}
+          shareEvent={etruscansBall}
           locationLabel="Mobile Mardi Gras mystic ball"
           logoSrc={etruscansLogoUrl}
-          logoAlt="The Etruscans Mystic Society logo"
+          logoAlt={etruscansLogoAlt}
         />
 
         <section className="rounded-[1.5rem] border border-parade-gold/35 bg-white p-5 shadow-card sm:p-6">

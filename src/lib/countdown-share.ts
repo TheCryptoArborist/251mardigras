@@ -36,6 +36,8 @@ export type TimeRemaining = {
 export type CountdownEvent = {
   /** Present only when sharing an individual entry from the parade schedule. */
   paradeId?: string;
+  /** Present only for registered mystic society countdowns. */
+  societyId?: string;
   name: string;
   date: string;
   dateLabel: string;
@@ -57,6 +59,30 @@ export const DEFAULT_COUNTDOWN_EVENT: CountdownEvent = {
   timeLabel: "6:30 PM CT",
   startsAt: Date.parse(FIRST_DOWNTOWN_PARADE_TARGET)
 };
+
+const ETRUSCANS_BALL_TARGET = "2027-01-09T20:00:00-06:00";
+
+export const ETRUSCANS_BALL_COUNTDOWN = {
+  path: "/mystic-societies/etruscans",
+  logoPath: "/images/mystic-societies/etruscans-logo.svg",
+  logoAlt: "The Etruscans Mystic Society logo",
+  targetDateTime: ETRUSCANS_BALL_TARGET,
+  event: {
+    societyId: "etruscans",
+    name: "76th Etruscans Mystic Society Ball",
+    date: "2027-01-09",
+    dateLabel: "January 9, 2027",
+    shortDateLabel: "Jan. 9, 2027",
+    weekdayDateLabel: "Saturday, January 9, 2027",
+    fullDateLabel: "January 9, 2027 • 8:00 PM CT",
+    timeLabel: "8:00 PM CT",
+    startsAt: Date.parse(ETRUSCANS_BALL_TARGET)
+  } satisfies CountdownEvent
+} as const;
+
+export function getSocietyCountdown(id: string) {
+  return id === ETRUSCANS_BALL_COUNTDOWN.event.societyId ? ETRUSCANS_BALL_COUNTDOWN : undefined;
+}
 
 export type CountdownSnapshot = TimeRemaining & {
   event: CountdownEvent;
@@ -201,36 +227,44 @@ export function formatCountdownRemaining(snapshot: CountdownSnapshot, compact = 
 }
 
 export function buildCountdownShareUrl(snapshot: CountdownSnapshot, source: SharePlatform | "share" = "share") {
-  const path = snapshot.event.paradeId ? `/schedule/${encodeURIComponent(snapshot.event.paradeId)}` : "/countdown";
+  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId) : undefined;
+  const path = society?.path ?? (snapshot.event.paradeId ? `/schedule/${encodeURIComponent(snapshot.event.paradeId)}` : "/countdown");
   const url = new URL(path, "https://mg251.xyz");
   url.searchParams.set("at", String(snapshot.at));
   url.searchParams.set("utm_source", source);
   url.searchParams.set("utm_medium", "social");
-  url.searchParams.set("utm_campaign", snapshot.event.paradeId ? "parade_share" : "mardi_gras_countdown");
+  url.searchParams.set("utm_campaign", society ? "society_countdown" : snapshot.event.paradeId ? "parade_share" : "mardi_gras_countdown");
   return url.toString();
 }
 
 export function buildCountdownCardUrl(snapshot: CountdownSnapshot, format: CardFormat, download = false) {
   const params = new URLSearchParams({ at: String(snapshot.at), format, v: "6" });
   if (snapshot.event.paradeId) params.set("parade", snapshot.event.paradeId);
+  if (snapshot.event.societyId) params.set("society", snapshot.event.societyId);
   if (download) params.set("download", "1");
   return `/api/countdown-card?${params.toString()}`;
 }
 
 export function getCountdownShareTitle(snapshot: CountdownSnapshot) {
-  return snapshot.event.paradeId ? `${snapshot.event.name} | Mobile Mardi Gras` : COUNTDOWN_SHARE_TITLE;
+  return snapshot.event.paradeId || snapshot.event.societyId ? `${snapshot.event.name} | Mobile Mardi Gras` : COUNTDOWN_SHARE_TITLE;
 }
 
 export function getCountdownCardFilename(snapshot: CountdownSnapshot, format: CardFormat) {
-  const parade = snapshot.event.paradeId?.replace(/[^a-z0-9-]/gi, "-").slice(0, 100);
-  const label = snapshot.expired ? "parade-plans" : !snapshot.hasScheduledTime ? "parade-details" : snapshot.totalMilliseconds < 60_000 ? "under-1-minute" : `${snapshot.days}d-${snapshot.hours}h-${snapshot.minutes}m`;
-  return `mg251-${parade ? `${parade}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
+  const eventId = (snapshot.event.societyId ?? snapshot.event.paradeId)?.replace(/[^a-z0-9-]/gi, "-").slice(0, 100);
+  const label = snapshot.expired ? (snapshot.event.societyId ? "ball-details" : "parade-plans") : !snapshot.hasScheduledTime ? "parade-details" : snapshot.totalMilliseconds < 60_000 ? "under-1-minute" : `${snapshot.days}d-${snapshot.hours}h-${snapshot.minutes}m`;
+  return `mg251-${eventId ? `${eventId}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
 }
 
 export function buildCountdownCaption(snapshot: CountdownSnapshot, platform: SharePlatform) {
   const remaining = formatCountdownRemaining(snapshot, platform === "x");
   const url = buildCountdownShareUrl(snapshot, platform);
   const selectedEvent = snapshot.event;
+  if (selectedEvent.societyId) {
+    const title = snapshot.expired ? `🎭 The scheduled start for the ${selectedEvent.name} has arrived.` : `🎭 ${remaining} until the ${selectedEvent.name}!`;
+    const link = COUNTDOWN_PLATFORM_PRESETS[platform].includeLinkInCaption ? url : "Find The Etruscans on MG251.xyz.";
+    const date = platform === "x" ? selectedEvent.shortDateLabel : selectedEvent.weekdayDateLabel;
+    return `${title}\n📅 ${date} • ${selectedEvent.timeLabel}\n${link}\nCountdown as of ${snapshot.dateLabel}. #MG251`;
+  }
   const individual = Boolean(selectedEvent.paradeId);
   const route = selectedEvent.route ? `\n📍 ${selectedEvent.route}` : "";
   if (platform === "x") {
