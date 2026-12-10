@@ -38,6 +38,7 @@ export type CountdownEvent = {
   paradeId?: string;
   /** Present only for registered mystic society countdowns. */
   societyId?: string;
+  theme?: "fantasy-island";
   name: string;
   date: string;
   dateLabel: string;
@@ -80,8 +81,20 @@ export const ETRUSCANS_BALL_COUNTDOWN = {
   } satisfies CountdownEvent
 } as const;
 
-export function getSocietyCountdown(id: string) {
-  return id === ETRUSCANS_BALL_COUNTDOWN.event.societyId ? ETRUSCANS_BALL_COUNTDOWN : undefined;
+export const FANTASY_ISLAND_COUNTDOWN = {
+  ...ETRUSCANS_BALL_COUNTDOWN,
+  path: "/mystic-societies/etruscans/ball-countdown",
+  themeName: "Fantasy Island",
+  artwork: "/images/mystic-societies/etruscans-fantasy-island-2027.webp",
+  artworkAlt: "Fantasy Island 2027 Etruscans medallion with a tropical island, pavilion, seaplane and hibiscus flowers",
+  event: { ...ETRUSCANS_BALL_COUNTDOWN.event, theme: "fantasy-island" } satisfies CountdownEvent
+} as const;
+
+export function getSocietyCountdown(id: string, theme: string | null = null) {
+  if (id !== ETRUSCANS_BALL_COUNTDOWN.event.societyId) return undefined;
+  if (theme === null) return ETRUSCANS_BALL_COUNTDOWN;
+  if (theme === FANTASY_ISLAND_COUNTDOWN.event.theme) return FANTASY_ISLAND_COUNTDOWN;
+  return undefined;
 }
 
 export type CountdownSnapshot = TimeRemaining & {
@@ -226,8 +239,8 @@ export function formatCountdownRemaining(snapshot: CountdownSnapshot, compact = 
   ).join(compact ? " " : ", ");
 }
 
-export function buildCountdownShareUrl(snapshot: CountdownSnapshot, source: SharePlatform | "share" = "share") {
-  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId) : undefined;
+export function buildCountdownShareUrl(snapshot: CountdownSnapshot, source: SharePlatform | "share" | "sms" = "share") {
+  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme) : undefined;
   const path = society?.path ?? (snapshot.event.paradeId ? `/schedule/${encodeURIComponent(snapshot.event.paradeId)}` : "/countdown");
   const url = new URL(path, "https://mg251.xyz");
   url.searchParams.set("at", String(snapshot.at));
@@ -241,18 +254,20 @@ export function buildCountdownCardUrl(snapshot: CountdownSnapshot, format: CardF
   const params = new URLSearchParams({ at: String(snapshot.at), format, v: "6" });
   if (snapshot.event.paradeId) params.set("parade", snapshot.event.paradeId);
   if (snapshot.event.societyId) params.set("society", snapshot.event.societyId);
+  if (snapshot.event.theme) params.set("theme", snapshot.event.theme);
   if (download) params.set("download", "1");
   return `/api/countdown-card?${params.toString()}`;
 }
 
 export function getCountdownShareTitle(snapshot: CountdownSnapshot) {
+  if (snapshot.event.theme === FANTASY_ISLAND_COUNTDOWN.event.theme) return `${FANTASY_ISLAND_COUNTDOWN.themeName} | ${snapshot.event.name}`;
   return snapshot.event.paradeId || snapshot.event.societyId ? `${snapshot.event.name} | Mobile Mardi Gras` : COUNTDOWN_SHARE_TITLE;
 }
 
 export function getCountdownCardFilename(snapshot: CountdownSnapshot, format: CardFormat) {
   const eventId = (snapshot.event.societyId ?? snapshot.event.paradeId)?.replace(/[^a-z0-9-]/gi, "-").slice(0, 100);
   const label = snapshot.expired ? (snapshot.event.societyId ? "ball-details" : "parade-plans") : !snapshot.hasScheduledTime ? "parade-details" : snapshot.totalMilliseconds < 60_000 ? "under-1-minute" : `${snapshot.days}d-${snapshot.hours}h-${snapshot.minutes}m`;
-  return `mg251-${eventId ? `${eventId}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
+  return `mg251-${eventId ? `${eventId}-` : ""}${snapshot.event.theme ? `${snapshot.event.theme}-` : ""}${label}-${format}-${snapshot.dateKey}-${snapshot.at}.png`;
 }
 
 export function buildCountdownCaption(snapshot: CountdownSnapshot, platform: SharePlatform) {
@@ -262,8 +277,9 @@ export function buildCountdownCaption(snapshot: CountdownSnapshot, platform: Sha
   if (selectedEvent.societyId) {
     const title = snapshot.expired ? `🎭 The scheduled start for the ${selectedEvent.name} has arrived.` : `🎭 ${remaining} until the ${selectedEvent.name}!`;
     const link = COUNTDOWN_PLATFORM_PRESETS[platform].includeLinkInCaption ? url : "Find The Etruscans on MG251.xyz.";
+    const theme = selectedEvent.theme === FANTASY_ISLAND_COUNTDOWN.event.theme ? `🌺 ${FANTASY_ISLAND_COUNTDOWN.themeName}\n` : "";
     const date = platform === "x" ? selectedEvent.shortDateLabel : selectedEvent.weekdayDateLabel;
-    return `${title}\n📅 ${date} • ${selectedEvent.timeLabel}\n${link}\nCountdown as of ${snapshot.dateLabel}. #MG251`;
+    return `${theme}${title}\n📅 ${date} • ${selectedEvent.timeLabel}\n${link}\nCountdown as of ${snapshot.dateLabel}. #MG251`;
   }
   const individual = Boolean(selectedEvent.paradeId);
   const route = selectedEvent.route ? `\n📍 ${selectedEvent.route}` : "";

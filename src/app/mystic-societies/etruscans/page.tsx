@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CalendarDays, ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { EventCountdown } from "@/components/EventCountdown";
-import { COUNTDOWN_CARD_SIZES, ETRUSCANS_BALL_COUNTDOWN, buildCountdownCardUrl, formatCountdownRemaining, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot } from "@/lib/countdown-share";
+import { COUNTDOWN_CARD_SIZES, ETRUSCANS_BALL_COUNTDOWN, FANTASY_ISLAND_COUNTDOWN, buildCountdownCardUrl, formatCountdownRemaining, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot } from "@/lib/countdown-share";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import {
   formatCommunityEventDate,
@@ -140,6 +140,7 @@ export default function EtruscansMysticSocietyPage() {
           targetDateTime={ETRUSCANS_BALL_COUNTDOWN.targetDateTime}
           dateLabel={`${etruscansBall.weekdayDateLabel} • ${etruscansBall.timeLabel}`}
           shareEvent={etruscansBall}
+          countdownPage={{ href: FANTASY_ISLAND_COUNTDOWN.path, label: "Open Fantasy Island countdown" }}
           locationLabel="Mobile Mardi Gras mystic ball"
           logoSrc={etruscansLogoUrl}
           logoAlt={etruscansLogoAlt}

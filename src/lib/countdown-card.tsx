@@ -8,6 +8,7 @@ import { COUNTDOWN_CARD_SIZES, formatCountdownRemaining, getSocietyCountdown, ty
 import { PARADE_SHARE_BANNER_PATH, PARADE_SHARE_BANNER_RATIO } from "@/lib/brand";
 
 import { MG251_YOUTUBE_HANDLE } from "@/lib/social-links";
+import { renderFantasyIslandCard } from "@/lib/fantasy-island-card";
 
 const purple = "#34125f";
 const purpleDark = "#21083f";
@@ -43,8 +44,9 @@ function getSocietyLogo(path: string) {
 }
 
 export async function renderCountdownCard(snapshot: CountdownSnapshot, format: CardFormat, headers?: HeadersInit) {
-  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId) : undefined;
+  const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme) : undefined;
   const artwork = await (society ? getSocietyLogo(society.logoPath) : getShareBanner());
+  if (snapshot.event.theme === "fantasy-island") return renderFantasyIslandCard(snapshot, format, artwork, headers);
   const size = COUNTDOWN_CARD_SIZES[format];
 
   return new ImageResponse(

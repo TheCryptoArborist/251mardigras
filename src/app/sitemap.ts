@@ -4,6 +4,7 @@ import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 import { getApprovedCommunityEvents } from "@/lib/community-events";
 import { absoluteUrl } from "@/lib/seo";
 import { ARCADE_GAMES } from "@/lib/arcade";
+import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
 
 const paradeSchedule = paradeSchedule2027 as ParadeSchedule;
 
@@ -30,6 +31,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/mardi-gras-gear/meyers-den"), changeFrequency: "weekly", priority: 0.7 },
   { url: absoluteUrl("/history"), changeFrequency: "monthly", priority: 0.8 },
   { url: absoluteUrl("/mystic-societies/etruscans"), changeFrequency: "monthly", priority: 0.72 },
+  { url: absoluteUrl(FANTASY_ISLAND_COUNTDOWN.path), changeFrequency: "weekly", priority: 0.72 },
   { url: absoluteUrl("/schedule"), changeFrequency: "weekly", priority: 0.8 }
 ];
 

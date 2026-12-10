@@ -4,7 +4,11 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/play/moonpie-motorway": ["./games/moonpie-motorway/dist/**/*"],
     "/play/moonpie-motorway/**": ["./games/moonpie-motorway/dist/**/*"],
-    "/api/countdown-card": ["./public/images/parade-share-banner.jpg", "./public/images/mystic-societies/etruscans-logo.svg"],
+    "/api/countdown-card": [
+      "./public/images/parade-share-banner.jpg",
+      "./public/images/mystic-societies/etruscans-logo.svg",
+      "./public/images/mystic-societies/etruscans-fantasy-island-2027.webp"
+    ],
     "/api/events/*/share-card": [
       "./public/images/event-flyers/**/*",
       "./public/images/event-logos/**/*",
