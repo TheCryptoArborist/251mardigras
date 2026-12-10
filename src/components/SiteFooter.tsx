@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ExternalLink, HeartHandshake } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
+import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
 import { BUY_ME_COFFEE_URL, MOBILE_CARNIVAL_MUSEUM_URL, PATREON_SUPPORT_URL, YOUTUBE_SUPPORTER_URL } from "@/lib/seed-data";
 
 const FACEBOOK_SUPPORTER_URL =
@@ -99,9 +100,10 @@ export function SiteFooter() {
   const pathname = usePathname();
   const showSupportLinks = pathname !== "/";
 
-  if (pathname === FANTASY_ISLAND_COUNTDOWN.path) {
+  const fantasyIsland = pathname === FANTASY_ISLAND_COUNTDOWN.path;
+  if (fantasyIsland || pathname === ETRUSCANS_2028_PATH) {
     return (
-      <footer className="border-t border-[#d5c593]/25 bg-[#071e2b] text-[#b2d0cb]">
+      <footer className={`border-t border-[#d5c593]/25 ${fantasyIsland ? "bg-[#071e2b] text-[#b2d0cb]" : "bg-parade-purpleDeep text-purple-100"}`}>
         <div className="mx-auto flex min-h-[61px] max-w-[1276px] flex-wrap items-center justify-between gap-x-4 gap-y-0 px-[18px] py-1.5 min-[681px]:px-[27px] min-[921px]:px-12">
           <Link href="/" className="inline-flex min-h-11 items-center rounded-sm text-[10px] font-semibold hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffdb8a] sm:text-xs">MG251.xyz</Link>
           <nav aria-label="Support the coverage" className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-[7px] text-[10px] sm:gap-x-[11px] sm:text-[11px]">

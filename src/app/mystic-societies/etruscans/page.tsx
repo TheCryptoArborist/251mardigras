@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CalendarDays, ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { EventCountdown } from "@/components/EventCountdown";
+import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
 import { COUNTDOWN_CARD_SIZES, ETRUSCANS_BALL_COUNTDOWN, FANTASY_ISLAND_COUNTDOWN, buildCountdownCardUrl, formatCountdownRemaining, isValidCountdownSnapshotTimestamp, parseCountdownSnapshot } from "@/lib/countdown-share";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import {
@@ -145,6 +146,16 @@ export default function EtruscansMysticSocietyPage() {
           logoSrc={etruscansLogoUrl}
           logoAlt={etruscansLogoAlt}
         />
+
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] border border-parade-gold/35 bg-parade-cream p-5 shadow-card sm:p-6" aria-labelledby="etruscans-2028-link-heading">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.16em] text-parade-purple">Looking ahead to 2028</p>
+            <h2 id="etruscans-2028-link-heading" className="mt-1 text-xl font-black text-parade-purpleDark sm:text-2xl">77th Annual Ball &amp; Theme Reveal</h2>
+          </div>
+          <Link href={ETRUSCANS_2028_PATH} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-parade-purple px-4 py-2 text-sm font-black text-white hover:bg-parade-purpleDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parade-purple">
+            Open 2028 countdowns <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
 
         <section className="rounded-[1.5rem] border border-parade-gold/35 bg-white p-5 shadow-card sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
