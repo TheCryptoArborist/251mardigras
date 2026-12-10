@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Share2 } from "lucide-react";
+import { ArrowRight, Share2 } from "lucide-react";
 import { createCountdownSnapshot, type CountdownEvent, type CountdownSnapshot } from "@/lib/countdown-share";
 import { useEffect, useMemo, useState } from "react";
 
@@ -26,6 +27,7 @@ type EventCountdownProps = {
   logoSrc?: string;
   logoAlt?: string;
   shareEvent?: CountdownEvent;
+  countdownPage?: { href: string; label: string };
 };
 
 function getCountdownParts(targetTime: number): CountdownParts {
@@ -54,7 +56,8 @@ export function EventCountdown({
   locationLabel,
   logoSrc,
   logoAlt,
-  shareEvent
+  shareEvent,
+  countdownPage
 }: EventCountdownProps) {
   const targetTime = useMemo(() => new Date(targetDateTime).getTime(), [targetDateTime]);
   const [timeLeft, setTimeLeft] = useState<CountdownParts | null>(null);
@@ -115,10 +118,19 @@ export function EventCountdown({
           </div>
         )}
       </div>
-      {shareEvent ? (
-        <button type="button" aria-haspopup="dialog" onClick={() => setShareSnapshot(createCountdownSnapshot(Date.now(), shareEvent))} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-parade-goldBright px-4 py-2 text-sm font-black text-parade-purpleDark transition hover:bg-parade-goldSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright">
-          <Share2 className="h-4 w-4" aria-hidden="true" /> Share countdown
-        </button>
+      {countdownPage || shareEvent ? (
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          {countdownPage ? (
+            <Link href={countdownPage.href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-parade-goldBright px-4 py-2 text-sm font-black text-parade-purpleDark transition hover:bg-parade-goldSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright">
+              {countdownPage.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : null}
+          {shareEvent ? (
+            <button type="button" aria-haspopup="dialog" onClick={() => setShareSnapshot(createCountdownSnapshot(Date.now(), shareEvent))} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-parade-goldBright/60 px-4 py-2 text-sm font-black transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright ${countdownPage ? "text-white hover:bg-white/10" : "bg-parade-goldBright text-parade-purpleDark hover:bg-parade-goldSoft"}`}>
+              <Share2 className="h-4 w-4" aria-hidden="true" /> Share countdown
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {shareSnapshot ? <CountdownShareDialog snapshot={shareSnapshot} onClose={() => setShareSnapshot(null)} /> : null}
     </section>

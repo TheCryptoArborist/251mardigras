@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Copy, Download, ExternalLink, Link2, LoaderCircle, RefreshCw, Share2, X } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Link2, LoaderCircle, MessageSquare, RefreshCw, Share2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SocialBrandIcon } from "@/components/SocialBrandIcon";
 import type { SocialPlatform } from "@/lib/social-links";
@@ -59,13 +59,16 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
   const { event } = snapshot;
   const isParadeShare = Boolean(event.paradeId);
   const isEventShare = Boolean(event.paradeId || event.societyId);
+  const hasQuickShare = event.theme === "fantasy-island";
   const preset = COUNTDOWN_PLATFORM_PRESETS[platform];
   const size = COUNTDOWN_CARD_SIZES[format];
   const eventKey = event.societyId ?? event.paradeId ?? "first-downtown";
   const identityHeader = event.societyId ? "X-Countdown-Society-Id" : "X-Countdown-Parade-Id";
-  const cardKey = `${eventKey}-${platform}-${snapshot.at}-${format}`;
+  const cardKey = `${eventKey}-${event.theme ?? "classic"}-${platform}-${snapshot.at}-${format}`;
   const card = preparedCard?.key === cardKey ? preparedCard : null;
   const shareUrl = buildCountdownShareUrl(snapshot, platform);
+  const shareTitle = getCountdownShareTitle(snapshot);
+  const smsUrl = `sms:?&body=${encodeURIComponent(`${shareTitle}\n${buildCountdownShareUrl(snapshot, "sms")}`)}`;
   const remaining = formatCountdownRemaining(snapshot);
   const eventDetails = `${event.fullDateLabel}${event.route ? ` • ${event.route}` : ""}`;
   const cardAlt = !snapshot.hasScheduledTime
@@ -110,7 +113,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
         if (response.headers.get("X-Countdown-Snapshot-At") !== String(snapshot.at)) {
           throw new RangeError("The card time doesn’t match your device. Check your device’s clock, then choose Update time.");
         }
-        if (response.headers.get(identityHeader) !== eventKey) {
+        if (response.headers.get(identityHeader) !== eventKey || response.headers.get("X-Countdown-Theme") !== (event.theme ?? null)) {
           throw new Error("The card doesn’t match the selected event.");
         }
         const blob = await response.blob();
@@ -141,7 +144,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
       window.clearTimeout(timeout);
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [snapshot, platform, format, eventKey, identityHeader, cardKey, retry]);
+  }, [snapshot, platform, format, eventKey, identityHeader, cardKey, event.theme, retry]);
 
   useEffect(() => {
     if (!copied) return;
@@ -175,7 +178,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
     if (success) {
       setCopied(kind);
       setStatus(kind === "link"
-        ? platform === "instagram" ? "Story link copied. Add it with Instagram’s Link sticker." : "Website link copied."
+        ? platform === "instagram" && (!hasQuickShare || format === "story") ? "Story link copied. Add it with Instagram’s Link sticker." : "Website link copied."
         : download ? "Post copied and card download requested. Upload the saved card, then paste your post."
           : `${preset.label} post copied. Paste it before publishing.`);
     } else {
@@ -187,6 +190,27 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
     }
   }
 
+  async function shareLink() {
+    if (sharingCard) return;
+    if (typeof navigator.share !== "function") {
+      await copyText("link");
+      return;
+    }
+    const version = actionVersion.current;
+    setSharingCard(true);
+    try {
+      await navigator.share({ title: shareTitle, url: buildCountdownShareUrl(snapshot) });
+      if (version === actionVersion.current) setStatus("Countdown link sent to your device’s share menu.");
+    } catch (error) {
+      if (version !== actionVersion.current) return;
+      setStatus(error instanceof DOMException && error.name === "AbortError"
+        ? "Sharing canceled. The countdown link is still ready."
+        : "Your device couldn’t share the link. Use Text it or Copy link instead.");
+    } finally {
+      setSharingCard(false);
+    }
+  }
+
   async function shareCard() {
     if (!card || typeof navigator.share !== "function" || sharingCard) return;
     const version = actionVersion.current;
@@ -195,7 +219,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
     // before navigator.share can lose the browser's required user activation.
     const copyPromise = writeClipboard(caption);
     try {
-      await navigator.share({ files: [card.file], title: getCountdownShareTitle(snapshot) });
+      await navigator.share({ files: [card.file], title: shareTitle });
       const didCopy = await copyPromise;
       if (version !== actionVersion.current) return;
       if (didCopy) setCopied("caption");
@@ -218,12 +242,13 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
 
   const primaryStyle = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-parade-goldBright px-4 py-2.5 text-sm font-black text-parade-purpleDark hover:bg-parade-goldSoft disabled:opacity-50 ${focusStyle}`;
   const secondaryStyle = `inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/25 px-3 py-2 text-xs font-bold text-white hover:bg-white/10 disabled:opacity-50 ${focusStyle}`;
+  const isStoryLink = platform === "instagram" && (!hasQuickShare || format === "story");
   const linkControl = (
     <>
-      <label htmlFor="countdown-share-link" className="flex items-center gap-1.5 text-xs font-bold text-purple-100"><Link2 className="h-3.5 w-3.5" aria-hidden="true" /> {platform === "instagram" ? "Story sticker URL" : "Website link"}</label>
+      <label htmlFor="countdown-share-link" className="flex items-center gap-1.5 text-xs font-bold text-purple-100"><Link2 className="h-3.5 w-3.5" aria-hidden="true" /> {isStoryLink ? "Story sticker URL" : "Website link"}</label>
       <div className="mt-1.5 flex gap-2">
         <input ref={linkRef} id="countdown-share-link" type="text" value={shareUrl} readOnly onFocus={(event) => event.currentTarget.select()} className="min-h-11 min-w-0 flex-1 rounded-lg border border-white/25 bg-black/20 px-3 text-base text-purple-100 focus:outline focus:outline-2 focus:outline-parade-goldBright sm:text-xs" />
-        <button type="button" onClick={() => void copyText("link")} aria-label={platform === "instagram" ? "Copy Story link" : "Copy website link"} className={secondaryStyle}>{copied === "link" ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}</button>
+        <button type="button" onClick={() => void copyText("link")} aria-label={isStoryLink ? "Copy Story link" : "Copy website link"} className={secondaryStyle}>{copied === "link" ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}</button>
       </div>
     </>
   );
@@ -257,6 +282,14 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
               </button>
             ))}
           </div>
+
+          {hasQuickShare ? (
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick share options">
+              <button type="button" onClick={() => void shareLink()} disabled={sharingCard} className={secondaryStyle}><Share2 className="h-4 w-4" aria-hidden="true" /> Share link</button>
+              <a href={smsUrl} className={secondaryStyle}><MessageSquare className="h-4 w-4" aria-hidden="true" /> Text it</a>
+              <button type="button" onClick={() => void copyText("link")} className={secondaryStyle}>{copied === "link" ? <Check className="h-4 w-4" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />} {copied === "link" ? "Link copied" : "Copy link"}</button>
+            </div>
+          ) : null}
 
           {isEventShare ? (
             <div className="mt-3 rounded-xl border border-parade-gold/25 bg-white/5 px-3 py-2.5">
@@ -322,7 +355,7 @@ export function CountdownShareDialog({ snapshot: initialSnapshot, onClose }: { s
                           : `Save the card, upload it ${platform === "other" ? "in your chosen app" : `to ${preset.label}`}, and paste the copied post.`}
                 {platform === "instagram" && format === "story" ? " Add the separate Story link below with Instagram’s Link sticker." : ""}
               </p>
-              {preset.includeLinkInCaption ? <div className="mt-3">{linkControl}</div> : (
+              {preset.includeLinkInCaption || hasQuickShare ? <div className="mt-3">{linkControl}</div> : (
                 <details key={`${platform}-${format}`} open={platform === "instagram" && format === "story"} className="mt-3 rounded-lg border border-white/15 px-3">
                   <summary className={`cursor-pointer py-3 text-xs font-bold text-purple-100 ${focusStyle}`}>{platform === "instagram" ? "Optional Instagram Story link" : "Optional link for messages"}</summary>
                   <div className="pb-3">
