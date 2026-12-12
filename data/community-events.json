@@ -1009,5 +1009,28 @@
     "description": "Count down to sunset with Chief Slac and City of Mobile officials for the opening-of-Carnival ribbon cutting. The RSA Tower will light up in purple and gold, and the Blow House Brass Band will perform. Bread by Beck Bakeshop and Dropout Bakery & Company will have king cakes, and Big Brothers Big Sisters will have King Cake-Off tickets. Braided River will release five Mardi Gras beers and bring back its Carnival merchandise, including custom glass beads by Muffinjaw Designs and a limited-edition Twelfth Night T-shirt designed by The Nutria Rodeo Trading Co.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Braided%20River%20Brewing%20Co.%2C%20420%20Saint%20Louis%20Street%2C%20Mobile%2C%20AL%2036602",
     "eventArtworkUrl": "/images/event-flyers/braided-river-twelfth-night-2027.webp"
+  },
+  {
+    "id": "touch-of-gras-2027",
+    "slug": "touch-of-gras-2027",
+    "status": "approved",
+    "title": "Touch of Gras: Free Mardi Gras Concert & 3D Projection Show",
+    "organization": "Braided River Brewing Co., Ramblin’ Roses, and The Nutria Rodeo Trading Co.",
+    "eventType": "Carnival Celebration",
+    "carnivalSeason": 2027,
+    "startDateTime": "2027-01-09T17:00:00-06:00",
+    "endDateTime": "2027-01-09T23:59:59-06:00",
+    "endTimeUnconfirmed": true,
+    "dateLabel": "Saturday, January 9, 2027 • Starts at 5:00 PM CT",
+    "venueName": "Braided River Brewing Co.",
+    "venueAddress": "420 Saint Louis Street",
+    "cityStateZip": "Mobile, AL 36602",
+    "description": "Celebrate Mardi Gras with a free outdoor concert and 3D projection show at Braided River Brewing Co. Ramblin’ Roses will perform the music of the Grateful Dead.",
+    "cost": "Free admission",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Braided%20River%20Brewing%20Co.%2C%20420%20Saint%20Louis%20Street%2C%20Mobile%2C%20AL%2036602",
+    "ticketUrl": "https://www.braidedriverbrewing.com/",
+    "ticketLabel": "Host website",
+    "eventArtworkUrl": "/images/event-flyers/touch-of-gras-2027.webp",
+    "organizationLogoUrl": "/images/event-logos/braided-river-brewing.webp"
   }
 ]
