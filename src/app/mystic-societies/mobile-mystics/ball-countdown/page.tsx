@@ -71,7 +71,8 @@ export default function MobileMysticsCountdownPage() {
           </section>
           <section aria-labelledby="mystics-tickets">
             <h2 id="mystics-tickets"><Ticket aria-hidden="true" /> Tickets</h2>
-            <p>Contact a Mobile Mystics member or send the organization a direct message for ticket information.</p>
+            <p>For ticket information, contact a Mobile Mystics member or use the public contact email below.</p>
+            <div><a href="mailto:mgmobilealabama@gmail.com">mgmobilealabama@gmail.com</a></div>
             <Link href={eventPage}>View ball and ticket details</Link>
           </section>
         </div>
