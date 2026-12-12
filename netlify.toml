@@ -1,5 +1,5 @@
 [build]
-command = "npm run build"
+command = "python3 -m venv /tmp/mg251-map-render && /tmp/mg251-map-render/bin/python -m pip install -r scripts/route-map-requirements.txt && /tmp/mg251-map-render/bin/python scripts/generate-route-map-previews.py && npm run build"
 publish = ".next"
 
 [build.environment]

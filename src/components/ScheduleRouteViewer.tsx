@@ -243,6 +243,8 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
           </div>
         </section>
 
+        {(!currentDateKey || currentDateKey <= "2026-12-22") && !focusParadeId ? <WarmupParade /> : null}
+
         {featuredParade ? (
           <FeaturedParadePanel
             entry={featuredParade}
@@ -421,24 +423,9 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
           </div>
         </section>
 
-        <section className="rounded-[1.35rem] border border-parade-gold/45 bg-parade-goldSoft p-5 text-amber-950 shadow-civic">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-purple">Planning note</p>
-          <h2 className="mt-2 text-2xl font-black text-parade-ink">Verify before you roll downtown</h2>
-          <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
-            MG251 is not the official parade authority. This page reformats the official City schedule and includes separately identified organizer-confirmed special parades for easier browsing. Parade dates, start times, routes, road closures, parking rules, towing, and public-safety guidance can change.
-          </p>
-          <a
-            href={schedule.source.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-parade-purple px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-parade-purpleDark sm:w-auto"
-          >
-            Check official City source <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </section>
       </div>
 
-      {selectedRoute ? <RouteMapDialog route={selectedRoute} schedule={schedule} onClose={closeRouteMap} /> : null}
+      {selectedRoute ? <RouteMapDialog key={selectedRoute.name} route={selectedRoute} schedule={schedule} onClose={closeRouteMap} /> : null}
       {selectedCalendar ? <CalendarDialog selection={selectedCalendar} onClose={() => setSelectedCalendar(null)} /> : null}
       {selectedShare ? <CountdownShareDialog key={`${selectedShare.event.paradeId}-${selectedShare.at}`} snapshot={selectedShare} onClose={() => setSelectedShare(null)} /> : null}
 
@@ -458,6 +445,111 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
         <span className="hidden sm:inline">Back to top</span>
       </button>
     </main>
+  );
+}
+
+const WARMUP_SOURCE = "https://68venturesbowl.com/events-2/greers-markets-cashsaversal-com-mardi-gras/";
+const WARMUP_MAP = "https://68venturesbowl.com/wp-content/uploads/2026/11/2026-Parade-Map_10.22.26-pdf.jpg";
+const WARMUP_GREERS_LOGO = "https://upload.brickinc.net/chainfiles/340/creative/201509/635787543834952931-635713022864539120-greers_logo_black.png";
+const WARMUP_BOWL_LOGO = "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit%2Ch_1200%2Cq_75%2Cw_1200/v1/crm/mobilebay/68-Ventures-Bowl-Primary-Logo_B1511365-DD00-3522-35FE8FB6EAB6F470-b1510e5cf941c9d_b1512dba-f22c-6c0b-a1f870463c3f8b1f.png";
+const WARMUP_SHARE_URL = "https://mg251.xyz/schedule#warmup-to-mardi-gras";
+const WARMUP_TITLE = "68 Ventures Bowl — Greer’s Markets Mardi Gras Parade";
+
+function WarmupParade() {
+  const [shareStatus, setShareStatus] = useState("");
+  const [showCalendar, setShowCalendar] = useState(false);
+  const calendar = new URLSearchParams({
+    action: "TEMPLATE",
+    text: WARMUP_TITLE,
+    dates: "20261223T003000Z/20261223T033000Z",
+    details: "Warmup to Mardi Gras Season. Free public parade. Three-hour planning window; actual end time not confirmed. " + WARMUP_SOURCE,
+    location: "Downtown Mobile, Alabama"
+  });
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MG251//Parade Schedule//EN", "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT", "UID:68-ventures-bowl-2026@mg251.xyz", "DTSTAMP:20261203T150000Z",
+    "DTSTART:20261223T003000Z", "DTEND:20261223T033000Z",
+    "SUMMARY:68 Ventures Bowl - Greer’s Markets Mardi Gras Parade",
+    "LOCATION:Downtown Mobile\\, Alabama",
+    "DESCRIPTION:Warmup to Mardi Gras Season. Free public parade. Three-hour planning window. " + WARMUP_SOURCE,
+    "URL:" + WARMUP_SOURCE, "END:VEVENT", "END:VCALENDAR", ""
+  ].join("\r\n");
+
+  function downloadCalendar() {
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "68-ventures-bowl-parade-2026.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function shareWarmup() {
+    const text = "Warmup to Mardi Gras Season — December 22, 2026 at 6:30 PM CT, Downtown Mobile.";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: WARMUP_TITLE, text, url: WARMUP_SHARE_URL });
+        setShareStatus("");
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text + " " + WARMUP_SHARE_URL);
+        setShareStatus("Parade link copied.");
+      } else {
+        setShareStatus("Copy the parade link below.");
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) setShareStatus("Copy the parade link below.");
+    }
+  }
+
+  return (
+    <section id="warmup-to-mardi-gras" className="scroll-mt-28 space-y-3" aria-labelledby="warmup-heading">
+      <div className="flex items-center gap-3">
+        <span className="h-0.5 flex-1 bg-parade-gold" aria-hidden="true" />
+        <h2 id="warmup-heading" className="rounded-lg bg-parade-gold px-4 py-2 text-center text-sm font-black uppercase tracking-wide text-parade-purpleDark sm:text-xl">Warmup to Mardi Gras Season</h2>
+        <span className="h-0.5 flex-1 bg-parade-gold" aria-hidden="true" />
+      </div>
+      <div className="grid gap-5 rounded-[1.55rem] border border-parade-gold bg-[#fff8e9] p-4 text-parade-purpleDark shadow-card sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="min-w-0 space-y-4">
+          <div className="flex items-center gap-4">
+            <a href={WARMUP_SOURCE} target="_blank" rel="noreferrer" aria-label="68 Ventures Bowl official parade details" className="relative block h-24 w-32 shrink-0">
+              <Image src={WARMUP_BOWL_LOGO} alt="68 Ventures Bowl primary logo" fill unoptimized sizes="128px" className="object-contain" />
+            </a>
+            <span className="h-20 w-px bg-parade-purpleDark/25" aria-hidden="true" />
+            <a href="https://www.greers.com/" target="_blank" rel="noreferrer" aria-label="Greer’s Markets official website" className="relative block h-20 w-full max-w-[14rem]">
+              <Image src={WARMUP_GREERS_LOGO} alt="Greer’s Markets official logo" fill unoptimized sizes="224px" className="object-contain" />
+            </a>
+          </div>
+          <div>
+            <p className="text-lg font-black text-parade-purple">68 Ventures Bowl</p>
+            <h3 className="mt-1 text-2xl font-black leading-tight sm:text-3xl">Greer’s Markets Mardi Gras Parade</h3>
+          </div>
+          <p className="flex items-start gap-2 font-bold"><Clock3 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Tuesday, December 22, 2026 • 6:30 PM CT</p>
+          <p className="flex items-start gap-2 font-bold"><MapPinned className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Downtown Mobile, Alabama • Free admission</p>
+          <p className="text-sm font-semibold leading-6">Mobile’s annual warmup to Carnival season, with floats from 20 mystic societies, beads and MoonPies.</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setShowCalendar((value) => !value)} aria-expanded={showCalendar} aria-controls="warmup-calendar-options" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-parade-purpleDark px-4 py-2 text-sm font-black text-white"><CalendarPlus className="h-4 w-4" aria-hidden="true" /> Add to Calendar</button>
+            <button type="button" onClick={shareWarmup} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-parade-purpleDark px-4 py-2 text-sm font-black"><Share2 className="h-4 w-4" aria-hidden="true" /> Share Parade</button>
+          </div>
+          {showCalendar ? <div id="warmup-calendar-options" className="flex flex-wrap items-center gap-3 rounded-xl border border-parade-purpleDark/25 p-3 text-sm">
+            <a className="font-bold underline" href={`https://calendar.google.com/calendar/render?${calendar.toString()}`} target="_blank" rel="noreferrer">Google Calendar</a>
+            <button type="button" onClick={downloadCalendar} className="font-bold underline">Apple / Outlook (.ics)</button>
+            <p className="w-full text-xs">Calendar uses a three-hour planning window, not an official end time.</p>
+          </div> : null}
+          <p role="status" className="text-sm font-semibold">{shareStatus}</p>
+          {shareStatus.startsWith("Copy") ? <a href={WARMUP_SHARE_URL} className="break-all text-sm underline">{WARMUP_SHARE_URL}</a> : null}
+          <a href={WARMUP_SOURCE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold underline underline-offset-2">Official parade details <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+        </div>
+        <div className="min-w-0">
+          <a href={WARMUP_MAP} target="_blank" rel="noreferrer" className="block rounded-2xl border border-parade-gold/50 bg-white p-2 shadow-civic" aria-label="Open full 2026 Bowl parade route map">
+            <div className="relative h-80 w-full sm:h-[27rem]"><Image src={WARMUP_MAP} alt="Official December 22, 2026 68 Ventures Bowl parade route map, including start and finish" fill unoptimized sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" /></div>
+            <span className="mt-2 flex items-center justify-center gap-2 text-sm font-black">Enlarge official parade route <ExternalLink className="h-4 w-4" aria-hidden="true" /></span>
+          </a>
+          <p className="mt-2 text-center text-xs font-semibold">Route source: 68 Ventures Bowl • 2026</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -628,6 +720,31 @@ function CalendarDialog({ selection, onClose }: { selection: CalendarSelection; 
   );
 }
 
+function RouteMapImage({ route, eager = false }: { route: RouteMap; eager?: boolean }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className="absolute inset-0 grid place-items-center px-4 text-center text-sm font-semibold text-parade-purpleDark">
+        Map image unavailable. Open the official PDF to view the route.
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      src={`/route-maps/${route.anchor.slice(-1)}.webp`}
+      alt={`${route.name} — full official City of Mobile parade map`}
+      fill
+      unoptimized
+      sizes={eager ? "100vw" : "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"}
+      loading={eager ? "eager" : "lazy"}
+      className="object-contain"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: string) => void }) {
   return (
     <article id={route.anchor} className="scroll-mt-48 overflow-hidden rounded-[1.35rem] border border-parade-gold/35 bg-parade-purpleDeep/65 text-white shadow-card backdrop-blur sm:scroll-mt-28">
@@ -647,18 +764,9 @@ function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: 
         </div>
       </div>
       <button type="button" onClick={() => onOpen(route.name)} className="block w-full bg-white/10 p-2 text-left" aria-label={`Open ${route.name} map`}>
-        <div className="relative h-56 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-civic sm:h-64">
-          <iframe
-            src={`${route.officialMapUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-            title={`${route.name} map preview`}
-            className="pointer-events-none h-full w-full border-0 bg-white"
-            loading="lazy"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-          <span className="pointer-events-none absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full border border-parade-gold/55 bg-parade-purpleDark/95 text-parade-goldBright shadow-glow" aria-hidden="true">
-            <MapPinned className="h-5 w-5" />
-          </span>
+        <div className="relative h-72 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-civic sm:h-80">
+          <RouteMapImage route={route} />
+           
         </div>
       </button>
       <p className="px-4 pb-4 text-sm font-semibold leading-6 text-purple-100">{route.note}</p>
@@ -668,6 +776,7 @@ function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: 
 
 function RouteMapDialog({ route, schedule, onClose }: { route: RouteMap; schedule: ParadeSchedule; onClose: () => void }) {
   const dialogRef = useScheduleDialog();
+  const [zoom, setZoom] = useState(1);
   const routeParades = schedule.days.flatMap((day) =>
     day.parades
       .filter((parade) => parade.route === route.name)
@@ -701,15 +810,29 @@ function RouteMapDialog({ route, schedule, onClose }: { route: RouteMap; schedul
 
         <div className="max-h-[calc(100dvh-7rem)] overflow-y-auto p-3 text-white sm:p-5">
           <div className="overflow-hidden rounded-2xl border border-parade-gold/35 bg-white shadow-civic">
-            <iframe
-              src={`${route.officialMapUrl}#view=FitH`}
-              title={`${route.name} official City of Mobile Mardi Gras parade route map`}
-              className="h-[52dvh] min-h-[24rem] w-full bg-white sm:h-[68vh]"
-            />
+            <div className="flex flex-wrap items-center gap-2 border-b border-parade-gold/35 bg-parade-purpleDark px-3 py-2 text-white">
+              <button type="button" onClick={() => setZoom((value) => Math.max(1, value - 1))} disabled={zoom === 1} aria-label="Zoom out" className="min-h-11 min-w-11 rounded-lg border border-white/40 text-lg font-black disabled:opacity-40">−</button>
+              <button type="button" onClick={() => setZoom(1)} className="min-h-11 rounded-lg border border-white/40 px-3 text-sm font-bold">Fit map</button>
+              <button type="button" onClick={() => setZoom((value) => Math.min(4, value + 1))} disabled={zoom === 4} aria-label="Zoom in" className="min-h-11 min-w-11 rounded-lg border border-white/40 text-lg font-black disabled:opacity-40">+</button>
+              <span className="text-sm font-semibold" aria-live="polite">{zoom * 100}%</span>
+            </div>
+            <div role="region" aria-label="Route map, scroll to pan when zoomed" tabIndex={0} className="h-[52dvh] min-h-[14rem] w-full overflow-auto bg-white sm:h-[68vh]">
+              <div className="relative" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
+                <RouteMapImage route={route} eager />
+              </div>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-parade-gold/35 bg-parade-purpleDark px-3 py-2 text-white">
               <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-parade-goldBright">
                 <BannerArtworkIcon kind="logo" size="small" /> MG251 Route Map
               </span>
+              <a
+                href={route.officialMapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold leading-6 text-white underline underline-offset-2"
+              >
+                Open original PDF <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
               <a
                 href={route.officialSourceUrl}
                 target="_blank"
