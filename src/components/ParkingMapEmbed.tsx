@@ -17,7 +17,7 @@ export function ParkingMapEmbed() {
         src={PARKING_APPLICATION_URL}
         title="Official City of Mobile downtown public parking application"
         className="block h-[44rem] w-full rounded-[1.15rem] border-0 lg:h-[48rem]"
-        loading="eager"
+        loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allow="geolocation https://experience.arcgis.com; fullscreen https://experience.arcgis.com"
         allowFullScreen
@@ -35,11 +35,11 @@ export function ParkingMapEmbed() {
         <a
           href={PARKING_APPLICATION_URL}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-parade-gold px-5 py-3 text-sm font-black text-parade-purpleDark shadow-sm transition hover:-translate-y-0.5 hover:bg-parade-goldBright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-purple"
         >
-          Open Full Parking Map
-          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          <span>Open full parking map <span className="text-xs font-bold">(new tab)</span></span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       </div>
     </div>
