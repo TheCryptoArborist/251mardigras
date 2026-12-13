@@ -150,25 +150,25 @@ try {
   await seasonPage.evaluate(() => { window.shareCanvasText = []; });
   await seasonPage.clock.setFixedTime(new Date("2027-01-29T06:00:00Z"));
   await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]').waitFor();
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]')).waitFor();
   assert.match(await getCanvasText(), /Remaining parades.*January 29.*February 9/);
   assert.doesNotMatch(await getCanvasText(), /January 22|January 23|January 28/);
 
   await seasonPage.evaluate(() => { window.shareCanvasText = []; });
   await scope.selectOption("full");
-  await seasonPage.locator('a[download*="Parade-Schedule-two-columns"]').waitFor();
+  await download.and(seasonPage.locator('a[download*="Parade-Schedule-two-columns"]')).waitFor();
   assert.match(await getCanvasText(), /January 22/);
   await scope.selectOption("upcoming");
-  await seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]').waitFor();
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]')).waitFor();
 
   await seasonPage.clock.setFixedTime(new Date("2027-02-10T05:59:00Z"));
   await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await seasonPage.locator('a[download*="Remaining-Parades-2027-02-09"]').waitFor();
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-02-09"]')).waitFor();
   await seasonPage.clock.setFixedTime(new Date("2027-02-10T06:00:00Z"));
   await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
   await seasonPage.getByText(/Parade season has ended/).waitFor();
   assert.equal(await scope.inputValue(), "full");
-  await seasonPage.locator('a[download*="Parade-Schedule-two-columns"]').waitFor();
+  await download.and(seasonPage.locator('a[download*="Parade-Schedule-two-columns"]')).waitFor();
   await seasonPage.close();
   console.log("PASS: Mobile midnight rollover, remaining parade dates, full-season choice and season-end fallback");
 
