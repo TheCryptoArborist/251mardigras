@@ -57,7 +57,7 @@ export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
       ...day, parades: day.parades.map((parade) => ({ ...parade, location: "City of Mobile" })),
     });
   }
-  for (const { id, name, date, time, location, route, status, sources } of regionalParades) {
+  for (const { id, name, date, time, location, route, status } of regionalParades) {
     if (!labels.has(location)) continue;
     let day = combined.get(date);
     if (!day) {
@@ -69,7 +69,6 @@ export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
     day.parades.push({
       id, name, time: displayTime, location, regional: true,
       route: route || "Route TBA", routeStatus: status.route, timeStatus: status.time,
-      sourceLinks: sources,
     });
   }
   const days = [...combined.values()].sort((a, b) => a.date.localeCompare(b.date));
