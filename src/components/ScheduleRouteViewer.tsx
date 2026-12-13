@@ -24,7 +24,6 @@ export type ParadeEntry = {
   regional?: boolean;
   routeStatus?: string;
   timeStatus?: string;
-  sourceLinks?: string[];
 };
 
 export type ParadeDay = {
@@ -380,15 +379,7 @@ export function ScheduleRouteViewer({
                             ) : null}
                           </div>
 
-                          <div className="flex flex-wrap gap-2 md:justify-end">
-                            {parade.regional ? (
-                              <details className="rounded-lg border border-parade-gold/45 px-3 py-2 text-sm">
-                                <summary className="cursor-pointer font-bold">Listing sources</summary>
-                                <ul className="mt-2 space-y-1">
-                                  {parade.sourceLinks?.map((url, i) => <li key={url}><a className="underline" href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, "")}{` · Source ${i + 1}`}</a></li>)}
-                                </ul>
-                              </details>
-                            ) : <>
+                          {!parade.regional && <div className="flex flex-wrap gap-2 md:justify-end">
                             {parade.sourceUrl ? (
                               <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
                             ) : (
@@ -417,8 +408,7 @@ export function ScheduleRouteViewer({
                             >
                               <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" /> Calendar
                             </button>
-                            </>}
-                          </div>
+                          </div>}
                         </div>
                       </article>
                     );
@@ -465,7 +455,7 @@ export function ScheduleRouteViewer({
           <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
             MG251 is not the official parade authority. {cityOnly
               ? "This page reformats the City of Mobile schedule and includes separately identified special parades."
-              : "Regional entries include published listings as well as city and organizer announcements. Use the source links on each listing to confirm details."} Parade dates, start times, routes and public-safety guidance can change.
+              : "Regional entries include published listings as well as city and organizer announcements. Check with the host city or parade organizer for updates."} Parade dates, start times, routes and public-safety guidance can change.
           </p>
           {includesCity && <a
             href={schedule.source.url}

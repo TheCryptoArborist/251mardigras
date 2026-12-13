@@ -230,6 +230,8 @@ try {
   await regionalPage.getByRole("link", { name: "All listed locations", exact: true }).click();
   await regionalPage.getByText("All 16 listed locations").waitFor();
   assert.equal(await listings.count(), 75);
+  assert.equal(await listings.getByText("Listing sources", { exact: true }).count(), 0);
+  assert(await listings.getByText("Route TBA", { exact: true }).count() > 0);
   assert.equal(await listings.getByText("Conde Cavaliers").count(), 1);
   assert.equal(await listings.getByText("Time TBA", { exact: true }).count(), 3);
   assert.equal(await listings.getByText("Mystic Krewe of Salty Paws Pet Parade", { exact: true }).count(), 0);
