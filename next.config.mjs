@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   outputFileTracingIncludes: {
+    "/schedule/opengraph-image": [
+      "./public/images/social/schedule-jester.png",
+      "./public/images/mardi-gras-mobile-logo.png"
+    ],
     "/play/moonpie-motorway": ["./games/moonpie-motorway/dist/**/*"],
     "/play/moonpie-motorway/**": ["./games/moonpie-motorway/dist/**/*"],
     "/api/countdown-card": [

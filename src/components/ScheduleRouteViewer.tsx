@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { FullScheduleShare } from "@/components/FullScheduleShare";
+import { ParadeLocationFilter } from "@/components/ParadeLocationFilter";
+import { isCityOnly, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 import { StatusPill } from "@/components/StatusPill";
 import { createCountdownSnapshot, createParadeShareEvent, type CountdownSnapshot } from "@/lib/countdown-share";
 
@@ -18,6 +20,11 @@ export type ParadeEntry = {
   routeNote?: string;
   sourceUrl?: string;
   endTime?: string;
+  location?: string;
+  regional?: boolean;
+  routeStatus?: string;
+  timeStatus?: string;
+  sourceLinks?: string[];
 };
 
 export type ParadeDay = {
@@ -54,6 +61,8 @@ type ScheduleRouteViewerProps = {
   schedule: ParadeSchedule;
   focusParadeId?: string;
   paradeDayContent?: ReactNode;
+  locationIds?: ParadeLocationId[];
+  scheduleUrl?: string;
 };
 
 type CalendarSelection = { parade: ParadeEntry; day: ParadeDay };
@@ -130,7 +139,11 @@ const routeMaps: RouteMap[] = [
 
 const routeMapByName = new Map(routeMaps.map((route) => [route.name, route]));
 
-export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent }: ScheduleRouteViewerProps) {
+export function ScheduleRouteViewer({
+  schedule, focusParadeId, paradeDayContent, locationIds, scheduleUrl = SCHEDULE_SHARE_BASE_URL,
+}: ScheduleRouteViewerProps) {
+  const cityOnly = !locationIds || isCityOnly(locationIds);
+  const includesCity = !locationIds || locationIds.includes("mobile");
   const [selectedRouteName, setSelectedRouteName] = useState<string | null>(null);
   const [selectedCalendar, setSelectedCalendar] = useState<CalendarSelection | null>(null);
   const [selectedShare, setSelectedShare] = useState<CountdownSnapshot | null>(null);
@@ -216,10 +229,12 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
               <div className="mt-1 hidden sm:block"><BannerArtworkIcon kind="king" size="medium" /></div>
               <div>
                 <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright"><Sparkles className="h-4 w-4" aria-hidden="true" /> 2027 parade schedule</p>
-                <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-white drop-shadow-lg sm:text-4xl">2027 Mobile Mardi Gras Parade Schedule</h1>
+                <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-white drop-shadow-lg sm:text-4xl">{schedule.title}</h1>
                 <p className="mt-2 text-base font-black text-parade-goldBright">{schedule.displayDateRange}</p>
                 <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-purple-100">
-                  Parade start times in Central Time, with official route maps for the 2027 season.
+                  {cityOnly
+                    ? "City of Mobile parade start times in Central Time, with official city route maps."
+                    : "Parade times are Central. Regional listings use city, organizer and local guide sources. Dates, times and routes can change."}
                 </p>
               </div>
             </div>
@@ -230,21 +245,22 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
           </div>
 
           <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-            <a
+            {includesCity && <a
               href="#all-route-maps"
               className="inline-flex items-center gap-2 rounded-full border border-[#fff2b5]/65 bg-[#ffd45a] px-4 py-2.5 text-sm font-black text-[#351052] shadow-glow transition hover:-translate-y-0.5 hover:bg-[#fff2b5]"
             >
-              Route maps <MapPinned className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <FullScheduleShare schedule={schedule} scheduleUrl={SCHEDULE_SHARE_BASE_URL} />
+              {cityOnly ? "Route maps" : "City of Mobile route maps"} <MapPinned className="h-4 w-4" aria-hidden="true" />
+            </a>}
+            <FullScheduleShare schedule={schedule} scheduleUrl={scheduleUrl} regional={!cityOnly} />
             <span className="inline-flex items-center gap-2 px-1 py-2.5 text-xs font-bold text-purple-100">
               <ShieldCheck className="h-4 w-4 text-parade-goldBright" aria-hidden="true" />
-              Schedule imported {formatVerificationDate(schedule.lastTranscribedAt)}
+              {cityOnly ? "Schedule imported" : "Regional listings compiled"} {formatVerificationDate(schedule.lastTranscribedAt)}
             </span>
           </div>
+          {locationIds && <div className="relative z-10 mt-4"><ParadeLocationFilter ids={locationIds} /></div>}
         </section>
 
-        {featuredParade ? (
+        {!cityOnly ? null : featuredParade ? (
           <FeaturedParadePanel
             entry={featuredParade}
             now={now}
@@ -295,7 +311,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
                 ))}
               </div>
 
-              <div className="mt-4 border-t border-[#ffd45a]/35 pt-4">
+              {cityOnly && <div className="mt-4 border-t border-[#ffd45a]/35 pt-4">
                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-[#ffd45a]">
                   <BannerArtworkIcon kind="logo" size="small" /> Filter by route
                 </div>
@@ -312,7 +328,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
                     </button>
                   ))}
                 </div>
-              </div>
+              </div>}
             </div>
           </div>
 
@@ -337,7 +353,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
 
                 <div className="divide-y divide-parade-gold/20 bg-white/5">
                   {day.parades.map((parade) => {
-                    const paradeStatus = now ? getParadeStatus(parade, day, now, currentDateKey) : null;
+                    const paradeStatus = now && parade.time !== "Time TBA" ? getParadeStatus(parade, day, now, currentDateKey) : null;
 
                     return (
                       <article key={parade.id} id={parade.id} className={`scroll-mt-28 px-4 py-3.5 transition hover:bg-white/10 sm:px-5 ${focusParadeId === parade.id ? "bg-parade-gold/10 ring-1 ring-inset ring-parade-gold/50" : ""}`}>
@@ -351,12 +367,28 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
                               <h4 className="text-lg font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
                               {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
                             </div>
+                            {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}
+                            {parade.regional && <p className="mt-1 text-sm text-purple-100">
+                              {parade.routeStatus === "tba" ? `Route TBA${parade.route !== "Route TBA" ? ` · ${parade.route}` : ""}` : parade.route}
+                              {parade.routeStatus === "partial" ? " · Full route pending" : ""}
+                              {parade.routeStatus === "guide_map" ? " · Regional route guide" : ""}
+                              {parade.timeStatus === "conflicting_listings" ? " · Start time not confirmed" : ""}
+                              {parade.timeStatus === "combined_listing" ? " · Shared procession listing" : ""}
+                            </p>}
                             {parade.routeNote ? (
                               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">{parade.sourceUrl ? parade.routeNote : "Route exception listed by official schedule"}</p>
                             ) : null}
                           </div>
 
                           <div className="flex flex-wrap gap-2 md:justify-end">
+                            {parade.regional ? (
+                              <details className="rounded-lg border border-parade-gold/45 px-3 py-2 text-sm">
+                                <summary className="cursor-pointer font-bold">Listing sources</summary>
+                                <ul className="mt-2 space-y-1">
+                                  {parade.sourceLinks?.map((url, i) => <li key={url}><a className="underline" href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, "")}{` · Source ${i + 1}`}</a></li>)}
+                                </ul>
+                              </details>
+                            ) : <>
                             {parade.sourceUrl ? (
                               <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
                             ) : (
@@ -385,6 +417,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
                             >
                               <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" /> Calendar
                             </button>
+                            </>}
                           </div>
                         </div>
                       </article>
@@ -397,6 +430,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
           </div>
         </section>
 
+        {includesCity && <>
         <section className="rounded-[1.35rem] border border-parade-gold/35 bg-white/10 p-4 text-white shadow-civic backdrop-blur sm:p-5">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-parade-goldBright" aria-hidden="true" />
@@ -410,7 +444,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright">Route maps</p>
-              <h2 id="all-route-maps-heading" className="mt-1 text-3xl font-black tracking-tight text-white drop-shadow-lg">All route maps</h2>
+              <h2 id="all-route-maps-heading" className="mt-1 text-3xl font-black tracking-tight text-white drop-shadow-lg">{cityOnly ? "All route maps" : "City of Mobile route maps"}</h2>
             </div>
             <p className="max-w-2xl text-sm font-semibold leading-6 text-purple-100">
               Browse the full route-map set here, or open maps directly from the parade schedule above.
@@ -423,21 +457,24 @@ export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent 
             ))}
           </div>
         </section>
+        </>}
 
         <section className="rounded-[1.35rem] border border-parade-gold/45 bg-parade-goldSoft p-5 text-amber-950 shadow-civic">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-purple">Planning note</p>
           <h2 className="mt-2 text-2xl font-black text-parade-ink">Verify before you roll downtown</h2>
           <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
-            MG251 is not the official parade authority. This page reformats the official City schedule and includes separately identified organizer-confirmed special parades for easier browsing. Parade dates, start times, routes, road closures, parking rules, towing, and public-safety guidance can change.
+            MG251 is not the official parade authority. {cityOnly
+              ? "This page reformats the City of Mobile schedule and includes separately identified special parades."
+              : "Regional entries include published listings as well as city and organizer announcements. Use the source links on each listing to confirm details."} Parade dates, start times, routes and public-safety guidance can change.
           </p>
-          <a
+          {includesCity && <a
             href={schedule.source.url}
             target="_blank"
             rel="noreferrer"
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-parade-purple px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-parade-purpleDark sm:w-auto"
           >
-            Check official City source <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+            Check official City of Mobile source <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>}
         </section>
       </div>
 
