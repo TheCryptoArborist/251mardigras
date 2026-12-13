@@ -7,7 +7,7 @@ import { PARADE_SHARE_BANNER_PATH } from "@/lib/brand";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 
 import { MG251_YOUTUBE_HANDLE } from "@/lib/social-links";
-import { mobileScheduleDate, scheduleShareSelection, type ScheduleScope } from "@/lib/schedule-share";
+import { CITY_PARADE_GRAPHIC_TITLE, mobileScheduleDate, scheduleShareSelection, type ScheduleScope } from "@/lib/schedule-share";
 
 const IMAGE_WIDTH = 1080;
 const MARGIN = 46;
@@ -87,7 +87,7 @@ async function renderSchedule(
   }
   ctx.fillStyle = PALE_GOLD;
   ctx.font = `900 52px ${FONT}`;
-  ctx.fillText(schedule.title, MARGIN, titleY, contentWidth);
+  ctx.fillText(schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE, MARGIN, titleY, contentWidth);
   ctx.font = `700 27px ${FONT}`;
   const range = `${displayDateRange}  ·  All times Central`;
   ctx.fillText(isRemaining ? `Remaining parades  ·  ${range}` : range, MARGIN, titleY + 52, contentWidth);
@@ -424,7 +424,7 @@ ${scheduleUrl}`);
               {image && (
                 <Image
                   src={image.url}
-                  alt={`${schedule.title} image preview${isRemaining ? ", showing remaining parade dates" : ""}. Start times and routes are listed on this page.`}
+                  alt={`${schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE} image preview${isRemaining ? ", showing remaining parade dates" : ""}. Start times and routes are listed on this page.`}
                   width={image.width}
                   height={image.height}
                   unoptimized

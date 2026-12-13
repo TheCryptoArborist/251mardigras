@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { getLocationSchedule, isCityOnly, PARADE_AREAS, readParadeLocations, type ParadeLocationId } from "@/lib/regional-parade-schedule";
+import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, PARADE_AREAS, readParadeLocations, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 
 const size = {
   width: 1200,
@@ -10,10 +10,11 @@ const size = {
 
 export async function GET(request: Request) {
   const ids = readParadeLocations(new URL(request.url).searchParams.getAll("locations"));
-  return isCityOnly(ids) ? cityCard() : regionalCard(ids);
+  const title = getParadeGraphicTitle(ids);
+  return isCityOnly(ids) ? cityCard(title) : regionalCard(ids, title);
 }
 
-async function cityCard() {
+async function cityCard(title: string) {
   const jesterBuffer = await readFile(join(process.cwd(), "public/images/social/schedule-jester.png"));
   const jesterImage = jesterBuffer.buffer.slice(
     jesterBuffer.byteOffset,
@@ -44,7 +45,7 @@ async function cityCard() {
             MG251.XYZ • MOBILE, ALABAMA
           </div>
           <div style={{ marginTop: 24, fontSize: 70, lineHeight: 1.02, fontWeight: 900, letterSpacing: -2 }}>
-            2027 Mobile Mardi Gras Parade Schedule
+            {title}
           </div>
           <div style={{ marginTop: 24, color: "#f8eefd", fontSize: 30, fontWeight: 700 }}>
             Dates • Start Times • Route Maps
@@ -74,8 +75,8 @@ async function cityCard() {
   );
 }
 
-async function regionalCard(ids: ParadeLocationId[]) {
-  const { title, displayDateRange } = getLocationSchedule(ids);
+async function regionalCard(ids: ParadeLocationId[], title: string) {
+  const { displayDateRange } = getLocationSchedule(ids);
   const logo = await readFile(join(process.cwd(), "public/images/mardi-gras-mobile-logo.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const areas = PARADE_AREAS.map((area) => ({
@@ -92,7 +93,7 @@ async function regionalCard(ids: ParadeLocationId[]) {
           <img src={logoSrc} width={88} height={88} alt="" style={{ borderRadius: 44, border: "3px solid #ffd45a" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", color: "#ffd45a", fontSize: 22, fontWeight: 800, letterSpacing: 4 }}>MG251.XYZ · 2027 CARNIVAL</div>
-            <div style={{ display: "flex", fontSize: 48, fontWeight: 900, lineHeight: 1.08, marginTop: 8 }}>{title.replace(/^2027 /, "")}</div>
+            <div style={{ display: "flex", fontSize: 48, fontWeight: 900, lineHeight: 1.08, marginTop: 8 }}>{title}</div>
           </div>
         </div>
         <div style={{ display: "flex", color: "#fff2b5", fontSize: 27, marginTop: 20, marginBottom: 20 }}>{displayDateRange} · All times Central</div>

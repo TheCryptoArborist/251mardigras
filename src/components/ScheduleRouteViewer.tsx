@@ -37,6 +37,7 @@ export type ParadeDay = {
 export type ParadeSchedule = {
   season: string;
   title: string;
+  shareGraphicTitle?: string;
   source: {
     name: string;
     url: string;

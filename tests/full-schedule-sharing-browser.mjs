@@ -144,6 +144,7 @@ try {
   await download.waitFor();
   assert.match(await download.getAttribute("download"), /Remaining-Parades-2027-01-28/);
   const getCanvasText = () => seasonPage.evaluate(() => window.shareCanvasText.join("\n"));
+  assert.match(await getCanvasText(), /City of Mobile Mardi Gras Parades/);
   assert.match(await getCanvasText(), /January 28/);
   assert.doesNotMatch(await getCanvasText(), /January 22|January 23/);
 
@@ -203,6 +204,10 @@ try {
     assert.equal(await map.getAttribute("href"), officialMap);
   }
   assert.equal(await listings.getByRole("link", { name: /Official route map/ }).count(), 2);
+  await regionalPage.getByRole("button", { name: "Share full schedule", exact: true }).click();
+  await regionalPage.getByRole("link", { name: "Download PNG", exact: true }).waitFor();
+  assert(await regionalPage.evaluate(() => window.shareCanvasText.includes("Orange Beach Mardi Gras Parades")));
+  await regionalPage.getByRole("button", { name: "Close full schedule sharing" }).click();
   await regionalPage.getByText("Choose locations", { exact: true }).click();
   await regionalPage.getByRole("checkbox", { name: "Orange Beach", exact: true }).uncheck();
   await regionalPage.getByRole("checkbox", { name: "Dauphin Island", exact: true }).check();
@@ -230,6 +235,7 @@ try {
   assert.equal(await reopened.getByTestId("parade-location-summary").textContent(), "Dauphin Island · Saraland");
   await reopened.close();
   const lines = await regionalPage.evaluate(() => window.shareCanvasText);
+  assert(lines.includes("Mobile Area Mardi Gras Parades"));
   assert(lines.some((line) => line.includes("1:00 PM") && line.includes("Dauphin Island")));
   assert(lines.some((line) => line.includes("7:00 PM") && line.includes("Saraland")));
   assert(!lines.some((line) => line.includes("Conde Cavaliers")));
@@ -267,7 +273,7 @@ try {
   assert(crawledSelection.ok);
   const selectionHtml = await crawledSelection.text();
   assert.match(selectionHtml, /property="og:url" content="https:\/\/mg251\.xyz\/schedule\?locations=dauphin-island,saraland"/);
-  assert.match(selectionHtml, /property="og:image" content="https:\/\/mg251\.xyz\/schedule\/opengraph-image\?locations=dauphin-island,saraland"/);
+  assert.match(selectionHtml, /property="og:image" content="https:\/\/mg251\.xyz\/schedule\/opengraph-image\?v=2(?:&amp;|&)locations=dauphin-island,saraland"/);
 
   // Social crawlers must receive the artwork metadata in server-rendered HTML.
   const response = await fetch(`${origin}/schedule`, { headers: { "User-Agent": "facebookexternalhit/1.1" } });
@@ -278,6 +284,7 @@ try {
   const [imageTag, shareImage] = html.match(/property="og:image" content="([^"]+)"/) ?? [];
   assert(imageTag, "missing og:image");
   const asset = new URL(shareImage.replaceAll("&amp;", "&"));
+  assert.match(html, /property="og:image:alt" content="City of Mobile Mardi Gras Parades"/);
   assert.equal(asset.origin, new URL(canonical).origin);
   const card = await fetch(new URL(asset.pathname + asset.search, origin));
   assert(card.ok);

@@ -1,5 +1,7 @@
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 
+export const CITY_PARADE_GRAPHIC_TITLE = "City of Mobile Mardi Gras Parades";
+
 export type ScheduleScope = "upcoming" | "full";
 
 const mobileDateFormat = new Intl.DateTimeFormat("en-US", {
