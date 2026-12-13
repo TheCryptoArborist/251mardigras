@@ -23,6 +23,7 @@ export type ParadeEntry = {
   location?: string;
   regional?: boolean;
   routeStatus?: string;
+  officialRouteMapUrl?: string;
   timeStatus?: string;
 };
 
@@ -370,7 +371,6 @@ export function ScheduleRouteViewer({
                             {parade.regional && <p className="mt-1 text-sm text-purple-100">
                               {parade.routeStatus === "tba" ? `Route TBA${parade.route !== "Route TBA" ? ` · ${parade.route}` : ""}` : parade.route}
                               {parade.routeStatus === "partial" ? " · Full route pending" : ""}
-                              {parade.routeStatus === "guide_map" ? " · Regional route guide" : ""}
                               {parade.timeStatus === "conflicting_listings" ? " · Start time not confirmed" : ""}
                               {parade.timeStatus === "combined_listing" ? " · Shared procession listing" : ""}
                             </p>}
@@ -379,6 +379,19 @@ export function ScheduleRouteViewer({
                             ) : null}
                           </div>
 
+                          {parade.officialRouteMapUrl && (
+                            <div className="flex flex-wrap gap-2 md:justify-end">
+                              <a
+                                href={parade.officialRouteMapUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`Official route map for ${parade.name}`}
+                                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:border-parade-gold hover:bg-parade-gold hover:text-parade-purpleDark"
+                              >
+                                <MapPinned className="h-3.5 w-3.5" aria-hidden="true" /> Official route map
+                              </a>
+                            </div>
+                          )}
                           {!parade.regional && <div className="flex flex-wrap gap-2 md:justify-end">
                             {parade.sourceUrl ? (
                               <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>

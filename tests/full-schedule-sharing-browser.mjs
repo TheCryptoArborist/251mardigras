@@ -187,8 +187,24 @@ try {
   const listings = regionalPage.locator("#quick-parade-schedule article");
   await regionalPage.goto(`${origin}/schedule`, { waitUntil: "networkidle" });
   assert.equal(await listings.count(), 46);
+  assert.equal(await regionalPage.getByTestId("parade-location-summary").textContent(), "City of Mobile");
   await regionalPage.getByText("Choose locations", { exact: true }).click();
   await regionalPage.getByRole("checkbox", { name: "City of Mobile", exact: true }).uncheck();
+  await regionalPage.getByRole("checkbox", { name: "Orange Beach", exact: true }).check();
+  await Promise.all([
+    regionalPage.waitForURL(/locations=orange-beach/),
+    regionalPage.getByRole("button", { name: "Apply locations" }).click(),
+  ]);
+  await regionalPage.getByRole("heading", { name: "2027 Orange Beach Mardi Gras Parade Schedule", level: 1, exact: true }).waitFor();
+  assert.equal(await listings.count(), 3);
+  const officialMap = "https://www.orangebeachal.gov/ImageRepository/Document?documentId=6357";
+  for (const parade of ["Mystics of Pleasure with The Marshals", "Orange Beach Mardi Gras Parade"]) {
+    const map = listings.getByRole("link", { name: `Official route map for ${parade}`, exact: true });
+    assert.equal(await map.getAttribute("href"), officialMap);
+  }
+  assert.equal(await listings.getByRole("link", { name: /Official route map/ }).count(), 2);
+  await regionalPage.getByText("Choose locations", { exact: true }).click();
+  await regionalPage.getByRole("checkbox", { name: "Orange Beach", exact: true }).uncheck();
   await regionalPage.getByRole("checkbox", { name: "Dauphin Island", exact: true }).check();
   await regionalPage.getByRole("checkbox", { name: "Saraland", exact: true }).check();
   await Promise.all([
@@ -199,6 +215,7 @@ try {
   assert.equal(await listings.count(), 4);
   assert.equal(await listings.getByText("Conde Cavaliers").count(), 0);
   assert.equal(await listings.getByText("Krewe of Sparta").count(), 1);
+  assert.equal(await listings.getByRole("link", { name: /Official route map/ }).count(), 0);
   await regionalPage.getByRole("button", { name: "Share full schedule", exact: true }).click();
   const regionalDialog = regionalPage.getByRole("dialog", { name: "Share full schedule" });
   const downloadRegional = regionalDialog.getByRole("link", { name: "Download PNG", exact: true });
