@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ScheduleRouteViewer } from "@/components/ScheduleRouteViewer";
-import { getLocationSchedule, isCityOnly, readParadeLocations, scheduleLocationPath } from "@/lib/regional-parade-schedule";
+import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, readParadeLocations, scheduleLocationPath } from "@/lib/regional-parade-schedule";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -12,8 +12,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const city = isCityOnly(ids);
   const path = scheduleLocationPath(ids);
   const selectionQuery = path.split("?")[1];
-  const image = absoluteUrl(`/schedule/opengraph-image${selectionQuery ? `?${selectionQuery}` : ""}`);
+  const image = absoluteUrl(`/schedule/opengraph-image?v=2${selectionQuery ? `&${selectionQuery}` : ""}`);
   const title = getLocationSchedule(ids).title;
+  const graphicTitle = getParadeGraphicTitle(ids);
   const metadata = createPageMetadata({
     title,
     description: city
@@ -21,12 +22,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       : "Browse 2027 Mardi Gras parades by location in Mobile and Baldwin counties, with date, start time and route information on MG251.",
     path,
     image,
-    imageAlt: title,
+    imageAlt: graphicTitle,
     noIndex: !city,
   });
   return {
     ...metadata,
-    openGraph: { ...metadata.openGraph, images: [{ url: image, width: 1200, height: 630, type: "image/png", alt: title }] },
+    openGraph: { ...metadata.openGraph, images: [{ url: image, width: 1200, height: 630, type: "image/png", alt: graphicTitle }] },
   };
 }
 

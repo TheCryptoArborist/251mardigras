@@ -1,5 +1,6 @@
 import citySchedule from "../../data/parade-schedule-2027.json";
 import regionalParades from "../../data/regional-parades-2027.json";
+import { CITY_PARADE_GRAPHIC_TITLE } from "@/lib/schedule-share";
 import type { ParadeDay, ParadeSchedule } from "@/components/ScheduleRouteViewer";
 
 export const PARADE_AREAS = [
@@ -46,9 +47,14 @@ export function paradeLocationName(id: ParadeLocationId) {
   return locations.find(([key]) => key === id)?.[1] ?? "City of Mobile";
 }
 
+export function getParadeGraphicTitle(ids: ParadeLocationId[]) {
+  if (isCityOnly(ids)) return CITY_PARADE_GRAPHIC_TITLE;
+  return `${ids.length === 1 ? paradeLocationName(ids[0]) : "Mobile Area"} Mardi Gras Parades`;
+}
+
 export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
   const city = citySchedule as ParadeSchedule;
-  if (isCityOnly(ids)) return { ...city, title: "2027 City of Mobile Mardi Gras Parade Schedule" };
+  if (isCityOnly(ids)) return { ...city, title: "2027 City of Mobile Mardi Gras Parade Schedule", shareGraphicTitle: getParadeGraphicTitle(ids) };
   const labels = new Set<string>(ids.map(paradeLocationName));
   const baseDays = new Map(city.days.map((day) => [day.date, day]));
   const combined = new Map<string, ParadeDay>();
@@ -79,6 +85,7 @@ export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
   return {
     ...city, days, lastTranscribedAt: "2026-12-13",
     title: `2027 ${ids.length === 1 ? paradeLocationName(ids[0]) : "Mobile Area"} Mardi Gras Parade Schedule`,
+    shareGraphicTitle: getParadeGraphicTitle(ids),
     displayDateRange: start.getTime() === end.getTime() ? rangeFormat.format(start) : rangeFormat.formatRange(start, end),
   };
 }
