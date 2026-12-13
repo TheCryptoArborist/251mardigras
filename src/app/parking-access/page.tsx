@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Accessibility, ExternalLink, Mail, MapPinned, MessageSquare, Phone } from "lucide-react";
+import Link from "next/link";
+import { Accessibility, Car, ExternalLink, Mail, MapPinned, MessageSquare, Phone, TrafficCone } from "lucide-react";
 import { CategoryResourcePage } from "@/components/CategoryResourcePage";
 import { ParkingMapEmbed } from "@/components/ParkingMapEmbed";
 import { getResources } from "@/lib/data-access";
@@ -10,7 +11,10 @@ const MOB_CITY_RIDES_LOGO_PATH = "/images/parking-access/mob%20city%20rides.jpg"
 const MOB_CITY_RIDES_PHONE_DISPLAY = "251-367-7433";
 const MOB_CITY_RIDES_PHONE_LINK = "2513677433";
 const MOB_CITY_RIDES_EMAIL = "mobcityrides@gmail.com";
-const CITY_GENERAL_GUIDE_URL = "https://www.cityofmobile.gov/mardi-gras-general-information/";
+const CITY_UPDATES_URL = "https://www.cityofmobile.gov/city-updates/";
+const CITY_PARKING_URL = "https://www.cityofmobile.gov/mardi-gras-parade-parking/";
+const POLICE_MARDI_GRAS_URL = "https://www.mobilepd.org/mardi-gras/";
+const VISIT_MOBILE_ACCESS_URL = "https://www.mobile.org/events/mardi-gras/accessible-mardi-gras/";
 const CITY_HELP_URL = "https://www.cityofmobile.gov/services/311/";
 
 export default async function ParkingAccessPage() {
@@ -21,17 +25,17 @@ export default async function ParkingAccessPage() {
   return (
     <CategoryResourcePage
       eyebrow="Get downtown"
-      title="Parking"
-      description="Find downtown parking, explore the map, and connect with local transportation services for your Mardi Gras visit."
+      title="Parking & Access"
+      description="Plan your arrival in downtown Mobile. Check parade-day restrictions, accessible viewing options, and the general parking map."
       resources={resources}
-      primaryHref="/"
-      primaryAction="Back to Home"
+      primaryHref="#parade-day-access"
+      primaryAction="Check Parade-Day Access"
       resourceActionLabel="Open link"
       showHeroQuickView={false}
       contentWidth="wide"
     >
+      <ParadeDayAccess />
       <ParkingAccessMap />
-      <AccessibilityPlanning />
       <FeaturedVendor />
     </CategoryResourcePage>
   );
@@ -52,7 +56,7 @@ function ParkingAccessMap() {
               Search for an address, explore downtown parking, and find nearby street parking with the City of Mobile&apos;s interactive parking app.
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-parade-muted">
-              This map shows general parking locations; parade-day access and availability may vary.
+              This map shows general parking locations. It does not show live street closures or space availability.
             </p>
           </div>
         </div>
@@ -63,24 +67,55 @@ function ParkingAccessMap() {
   );
 }
 
-function AccessibilityPlanning() {
+const officialLinkClass = "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-parade-purple/25 px-3 py-2 text-sm font-bold text-parade-purpleDark hover:bg-parade-purpleSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-purple";
+
+function OfficialLink({ href, children }: { href: string; children: string }) {
+  return <a href={href} className={officialLinkClass}>{children} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a>;
+}
+
+function ParadeDayAccess() {
   return (
-    <section className="rounded-[1.5rem] border border-parade-gold/35 bg-white p-5 shadow-card">
-      <div className="flex items-start gap-3">
-        <Accessibility className="mt-0.5 h-6 w-6 shrink-0 text-parade-purple" aria-hidden="true" />
-        <div>
-          <h2 className="text-xl font-black text-parade-purpleDark">Planning an accessible visit</h2>
-          <p className="mt-3 text-sm leading-6 text-parade-muted">Verified 2027 information about accessible parade viewing, parking, and shuttle accommodations is not yet available on MG251. Contact the City or your venue about step-free access, restrooms, drop-off points, and any assistance you need.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a href={CITY_GENERAL_GUIDE_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-parade-purple px-4 py-2 text-sm font-black text-white hover:bg-parade-purpleDark">
-              City visitor information <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a href={CITY_HELP_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-parade-purple/30 px-4 py-2 text-sm font-black text-parade-purple hover:bg-parade-purpleSoft">
-              Ask Mobile 311 <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
+    <section id="parade-day-access" aria-labelledby="parade-day-access-title" className="scroll-mt-28 overflow-hidden rounded-[1.5rem] border border-parade-gold/40 bg-parade-cream shadow-card">
+      <header className="bg-gradient-to-br from-parade-purpleDeep to-parade-purple px-5 py-5 text-white sm:px-7">
+        <p className="text-xs font-black uppercase tracking-widest text-parade-goldBright">2027 Mobile Mardi Gras</p>
+        <h2 id="parade-day-access-title" className="mt-1 text-2xl font-black sm:text-3xl">Parade-Day Access</h2>
+        <p className="mt-2 max-w-2xl text-base leading-6 text-purple-100">Before you head downtown, check what applies to your parade date. Follow posted signs and police directions on the day.</p>
+      </header>
+
+      <div className="grid gap-3 p-4 sm:p-5 lg:grid-cols-2">
+        <article className="rounded-2xl border border-parade-gold/35 bg-white p-4 lg:col-span-2">
+          <p className="inline-flex items-center gap-2 rounded-full bg-parade-goldSoft px-2.5 py-1 text-xs font-black text-parade-purpleDark"><Accessibility className="h-4 w-4" aria-hidden="true" /> Dates published by Visit Mobile</p>
+          <h3 className="mt-2 text-xl font-black text-parade-purpleDark">Accessible parade viewing · January 29–31, 2027</h3>
+          <p className="mt-2 text-base leading-6 text-parade-muted">Visit Mobile lists a free SNASY program with reserved parking at Fort Conde, reserved viewing at Mardi Gras Park and Spanish Plaza, and an accessible family restroom with an adult changing table. Advance registration is required for families using the program.</p>
+          <p className="mt-2 text-sm leading-6 text-parade-muted">Those are the dates currently listed. For other parade dates, or to confirm drop-off and step-free access, ask Mobile 311 or contact your venue.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <OfficialLink href={VISIT_MOBILE_ACCESS_URL}>Visit Mobile guide &amp; registration</OfficialLink>
+            <OfficialLink href={CITY_HELP_URL}>Ask Mobile 311</OfficialLink>
           </div>
-        </div>
+        </article>
+
+        <article className="rounded-2xl border border-parade-gold/35 bg-white p-4">
+          <h3 className="flex items-center gap-2 text-lg font-black text-parade-purpleDark"><TrafficCone className="h-5 w-5 shrink-0 text-parade-purple" aria-hidden="true" /> Street closures</h3>
+          <p className="mt-2 text-sm leading-6 text-parade-muted">MG251 has not verified a street-by-street closure schedule for 2027. Check dated City and Mobile Police notices before leaving. The parade route map is not a closure map.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <OfficialLink href={CITY_UPDATES_URL}>City of Mobile updates</OfficialLink>
+            <OfficialLink href={POLICE_MARDI_GRAS_URL}>Mobile Police Mardi Gras guidance</OfficialLink>
+          </div>
+        </article>
+
+        <article className="rounded-2xl border border-parade-gold/35 bg-white p-4">
+          <h3 className="flex items-center gap-2 text-lg font-black text-parade-purpleDark"><Car className="h-5 w-5 shrink-0 text-parade-purple" aria-hidden="true" /> Parking restrictions &amp; towing</h3>
+          <p className="mt-2 text-sm leading-6 text-parade-muted">MG251 has not verified the 2027 tow-lot location, pickup hours, or fees. Older guides may differ. Check current instructions from the City or Mobile Police before going to an impound lot.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <OfficialLink href={CITY_PARKING_URL}>City parking &amp; towing information</OfficialLink>
+            <OfficialLink href={POLICE_MARDI_GRAS_URL}>Mobile Police towing guidance</OfficialLink>
+          </div>
+        </article>
       </div>
+      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-parade-gold/30 px-5 py-3 text-sm text-parade-muted">
+        <p>Sources checked <time dateTime="2026-12-13">December 13, 2026</time>.</p>
+        <Link href="/schedule" className="inline-flex min-h-11 items-center gap-1.5 font-bold text-parade-purpleDark underline underline-offset-4">Parade schedule &amp; route maps</Link>
+      </footer>
     </section>
   );
 }
