@@ -3,7 +3,7 @@
 import { ArrowUp, CalendarPlus, ChevronDown, Clock3, ExternalLink, MapPinned, Share2, ShieldCheck, Sparkles, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { FullScheduleShare } from "@/components/FullScheduleShare";
 import { StatusPill } from "@/components/StatusPill";
 import { createCountdownSnapshot, createParadeShareEvent, type CountdownSnapshot } from "@/lib/countdown-share";
@@ -53,6 +53,7 @@ type RouteMap = {
 type ScheduleRouteViewerProps = {
   schedule: ParadeSchedule;
   focusParadeId?: string;
+  paradeDayContent?: ReactNode;
 };
 
 type CalendarSelection = { parade: ParadeEntry; day: ParadeDay };
@@ -129,7 +130,7 @@ const routeMaps: RouteMap[] = [
 
 const routeMapByName = new Map(routeMaps.map((route) => [route.name, route]));
 
-export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteViewerProps) {
+export function ScheduleRouteViewer({ schedule, focusParadeId, paradeDayContent }: ScheduleRouteViewerProps) {
   const [selectedRouteName, setSelectedRouteName] = useState<string | null>(null);
   const [selectedCalendar, setSelectedCalendar] = useState<CalendarSelection | null>(null);
   const [selectedShare, setSelectedShare] = useState<CountdownSnapshot | null>(null);
@@ -238,7 +239,7 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
             <FullScheduleShare schedule={schedule} scheduleUrl={SCHEDULE_SHARE_BASE_URL} />
             <span className="inline-flex items-center gap-2 px-1 py-2.5 text-xs font-bold text-purple-100">
               <ShieldCheck className="h-4 w-4 text-parade-goldBright" aria-hidden="true" />
-              Last verified {formatVerificationDate(schedule.lastTranscribedAt)}
+              Schedule imported {formatVerificationDate(schedule.lastTranscribedAt)}
             </span>
           </div>
         </section>
@@ -259,6 +260,8 @@ export function ScheduleRouteViewer({ schedule, focusParadeId }: ScheduleRouteVi
             <p className="mt-2 text-sm font-semibold text-purple-100">Check the City’s updates for current parade activity. This schedule does not track live progress or finishing times.</p>
           </section>
         )}
+
+        {paradeDayContent}
 
         <section id="quick-parade-schedule" className="scroll-mt-28 space-y-4" aria-labelledby="quick-parade-schedule-heading">
           <div className="relative overflow-hidden rounded-[1.35rem] border-2 border-[#ffd45a] bg-[linear-gradient(120deg,#2b0645_0%,#591284_52%,#7d259f_100%)] text-white shadow-[0_18px_50px_rgba(214,155,22,0.28)]">

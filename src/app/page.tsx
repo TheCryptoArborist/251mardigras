@@ -17,7 +17,9 @@ import {
 import { FeaturedVideo } from "@/components/FeaturedVideo";
 import { HomepageHeroMedia } from "@/components/HomepageHeroMedia";
 import { ArcadeShowcase } from "@/components/ArcadeShowcase";
-import { getUpcomingCommunityEvents, type CommunityEvent } from "@/lib/community-events";
+import { getApprovedCommunityEvents, type CommunityEvent } from "@/lib/community-events";
+import { NextParadeDiscovery } from "@/components/ParadeDayDiscovery";
+import { getDowntownDiscoveries, selectParadeDay } from "@/lib/parade-day-discovery";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { SocialBrandIcon } from "@/components/SocialBrandIcon";
@@ -31,12 +33,6 @@ const HOMEPAGE_VIDEO_SRC = "/videos/dragon-home-screen-bg.mp4";
 const HOMEPAGE_VIDEO_POSTER = "/videos/dragon-home-screen-poster.jpg";
 const FACEBOOK_SUPPORTER_URL = "https://www.facebook.com/mardigrasmobileal/support/?surface=page_top_cta_button&entrypoint_surface=page_top_cta_button";
 
-type HomepageSchedule = {
-  mardiGrasDay: string;
-};
-
-const homepageSchedule = paradeSchedule2027 as HomepageSchedule;
-
 type VisitorLink = {
   icon: ReactNode;
   title: string;
@@ -44,7 +40,9 @@ type VisitorLink = {
 };
 
 export default async function HomePage() {
-  const upcomingEvents = getUpcomingCommunityEvents().slice(0, 3);
+  const now = new Date();
+  const paradeDay = selectParadeDay(paradeSchedule2027.days, now);
+  const upcomingEvents = getDowntownDiscoveries(getApprovedCommunityEvents(), { now }).slice(0, 3);
   const visitorLinks: VisitorLink[] = [
     {
       icon: <Utensils className="h-5 w-5" aria-hidden="true" />,
@@ -86,7 +84,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_8%,rgba(255,201,40,0.24),transparent_30%),radial-gradient(circle_at_82%_30%,rgba(255,255,255,0.12),transparent_35%),linear-gradient(180deg,rgba(23,4,47,0.10),rgba(23,4,47,0.46))]" aria-hidden="true" />
         <div className="absolute left-[-6rem] top-[-8rem] z-0 h-72 w-72 rounded-full bg-parade-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-[-10rem] right-[-8rem] z-0 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-6 sm:px-6 sm:py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-10 lg:px-8 lg:py-12 lg:pb-16">
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-6 sm:px-6 sm:py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-x-10 lg:gap-y-5 lg:px-8 lg:py-12 lg:pb-16">
           <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-[0.14em] text-parade-goldBright">
               Mobile, Alabama • 2027
@@ -98,7 +96,7 @@ export default async function HomePage() {
             <p className="mt-3 max-w-xl text-sm font-semibold leading-6 text-purple-100 sm:text-base">
               Find parade schedules, route maps, community events, and balls.
             </p>
-            <nav aria-label="Start planning" className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <nav aria-label="Start planning" className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
               <Link href="/schedule" className="inline-flex min-h-14 min-w-0 items-center justify-center rounded-xl bg-parade-goldBright px-2 py-2 text-center text-sm font-black leading-5 text-parade-purpleDark shadow-glow transition hover:bg-parade-goldSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 Parade Schedule
               </Link>
@@ -112,9 +110,10 @@ export default async function HomePage() {
                 Mardi Gras Balls
               </Link>
             </nav>
-            <CountdownTimer mardiGrasDay={homepageSchedule.mardiGrasDay} compact />
+            <div className="mt-3"><NextParadeDiscovery selection={paradeDay} /></div>
           </div>
-          <UpcomingCommunityEvents events={upcomingEvents} />
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><UpcomingCommunityEvents events={upcomingEvents} /></div>
+          <div className="lg:col-start-1"><CountdownTimer mardiGrasDay={paradeSchedule2027.mardiGrasDay} compact /></div>
         </div>
         <HomepageHeroMedia src={HOMEPAGE_VIDEO_SRC} poster={HOMEPAGE_VIDEO_POSTER} />
       </section>
@@ -135,8 +134,6 @@ export default async function HomePage() {
           </nav>
         </section>
 
-        <ArcadeShowcase />
-
         <section aria-labelledby="watch-follow-heading" className="rounded-[1.5rem] bg-gradient-to-br from-parade-purpleDeep to-parade-purple p-4 text-white shadow-civic sm:p-6">
           <h2 id="watch-follow-heading" className="text-xl font-bold leading-tight sm:text-2xl">Watch &amp; Follow</h2>
           <p className="mt-2 text-sm leading-6 text-purple-100">Live coverage when available, parade replays, and updates throughout the season.</p>
@@ -156,6 +153,8 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        <ArcadeShowcase />
 
         <section aria-labelledby="submit-event-heading" className="flex flex-col gap-4 rounded-2xl border border-parade-gold/30 bg-white/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
@@ -240,10 +239,11 @@ function UpcomingCommunityEvents({ events }: { events: CommunityEvent[] }) {
     <section aria-labelledby="upcoming-events-heading" className="overflow-hidden rounded-[1.5rem] border border-[#ffd45a] bg-[linear-gradient(120deg,#2b0645_0%,#591284_52%,#7d259f_100%)] text-white shadow-glow">
       <div className="flex items-center gap-3 border-b border-parade-gold/25 px-5 py-4">
         <HomepageBannerIcon kind="king" size="small" />
-        <div>
-          <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-parade-goldBright">Around the community</p>
-          <h2 id="upcoming-events-heading" className="text-xl font-black sm:text-2xl">Coming up next</h2>
+        <div className="min-w-0 flex-1">
+          <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-parade-goldBright">Community calendar</p>
+          <h2 id="upcoming-events-heading" className="text-xl font-black sm:text-2xl">Around Downtown</h2>
         </div>
+        <Link href="/submit-event" className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-parade-gold/50 px-2.5 text-xs font-black text-parade-goldBright hover:bg-white/10"><PlusCircle className="h-4 w-4" aria-hidden="true" /> Submit an Event</Link>
       </div>
       {events.length ? (
         <ul className="divide-y divide-parade-gold/20">
@@ -260,7 +260,7 @@ function UpcomingCommunityEvents({ events }: { events: CommunityEvent[] }) {
                   </time>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-sm font-black leading-5 group-hover:underline sm:text-base">{event.title}</h3>
-                    <p className="mt-1 break-words text-xs font-semibold leading-5 text-purple-100">Hosted by {event.organization}</p>
+                    <p className="mt-1 break-words text-xs font-semibold leading-5 text-purple-100">Hosted by {event.organization}{event.eventStatus === "sold-out" ? " · Sold out" : ""}</p>
                     <p className="mt-1 text-xs font-bold text-parade-goldBright">{new Intl.DateTimeFormat("en-US", { ...dateOptions, weekday: "short", hour: "numeric", minute: "2-digit" }).format(start)} CT</p>
                     <p className="mt-1 text-xs leading-5 text-purple-100">{event.venueName || event.locationLabel}</p>
                   </div>
@@ -272,8 +272,7 @@ function UpcomingCommunityEvents({ events }: { events: CommunityEvent[] }) {
         </ul>
       ) : <p className="px-5 py-7 text-sm leading-6 text-purple-100">More community events are on the way. Check the calendar or submit your event for review.</p>}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-parade-gold/25 bg-parade-purpleDeep/35 px-5 py-3">
-        <Link href="/events" className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-parade-goldBright hover:underline">Full event calendar <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        <Link href="/submit-event" className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-purple-100 hover:underline"><PlusCircle className="h-4 w-4" aria-hidden="true" /> Submit event</Link>
+        <Link href="/events" className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-parade-goldBright hover:underline">View Community Calendar <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </div>
     </section>
   );

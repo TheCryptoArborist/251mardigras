@@ -36,10 +36,10 @@ export function CountdownTimer({ mardiGrasDay, compact = false }: { mardiGrasDay
   const countdownProgress = timeRemaining ? getCountdownProgress(progressStartDate, targetDate, timeRemaining.totalMilliseconds) : 0;
 
   return (
-    <section id="mardi-gras-countdown" className={`mt-5 scroll-mt-28 rounded-2xl border border-parade-gold/35 bg-parade-purpleDeep/55 backdrop-blur sm:mt-6 ${compact ? "p-3" : "p-4 sm:p-5"}`} aria-label="Countdown to the first downtown Mobile parade">
+    <section id="mardi-gras-countdown" className={`mt-5 scroll-mt-28 rounded-2xl border border-parade-gold/35 bg-parade-purpleDeep/55 backdrop-blur sm:mt-6 ${compact ? "p-3" : "p-4 sm:p-5"}`} aria-label="Countdown to the first parade on the City schedule">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-black text-parade-goldBright sm:text-base">First downtown parade</h2>
+          <h2 className="text-sm font-black text-parade-goldBright sm:text-base">First parade on the City schedule</h2>
           <p className="mt-1 text-xs font-semibold leading-5 text-purple-100">{TARGET_EVENT_NAME} • {TARGET_SHORT_DATE_LABEL}</p>
         </div>
         <button type="button" onClick={() => setShareSnapshot(createCountdownSnapshot())} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-parade-gold/50 bg-white/10 px-3 text-xs font-black text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright" aria-label="Share the Mobile Mardi Gras countdown" aria-haspopup="dialog">

@@ -5,6 +5,9 @@ import { ScheduleRouteViewer, type ParadeSchedule } from "@/components/ScheduleR
 import { absoluteUrl, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { COUNTDOWN_CARD_SIZES, buildCountdownCardUrl, createParadeShareEvent, formatCountdownRemaining, parseCountdownSnapshot } from "@/lib/countdown-share";
 import { getParadeShareEvent } from "@/lib/parade-share";
+import { getApprovedCommunityEvents } from "@/lib/community-events";
+import { getDowntownDiscoveries, paradeRoutePdf } from "@/lib/parade-day-discovery";
+import { ParadePlanningLinks, SameDayDowntownEvents } from "@/components/ParadeDayDiscovery";
 
 const schedule = paradeSchedule2027 as ParadeSchedule;
 const parades = schedule.days.flatMap((day) => day.parades.map((parade) => ({ parade, day })));
@@ -64,10 +67,24 @@ export default async function ParadeScheduleDetailPage({ params }: { params: Pro
     notFound();
   }
 
+  const nearbyEvents = getDowntownDiscoveries(getApprovedCommunityEvents(), { date: match.day.date, excludeParade: match.parade });
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(paradeJsonLd(match.parade, match.day.date))} />
-      <ScheduleRouteViewer schedule={schedule} focusParadeId={match.parade.id} />
+      <ScheduleRouteViewer
+        schedule={schedule}
+        focusParadeId={match.parade.id}
+        paradeDayContent={
+          <div className="space-y-4">
+            <section aria-labelledby="parade-day-plan" className="rounded-2xl border border-parade-gold/45 bg-parade-purpleDeep/65 p-4">
+              <h2 id="parade-day-plan" className="mb-3 text-lg font-black">Plan Your Parade Day</h2>
+              <ParadePlanningLinks route={match.parade.route} routeInfo={!paradeRoutePdf(match.parade.route) ? `#${match.parade.id}` : undefined} />
+            </section>
+            <SameDayDowntownEvents events={nearbyEvents} />
+          </div>
+        }
+      />
     </>
   );
 }
