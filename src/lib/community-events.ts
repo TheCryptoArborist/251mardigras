@@ -42,7 +42,7 @@ export type CommunityEvent = {
   organizationLogoUrl?: string;
 };
 
-export const COMMUNITY_EVENT_SUBMISSION_FORM_URL = "https://form.jotform.com/262217749749067";
+export const COMMUNITY_EVENT_SUBMISSION_FORM_URL = "https://www.jotform.com/form/262217749749067";
 export const COMMUNITY_EVENTS_CALENDAR_TITLE = "Community Mardi Gras Events";
 
 const communityEvents: CommunityEvent[] = (communityEventsJson as CommunityEvent[]).map((event) => ({
