@@ -43,7 +43,7 @@ export default async function ParkingAccessPage() {
 
 function ParkingAccessMap() {
   return (
-    <section className="overflow-hidden rounded-[1.5rem] border border-parade-gold/35 bg-gradient-to-br from-parade-cream via-white to-parade-purpleMist shadow-card">
+    <section id="general-parking-map" aria-labelledby="general-parking-map-title" className="scroll-mt-28 overflow-hidden rounded-[1.5rem] border border-parade-gold/35 bg-gradient-to-br from-parade-cream via-white to-parade-purpleMist shadow-card">
       <div className="p-5">
         <div className="flex gap-3">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-parade-purple text-parade-goldBright ring-1 ring-parade-gold/40">
@@ -51,7 +51,7 @@ function ParkingAccessMap() {
           </div>
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-parade-purple">General downtown map • City of Mobile</p>
-            <h2 className="mt-1 text-2xl font-black text-parade-purpleDark">Downtown parking at a glance</h2>
+            <h2 id="general-parking-map-title" className="mt-1 text-2xl font-black text-parade-purpleDark">Downtown parking at a glance</h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-parade-muted">
               Search for an address, explore downtown parking, and find nearby street parking with the City of Mobile&apos;s interactive parking app.
             </p>
@@ -70,7 +70,13 @@ function ParkingAccessMap() {
 const officialLinkClass = "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-parade-purple/25 px-3 py-2 text-sm font-bold text-parade-purpleDark hover:bg-parade-purpleSoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-purple";
 
 function OfficialLink({ href, children }: { href: string; children: string }) {
-  return <a href={href} className={officialLinkClass}>{children} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a>;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={officialLinkClass}>
+      <span>{children}</span>
+      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="shrink-0 rounded bg-parade-purpleSoft px-1.5 py-0.5 text-xs"><span className="sr-only">Opens in a </span>new tab</span>
+    </a>
+  );
 }
 
 function ParadeDayAccess() {
@@ -80,6 +86,9 @@ function ParadeDayAccess() {
         <p className="text-xs font-black uppercase tracking-widest text-parade-goldBright">2027 Mobile Mardi Gras</p>
         <h2 id="parade-day-access-title" className="mt-1 text-2xl font-black sm:text-3xl">Parade-Day Access</h2>
         <p className="mt-2 max-w-2xl text-base leading-6 text-purple-100">Before you head downtown, check what applies to your parade date. Follow posted signs and police directions on the day.</p>
+        <Link href="#general-parking-map" className="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-parade-goldBright underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright">
+          <MapPinned className="h-4 w-4 shrink-0" aria-hidden="true" /> Jump to the downtown parking map
+        </Link>
       </header>
 
       <div className="grid gap-3 p-4 sm:p-5 lg:grid-cols-2">
