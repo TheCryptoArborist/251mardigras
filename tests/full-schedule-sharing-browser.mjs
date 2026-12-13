@@ -195,7 +195,7 @@ try {
     regionalPage.waitForURL(/locations=orange-beach/),
     regionalPage.getByRole("button", { name: "Apply locations" }).click(),
   ]);
-  await regionalPage.getByText("2027 Orange Beach Mardi Gras Parade Schedule", { exact: true }).waitFor();
+  await regionalPage.getByRole("heading", { name: "2027 Orange Beach Mardi Gras Parade Schedule", level: 1, exact: true }).waitFor();
   assert.equal(await listings.count(), 3);
   const officialMap = "https://www.orangebeachal.gov/ImageRepository/Document?documentId=6357";
   for (const parade of ["Mystics of Pleasure with The Marshals", "Orange Beach Mardi Gras Parade"]) {
