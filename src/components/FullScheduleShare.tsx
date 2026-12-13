@@ -361,8 +361,10 @@ ${scheduleUrl}`);
                   disabled={sharing}
                   className="min-h-11 max-w-full rounded-md border border-parade-goldBright/60 bg-parade-purpleDeep px-2 text-base text-white"
                   onChange={(event) => {
+                    const next = event.currentTarget.value as ScheduleScope;
+                    if (next === selectedScope) return;
                     setResult(null);
-                    setScope(event.currentTarget.value as ScheduleScope);
+                    setScope(next);
                   }}
                 >
                   <option value="upcoming" disabled={seasonComplete}>Today and upcoming</option>
@@ -379,8 +381,10 @@ ${scheduleUrl}`);
                   disabled={preparing || sharing}
                   className="min-h-11 max-w-full rounded-md border border-parade-goldBright/60 bg-parade-purpleDeep px-2 text-base text-white"
                   onChange={(event) => {
+                    const next = event.currentTarget.value as ScheduleLayout;
+                    if (next === layout) return;
                     setResult(null);
-                    setLayout(event.currentTarget.value as ScheduleLayout);
+                    setLayout(next);
                   }}
                 >
                   <option value="two-columns">Two columns</option>
