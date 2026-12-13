@@ -8,7 +8,7 @@
     "status": {
       "date": "published_listing",
       "time": "published_listing",
-      "route": "guide_map"
+      "route": "tba"
     },
     "route": "Bienville Boulevard",
     "sources": [
@@ -27,7 +27,7 @@
     "status": {
       "date": "published_listing",
       "time": "published_listing",
-      "route": "guide_map"
+      "route": "tba"
     },
     "route": "Bienville Boulevard",
     "sources": [
@@ -150,9 +150,9 @@
     "status": {
       "date": "published_listing",
       "time": "published_listing",
-      "route": "guide_map"
+      "route": "tba"
     },
-    "route": "Separate Massacre Island route map",
+    "route": "",
     "sources": [
       "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
@@ -307,7 +307,8 @@
     "sources": [
       "https://orangebeachal.gov/427/Mardi-Gras"
     ],
-    "note": "Use the city’s 2027 direction and time over contradictory guide details."
+    "note": "Use the city’s 2027 direction and time over contradictory guide details.",
+    "officialRouteMapUrl": "https://www.orangebeachal.gov/ImageRepository/Document?documentId=6357"
   },
   {
     "id": "daphne-the-shadow-barons-2027",
@@ -524,6 +525,7 @@
     "sources": [
       "https://orangebeachal.gov/427/Mardi-Gras"
     ],
-    "note": ""
+    "note": "",
+    "officialRouteMapUrl": "https://www.orangebeachal.gov/ImageRepository/Document?documentId=6357"
   }
 ]
