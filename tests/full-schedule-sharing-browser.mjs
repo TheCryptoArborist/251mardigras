@@ -37,6 +37,7 @@ try {
     }, profile);
 
     const page = await context.newPage();
+    await page.clock.setFixedTime(new Date("2027-01-21T18:00:00Z"));
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`${origin}/schedule`, { waitUntil: "domcontentloaded" });
@@ -123,6 +124,53 @@ try {
     await context.close();
     console.log(`PASS: ${profile.name} schedule sharing`);
   }
+
+  const seasonPage = await browser.newPage();
+  await seasonPage.addInitScript(() => {
+    window.shareCanvasText = [];
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      window.shareCanvasText.push(text);
+      return original.call(this, text, ...args);
+    };
+  });
+  // 11:59 p.m. on January 28 in Mobile, even though UTC is January 29.
+  await seasonPage.clock.setFixedTime(new Date("2027-01-29T05:59:00Z"));
+  await seasonPage.goto(`${origin}/schedule`, { waitUntil: "networkidle" });
+  await seasonPage.getByRole("button", { name: "Share full schedule", exact: true }).click();
+  const scope = seasonPage.getByLabel("Parades to include");
+  const download = seasonPage.getByRole("link", { name: "Download PNG", exact: true });
+  assert.equal(await scope.inputValue(), "upcoming");
+  await download.waitFor();
+  assert.match(await download.getAttribute("download"), /Remaining-Parades-2027-01-28/);
+  const getCanvasText = () => seasonPage.evaluate(() => window.shareCanvasText.join("\n"));
+  assert.match(await getCanvasText(), /January 28/);
+  assert.doesNotMatch(await getCanvasText(), /January 22|January 23/);
+
+  await seasonPage.evaluate(() => { window.shareCanvasText = []; });
+  await seasonPage.clock.setFixedTime(new Date("2027-01-29T06:00:00Z"));
+  await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]')).waitFor();
+  assert.match(await getCanvasText(), /Remaining parades.*January 29.*February 9/);
+  assert.doesNotMatch(await getCanvasText(), /January 22|January 23|January 28/);
+
+  await seasonPage.evaluate(() => { window.shareCanvasText = []; });
+  await scope.selectOption("full");
+  await download.and(seasonPage.locator('a[download*="Parade-Schedule-two-columns"]')).waitFor();
+  assert.match(await getCanvasText(), /January 22/);
+  await scope.selectOption("upcoming");
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-01-29"]')).waitFor();
+
+  await seasonPage.clock.setFixedTime(new Date("2027-02-10T05:59:00Z"));
+  await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await download.and(seasonPage.locator('a[download*="Remaining-Parades-2027-02-09"]')).waitFor();
+  await seasonPage.clock.setFixedTime(new Date("2027-02-10T06:00:00Z"));
+  await seasonPage.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await seasonPage.getByText(/Parade season has ended/).waitFor();
+  assert.equal(await scope.inputValue(), "full");
+  await download.and(seasonPage.locator('a[download*="Parade-Schedule-two-columns"]')).waitFor();
+  await seasonPage.close();
+  console.log("PASS: Mobile midnight rollover, remaining parade dates, full-season choice and season-end fallback");
 
   // Social crawlers must receive the artwork metadata in server-rendered HTML.
   const response = await fetch(`${origin}/schedule`, { headers: { "User-Agent": "facebookexternalhit/1.1" } });

@@ -7,6 +7,7 @@ import { PARADE_SHARE_BANNER_PATH } from "@/lib/brand";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 
 import { MG251_YOUTUBE_HANDLE } from "@/lib/social-links";
+import { mobileScheduleDate, scheduleShareSelection, type ScheduleScope } from "@/lib/schedule-share";
 
 const IMAGE_WIDTH = 1080;
 const MARGIN = 46;
@@ -24,7 +25,12 @@ function dayHeight(day: ParadeSchedule["days"][number]) {
   return DAY_HEIGHT + day.parades.length * ROW_HEIGHT;
 }
 
-async function renderSchedule(schedule: ParadeSchedule, scheduleUrl: string, layout: ScheduleLayout) {
+async function renderSchedule(
+  schedule: ParadeSchedule,
+  scheduleUrl: string,
+  layout: ScheduleLayout,
+  selection: ReturnType<typeof scheduleShareSelection>,
+) {
   const banner = new window.Image();
   banner.src = PARADE_SHARE_BANNER_PATH;
   const hasBanner = await banner.decode().then(() => true, () => false);
@@ -32,7 +38,7 @@ async function renderSchedule(schedule: ParadeSchedule, scheduleUrl: string, lay
   const bannerHeight = hasBanner ? contentWidth * banner.naturalHeight / banner.naturalWidth : 85;
   const titleY = 40 + bannerHeight + 45;
   const headerHeight = titleY + 100;
-  const days = schedule.days.filter((day) => day.parades.length > 0);
+  const { days, displayDateRange, isRemaining } = selection;
   const totalDayHeight = days.reduce((total, day) => total + dayHeight(day), 0);
   const compact = layout === "two-columns" && days.length > 1;
   let split = days.length;
@@ -82,7 +88,8 @@ async function renderSchedule(schedule: ParadeSchedule, scheduleUrl: string, lay
   ctx.font = `900 52px ${FONT}`;
   ctx.fillText(schedule.title, MARGIN, titleY, contentWidth);
   ctx.font = `700 27px ${FONT}`;
-  ctx.fillText(`${schedule.displayDateRange}  ·  All times Central`, MARGIN, titleY + 52, contentWidth);
+  const range = `${displayDateRange}  ·  All times Central`;
+  ctx.fillText(isRemaining ? `Remaining parades  ·  ${range}` : range, MARGIN, titleY + 52, contentWidth);
 
   columns.forEach((column, index) => {
     const x = MARGIN + index * (columnWidth + gutter);
@@ -161,41 +168,68 @@ export function FullScheduleShare({ schedule, scheduleUrl }: { schedule: ParadeS
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [layout, setLayout] = useState<ScheduleLayout>("two-columns");
-  const [image, setImage] = useState<ScheduleImage | null>(null);
-  const [preparing, setPreparing] = useState(false);
+  const [scope, setScope] = useState<ScheduleScope>("upcoming");
+  const [today, setToday] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ key: string; image?: ScheduleImage; error?: string } | null>(null);
   const [sharing, setSharing] = useState(false);
   const [device, setDevice] = useState<Device>("desktop");
   const [nativeShare, setNativeShare] = useState(false);
-  const [imageStatus, setImageStatus] = useState("");
   const [status, setStatus] = useState("");
   const [manualCopy, setManualCopy] = useState(false);
   const [messengerHelp, setMessengerHelp] = useState(false);
   const [instagramHelp, setInstagramHelp] = useState(false);
 
-  useEffect(() => {
-    return () => {
-      if (image) URL.revokeObjectURL(image.url);
-    };
-  }, [image]);
+  const { seasonComplete, selectedScope, isRemaining } = scheduleShareSelection(schedule, today, scope);
+  const imageDate = isRemaining ? today : "";
+  const imageKey = `${selectedScope}:${layout}:${imageDate}:${attempt}`;
+  const image = result?.key === imageKey ? result.image : undefined;
+  const error = result?.key === imageKey ? result.error : undefined;
+  const preparing = !image && !error;
+  const imageStatus = error ?? (preparing ? "Preparing schedule image…" : "");
 
-  async function prepareImage(selectedLayout: ScheduleLayout) {
-    setImage(null);
-    setPreparing(true);
-    setImageStatus("Preparing schedule image…");
-    try {
-      const { png, width, height } = await renderSchedule(schedule, scheduleUrl, selectedLayout);
-      const blob = await png;
-      const file = new File([blob], `MG251-${schedule.season}-Parade-Schedule-${selectedLayout}.png`, { type: "image/png" });
-      setImage({ file, canShare: supportsFileShare(file), width, height, url: URL.createObjectURL(blob) });
-      setImageStatus("");
-    } catch {
-      setImageStatus("The image couldn’t be prepared. You can still share the schedule link.");
-    } finally {
-      setPreparing(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const refresh = () => setToday(mobileScheduleDate());
+    const timer = window.setInterval(refresh, 30_000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    let objectUrl: string | undefined;
+    async function prepare() {
+      try {
+        const selection = scheduleShareSelection(schedule, imageDate, selectedScope);
+        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection);
+        const blob = await png;
+        if (!active) return;
+        const label = selection.isRemaining ? `Remaining-Parades-${imageDate}` : "Parade-Schedule";
+        const file = new File([blob], `MG251-${schedule.season}-${label}-${layout}.png`, { type: "image/png" });
+        objectUrl = URL.createObjectURL(blob);
+        setResult({ key: imageKey, image: { file, canShare: supportsFileShare(file), width, height, url: objectUrl } });
+      } catch {
+        if (active) setResult({ key: imageKey, error: "The image couldn’t be prepared. You can still share the schedule link." });
+      }
     }
-  }
+    void prepare();
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isOpen, imageDate, imageKey, layout, schedule, scheduleUrl, selectedScope]);
 
   function open() {
+    setToday(mobileScheduleDate());
+    setIsOpen(true);
     setDevice(getDevice());
     setNativeShare(typeof navigator.share === "function" && navigator.canShare?.({ url: scheduleUrl }) !== false);
     setStatus("");
@@ -204,7 +238,6 @@ export function FullScheduleShare({ schedule, scheduleUrl }: { schedule: ParadeS
     setInstagramHelp(false);
     dialog.current?.showModal();
     heading.current?.focus({ preventScroll: true });
-    if (!image && !preparing) void prepareImage(layout);
   }
 
   async function shareWithDevice() {
@@ -264,7 +297,11 @@ ${scheduleUrl}`);
       <dialog
         ref={dialog}
         aria-labelledby="full-schedule-share-title"
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClose={() => {
+          setIsOpen(false);
+          setResult(null);
+          trigger.current?.focus({ preventScroll: true });
+        }}
         className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-xl overflow-hidden rounded-2xl border border-parade-goldBright bg-parade-purpleDeep p-0 text-white backdrop:bg-black/70"
       >
         <div className="flex max-h-[calc(100dvh-2rem-2px)] flex-col">
@@ -318,15 +355,36 @@ ${scheduleUrl}`);
             </section>
             <section aria-label="Schedule image" className="space-y-3 rounded-xl border border-parade-goldBright/30 bg-black/15 p-3">
               <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
+                Parades to include
+                <select
+                  value={selectedScope}
+                  disabled={sharing}
+                  className="min-h-11 max-w-full rounded-md border border-parade-goldBright/60 bg-parade-purpleDeep px-2 text-base text-white"
+                  onChange={(event) => {
+                    const next = event.currentTarget.value as ScheduleScope;
+                    if (next === selectedScope) return;
+                    setResult(null);
+                    setScope(next);
+                  }}
+                >
+                  <option value="upcoming" disabled={seasonComplete}>Today and upcoming</option>
+                  <option value="full">Full season</option>
+                </select>
+              </label>
+              {seasonComplete
+                ? <p className="text-sm text-parade-goldSoft">Parade season has ended. You can still save the full-season schedule.</p>
+                : selectedScope === "upcoming" && <p className="text-sm text-parade-goldSoft">Past dates drop off at midnight Mobile time. Today’s parades stay on the image all day.</p>}
+              <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
                 Image layout
                 <select
                   value={layout}
                   disabled={preparing || sharing}
                   className="min-h-11 max-w-full rounded-md border border-parade-goldBright/60 bg-parade-purpleDeep px-2 text-base text-white"
                   onChange={(event) => {
-                    const selected = event.currentTarget.value as ScheduleLayout;
-                    setLayout(selected);
-                    void prepareImage(selected);
+                    const next = event.currentTarget.value as ScheduleLayout;
+                    if (next === layout) return;
+                    setResult(null);
+                    setLayout(next);
                   }}
                 >
                   <option value="two-columns">Two columns</option>
@@ -350,7 +408,7 @@ ${scheduleUrl}`);
                   </button>
                 )}
                 {!image && !preparing && (
-                  <button type="button" className={imageActionStyle} onClick={() => void prepareImage(layout)}>Retry image</button>
+                  <button type="button" className={imageActionStyle} onClick={() => setAttempt((value) => value + 1)}>Retry image</button>
                 )}
               </div>
               {image && <p className="text-sm text-parade-goldSoft">{deviceInstructions[device]}</p>}
@@ -358,7 +416,7 @@ ${scheduleUrl}`);
               {image && (
                 <Image
                   src={image.url}
-                  alt={`${schedule.title} image preview, with all dates, start times and routes listed on this page.`}
+                  alt={`${schedule.title} image preview${isRemaining ? ", showing remaining parade dates" : ""}. Start times and routes are listed on this page.`}
                   width={image.width}
                   height={image.height}
                   unoptimized
