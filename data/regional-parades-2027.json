@@ -1,0 +1,529 @@
+[
+  {
+    "id": "dauphin-island-krewe-de-la-dauphine-2027",
+    "name": "Krewe de la Dauphine",
+    "date": "2027-01-09",
+    "time": "13:00",
+    "location": "Dauphin Island",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "guide_map"
+    },
+    "route": "Bienville Boulevard",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://www.townofdauphinisland.org/announcements",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Date and time are regional-guide listings. No separate 2027 organizer or town announcement verified."
+  },
+  {
+    "id": "dauphin-island-dauphin-island-peoples-parade-2027",
+    "name": "Dauphin Island People’s Parade",
+    "date": "2027-01-16",
+    "time": "13:00",
+    "location": "Dauphin Island",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "guide_map"
+    },
+    "route": "Bienville Boulevard",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://www.townofdauphinisland.org/announcements",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Date and time are regional-guide listings. No separate 2027 organizer or town announcement verified."
+  },
+  {
+    "id": "robertsdale-order-of-misfits-2027",
+    "name": "Order of Misfits",
+    "date": "2027-01-16",
+    "time": "18:30",
+    "location": "Robertsdale",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "spanish-fort-krewe-of-serendipity-2027",
+    "name": "Krewe of Serendipity",
+    "date": "2027-01-16",
+    "time": "18:30",
+    "location": "Spanish Fort",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "elberta-order-of-raskalz-2027",
+    "name": "Order of Raskalz",
+    "date": "2027-01-23",
+    "time": "12:00",
+    "location": "Elberta",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "dauphin-island-parkway-order-of-the-rolling-river-2027",
+    "name": "Order of the Rolling River",
+    "date": "2027-01-23",
+    "time": "14:00",
+    "location": "Dauphin Island Parkway",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Dauphin Island Parkway (DIP) is not Dauphin Island. Exact 2027 route not verified."
+  },
+  {
+    "id": "gulf-shores-pleasure-island-revelers-2027",
+    "name": "Pleasure Island Revelers",
+    "date": "2027-01-23",
+    "time": "18:00",
+    "location": "Gulf Shores",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "loxley-azalea-dles-femmes-2027",
+    "name": "Azalea d’Les Femmes",
+    "date": "2027-01-23",
+    "time": "18:30",
+    "location": "Loxley",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "dauphin-island-massacre-island-secret-society-2027",
+    "name": "Massacre Island Secret Society",
+    "date": "2027-01-24",
+    "time": "18:30",
+    "location": "Dauphin Island",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "guide_map"
+    },
+    "route": "Separate Massacre Island route map",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Date and time are regional-guide listings. No separate 2027 organizer or town announcement verified."
+  },
+  {
+    "id": "daphne-apollos-mystic-ladies-2027",
+    "name": "Apollo’s Mystic Ladies",
+    "date": "2027-01-29",
+    "time": "18:45",
+    "location": "Daphne",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Matching published date and time in two guides. No 2027 city route notice verified."
+  },
+  {
+    "id": "fairhope-knights-of-ecor-rouge-2027",
+    "name": "Knights of Ecor Rouge",
+    "date": "2027-01-30",
+    "time": "18:30",
+    "location": "Fairhope",
+    "status": {
+      "date": "city_tentative",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://www.fairhopeal.gov/DocumentCenter/View/795/Bid-27-004-ROW-Utilities-Tree-Trimming-Annual-Contract?bidId=#page=41",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "fairhope-maids-of-jubilee-2027",
+    "name": "Maids of Jubilee",
+    "date": "2027-02-05",
+    "time": "",
+    "location": "Fairhope",
+    "status": {
+      "date": "organizer_announced",
+      "time": "conflicting_listings",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://maidsofjubilee.com/",
+      "https://www.fairhopeal.gov/DocumentCenter/View/795/Bid-27-004-ROW-Utilities-Tree-Trimming-Annual-Contract?bidId=#page=41",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Organizer lists the date only. Mobile Mask lists 6:30 p.m. and the local guide lists 6:45 p.m. Display Time TBA."
+  },
+  {
+    "id": "foley-foley-parade-2027",
+    "name": "Foley Parade",
+    "date": "2027-02-06",
+    "time": "11:00",
+    "location": "Foley",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "prichard-krewe-of-goats-2027",
+    "name": "Krewe of Goats",
+    "date": "2027-02-06",
+    "time": "12:00",
+    "location": "Prichard",
+    "status": {
+      "date": "published_listing",
+      "time": "combined_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": "Mobile Mask groups both Prichard organizations under noon. Keep the grouping rather than promising separate start times."
+  },
+  {
+    "id": "mullet-point-krewe-of-mullet-mates-2027",
+    "name": "Krewe of Mullet Mates",
+    "date": "2027-02-06",
+    "time": "14:00",
+    "location": "Mullet Point",
+    "status": {
+      "date": "city_tentative",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://www.fairhopeal.gov/DocumentCenter/View/795/Bid-27-004-ROW-Utilities-Tree-Trimming-Annual-Contract?bidId=#page=41",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Mobile Mask labels the location Mullet Point. Another guide uses Fairhope. Do not group it with downtown Fairhope without a verified route."
+  },
+  {
+    "id": "loxley-knights-of-cote-dazur-2027",
+    "name": "Knights of Cote d’Azur",
+    "date": "2027-02-06",
+    "time": "18:00",
+    "location": "Loxley",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "orange-beach-mystics-of-pleasure-with-the-marshals-2027",
+    "name": "Mystics of Pleasure with The Marshals",
+    "date": "2027-02-06",
+    "time": "18:00",
+    "location": "Orange Beach",
+    "status": {
+      "date": "city_announced",
+      "time": "city_announced",
+      "route": "city_announced"
+    },
+    "route": "Perdido Beach Blvd., west to east from near Phoenix West to Highway 161",
+    "sources": [
+      "https://orangebeachal.gov/427/Mardi-Gras"
+    ],
+    "note": "Use the city’s 2027 direction and time over contradictory guide details."
+  },
+  {
+    "id": "daphne-the-shadow-barons-2027",
+    "name": "The Shadow Barons",
+    "date": "2027-02-06",
+    "time": "18:45",
+    "location": "Daphne",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Matching published date and time in two guides. No 2027 city route notice verified."
+  },
+  {
+    "id": "saraland-krewe-of-sparta-2027",
+    "name": "Krewe of Sparta",
+    "date": "2027-02-06",
+    "time": "19:00",
+    "location": "Saraland",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Mobile Mask shows a map. No 2027 city or organizer route notice verified. Do not carry over the prior year’s route."
+  },
+  {
+    "id": "prichard-prichard-carnival-association-2027",
+    "name": "Prichard Carnival Association",
+    "date": "2027-02-06",
+    "time": "",
+    "location": "Prichard",
+    "status": {
+      "date": "published_listing",
+      "time": "tba",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": "Listed with the noon Krewe of Goats procession. Separate start time not stated."
+  },
+  {
+    "id": "fort-morgan-fort-morgan-parading-society-2027",
+    "name": "Fort Morgan Parading Society",
+    "date": "2027-02-07",
+    "time": "13:00",
+    "location": "Fort Morgan",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "foley-owa-mardi-gras-parade-2027",
+    "name": "OWA Mardi Gras Parade",
+    "date": "2027-02-07",
+    "time": "14:00",
+    "location": "Foley",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "OWA Parks & Resort",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": "Separate from the Foley municipal parade. Date and time are from Mobile Mask."
+  },
+  {
+    "id": "daphne-loyal-order-of-the-fire-truck-2027",
+    "name": "Loyal Order of the Fire Truck",
+    "date": "2027-02-07",
+    "time": "14:29",
+    "location": "Daphne",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Matching published date and time in two guides. No 2027 city route notice verified."
+  },
+  {
+    "id": "elberta-royal-disorder-of-riff-raff-2027",
+    "name": "Royal Disorder of Riff Raff",
+    "date": "2027-02-07",
+    "time": "15:00",
+    "location": "Elberta",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "Pirates Cove",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": "Pirates Cove location per Mobile Mask. Not the Order of Raskalz parade."
+  },
+  {
+    "id": "loxley-les-belles-des-camelias-2027",
+    "name": "Les Belles des Camelias",
+    "date": "2027-02-07",
+    "time": "15:00",
+    "location": "Loxley",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "orange-beach-moonpies-on-main-float-parade-2027",
+    "name": "MoonPies on Main Float Parade",
+    "date": "2027-02-08",
+    "time": "18:00",
+    "location": "Orange Beach",
+    "status": {
+      "date": "city_announced",
+      "time": "city_announced",
+      "route": "venue_published"
+    },
+    "route": "The Wharf",
+    "sources": [
+      "https://orangebeachal.gov/427/Mardi-Gras",
+      "https://www.gulfshores.com/attraction/mardi-gras/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "fairhope-order-of-mystic-magnolias-2027",
+    "name": "Order of Mystic Magnolias",
+    "date": "2027-02-08",
+    "time": "",
+    "location": "Fairhope",
+    "status": {
+      "date": "city_tentative",
+      "time": "conflicting_listings",
+      "route": "tba"
+    },
+    "route": "",
+    "sources": [
+      "https://www.fairhopeal.gov/DocumentCenter/View/795/Bid-27-004-ROW-Utilities-Tree-Trimming-Annual-Contract?bidId=#page=41",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://fairhopealmardigras.com/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "Mobile Mask lists 6:30 p.m. and the local guide lists 6:45 p.m. Display Time TBA."
+  },
+  {
+    "id": "gulf-shores-gulf-shores-mardi-gras-parade-2027",
+    "name": "Gulf Shores Mardi Gras Parade",
+    "date": "2027-02-09",
+    "time": "10:00",
+    "location": "Gulf Shores",
+    "status": {
+      "date": "city_documented",
+      "time": "published_listing",
+      "route": "partial"
+    },
+    "route": "Highway 59, ending near The Hangout (tourism listing)",
+    "sources": [
+      "https://gulfshoresal.gov/AgendaCenter/ViewFile/Item/16394?fileID=50358#page=1",
+      "https://gulfshoresal.gov/1417/Annual-Events",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://www.gulfshores.com/attraction/mardi-gras/"
+    ],
+    "note": "City council materials identify the date. The start time is listed by Mobile Mask. Full route details pending."
+  },
+  {
+    "id": "orange-beach-orange-beach-mardi-gras-parade-2027",
+    "name": "Orange Beach Mardi Gras Parade",
+    "date": "2027-02-09",
+    "time": "14:00",
+    "location": "Orange Beach",
+    "status": {
+      "date": "city_announced",
+      "time": "city_announced",
+      "route": "city_announced"
+    },
+    "route": "Perdido Beach Blvd., east from Wolf Bay Lodge signal to Highway 161",
+    "sources": [
+      "https://orangebeachal.gov/427/Mardi-Gras"
+    ],
+    "note": ""
+  }
+]

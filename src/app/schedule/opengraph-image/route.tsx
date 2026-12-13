@@ -1,15 +1,19 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { getLocationSchedule, isCityOnly, PARADE_AREAS, readParadeLocations, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 
-export const alt = "2027 Mobile Mardi Gras Parade Schedule on MG251.xyz";
-export const size = {
+const size = {
   width: 1200,
   height: 630
 };
-export const contentType = "image/png";
 
-export default async function ScheduleOpenGraphImage() {
+export async function GET(request: Request) {
+  const ids = readParadeLocations(new URL(request.url).searchParams.getAll("locations"));
+  return isCityOnly(ids) ? cityCard() : regionalCard(ids);
+}
+
+async function cityCard() {
   const jesterBuffer = await readFile(join(process.cwd(), "public/images/social/schedule-jester.png"));
   const jesterImage = jesterBuffer.buffer.slice(
     jesterBuffer.byteOffset,
@@ -67,5 +71,44 @@ export default async function ScheduleOpenGraphImage() {
       </div>
     ),
     size
+  );
+}
+
+async function regionalCard(ids: ParadeLocationId[]) {
+  const { title, displayDateRange } = getLocationSchedule(ids);
+  const logo = await readFile(join(process.cwd(), "public/images/mardi-gras-mobile-logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  const areas = PARADE_AREAS.map((area) => ({
+    name: area.name,
+    places: area.locations.filter(([id]) => ids.includes(id)).map(([, label]) => label),
+  })).filter((area) => area.places.length);
+  return new ImageResponse(
+    <div style={{ display: "flex", width: "100%", height: "100%", padding: 20, background: "#210637", color: "#fff2b5" }}>
+      <div style={{
+        display: "flex", flex: 1, flexDirection: "column", padding: "34px 44px 28px",
+        border: "3px solid #ffd45a", borderRadius: 24, background: "linear-gradient(125deg,#2b0645,#541178,#2b0645)",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <img src={logoSrc} width={88} height={88} alt="" style={{ borderRadius: 44, border: "3px solid #ffd45a" }} />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", color: "#ffd45a", fontSize: 22, fontWeight: 800, letterSpacing: 4 }}>MG251.XYZ · 2027 CARNIVAL</div>
+            <div style={{ display: "flex", fontSize: 48, fontWeight: 900, lineHeight: 1.08, marginTop: 8 }}>{title.replace(/^2027 /, "")}</div>
+          </div>
+        </div>
+        <div style={{ display: "flex", color: "#fff2b5", fontSize: 27, marginTop: 20, marginBottom: 20 }}>{displayDateRange} · All times Central</div>
+        <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "center", gap: 10 }}>
+          {areas.map((area) => (
+            <div key={area.name} style={{ display: "flex", flexDirection: "column", borderLeft: "5px solid #ffd45a", padding: "9px 17px", background: "#391057" }}>
+              <div style={{ display: "flex", color: "#ffd45a", fontSize: 24, fontWeight: 900 }}>{area.name}</div>
+              <div style={{ display: "flex", color: "#fff2b5", fontSize: 19, marginTop: 3 }}>{area.places.join(" · ")}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 18, fontSize: 21, fontWeight: 800, color: "#ffd45a", marginTop: 15 }}>
+          <span>See parade dates, times &amp; routes</span><span>MG251.xyz/schedule</span>
+        </div>
+      </div>
+    </div>,
+    { ...size, headers: { "Cache-Control": "public, max-age=900" } },
   );
 }

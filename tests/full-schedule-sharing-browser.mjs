@@ -58,7 +58,7 @@ try {
       return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
     }));
     assert(await dialog.getByRole("heading").evaluate((el) => el === document.activeElement));
-    const title = "2027 Mobile Mardi Gras Parade Schedule";
+    const title = "2027 City of Mobile Mardi Gras Parade Schedule";
     for (const [name, host, params] of [
       ["Facebook", "www.facebook.com", { u: canonical }],
       ["X", "twitter.com", { text: title, url: canonical }],
@@ -171,6 +171,84 @@ try {
   await download.and(seasonPage.locator('a[download*="Parade-Schedule-two-columns"]')).waitFor();
   await seasonPage.close();
   console.log("PASS: Mobile midnight rollover, remaining parade dates, full-season choice and season-end fallback");
+
+  const region = await browser.newContext({ ...devices["iPhone 13"], acceptDownloads: true });
+  await region.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text) => { window.filteredScheduleLink = text; } } });
+    window.shareCanvasText = [];
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      window.shareCanvasText.push(text);
+      return original.call(this, text, ...args);
+    };
+  });
+  const regionalPage = await region.newPage();
+  await regionalPage.clock.setFixedTime(new Date("2027-01-06T18:00:00Z"));
+  const listings = regionalPage.locator("#quick-parade-schedule article");
+  await regionalPage.goto(`${origin}/schedule`, { waitUntil: "networkidle" });
+  assert.equal(await listings.count(), 46);
+  await regionalPage.getByText("Choose locations", { exact: true }).click();
+  await regionalPage.getByRole("checkbox", { name: "City of Mobile", exact: true }).uncheck();
+  await regionalPage.getByRole("checkbox", { name: "Dauphin Island", exact: true }).check();
+  await regionalPage.getByRole("checkbox", { name: "Saraland", exact: true }).check();
+  await Promise.all([
+    regionalPage.waitForURL(/locations=dauphin-island&locations=saraland/),
+    regionalPage.getByRole("button", { name: "Apply locations" }).click(),
+  ]);
+  await listings.first().waitFor();
+  assert.equal(await listings.count(), 4);
+  assert.equal(await listings.getByText("Conde Cavaliers").count(), 0);
+  assert.equal(await listings.getByText("Krewe of Sparta").count(), 1);
+  await regionalPage.getByRole("button", { name: "Share full schedule", exact: true }).click();
+  const regionalDialog = regionalPage.getByRole("dialog", { name: "Share full schedule" });
+  const downloadRegional = regionalDialog.getByRole("link", { name: "Download PNG", exact: true });
+  await downloadRegional.waitFor();
+  await regionalDialog.getByRole("button", { name: "Copy link" }).click();
+  await regionalDialog.getByText("Schedule link copied.").waitFor();
+  const copiedLink = await regionalPage.evaluate(() => window.filteredScheduleLink);
+  assert.equal(copiedLink, `${canonical}?locations=dauphin-island,saraland`);
+  const reopened = await region.newPage();
+  await reopened.goto(copiedLink.replace("https://mg251.xyz", origin), { waitUntil: "domcontentloaded" });
+  assert.equal(await reopened.locator("#quick-parade-schedule article").count(), 4);
+  assert.equal(await reopened.getByTestId("parade-location-summary").textContent(), "Dauphin Island · Saraland");
+  await reopened.close();
+  const lines = await regionalPage.evaluate(() => window.shareCanvasText);
+  assert(lines.some((line) => line.includes("1:00 PM") && line.includes("Dauphin Island")));
+  assert(lines.some((line) => line.includes("7:00 PM") && line.includes("Saraland")));
+  assert(!lines.some((line) => line.includes("Conde Cavaliers")));
+  const pngDownload = regionalPage.waitForEvent("download");
+  await downloadRegional.click();
+  assert.match((await pngDownload).suggestedFilename(), /Regional-Parade-Schedule-two-columns\.png$/);
+  const overview = regionalDialog.getByRole("link", { name: "Download overview card" });
+  assert.equal(await overview.getAttribute("href"), "/schedule/opengraph-image?locations=dauphin-island,saraland");
+  const overviewDownload = regionalPage.waitForEvent("download");
+  await overview.click();
+  const overviewBytes = await readFile(await (await overviewDownload).path());
+  assert.equal(overviewBytes.toString("hex", 0, 8), "89504e470d0a1a0a");
+  assert.equal(overviewBytes.readUInt32BE(16), 1200);
+  await regionalDialog.getByRole("button", { name: "Close full schedule sharing" }).click();
+  await regionalPage.getByRole("link", { name: "All listed locations", exact: true }).click();
+  await regionalPage.getByText("All 16 listed locations").waitFor();
+  assert.equal(await listings.count(), 75);
+  assert.equal(await listings.getByText("Conde Cavaliers").count(), 1);
+  assert.equal(await listings.getByText("Time TBA", { exact: true }).count(), 3);
+  assert.equal(await listings.getByText("Mystic Krewe of Salty Paws Pet Parade", { exact: true }).count(), 0);
+  await regionalPage.getByRole("button", { name: "Share full schedule", exact: true }).click();
+  await regionalDialog.getByRole("link", { name: "Download PNG", exact: true }).waitFor();
+  await regionalPage.evaluate(() => { window.shareCanvasText = []; });
+  await regionalDialog.getByLabel("Image layout").selectOption("single-column");
+  await regionalDialog.getByRole("link", { name: "Download PNG", exact: true }).and(regionalDialog.locator('[download$="single-column.png"]')).waitFor();
+  const allLines = await regionalPage.evaluate(() => window.shareCanvasText);
+  for (const name of ["Conde Cavaliers", "Krewe of Sparta", "Gulf Shores Mardi Gras Parade", "The Shadow Barons"]) {
+    assert(allLines.includes(name), `all-locations image missing ${name}`);
+  }
+  await region.close();
+  console.log("PASS: location picker, all 16 locations, matching shared link, regional PNG and overview download");
+  const crawledSelection = await fetch(`${origin}/schedule?locations=saraland,dauphin-island`, { headers: { "User-Agent": "facebookexternalhit/1.1" } });
+  assert(crawledSelection.ok);
+  const selectionHtml = await crawledSelection.text();
+  assert.match(selectionHtml, /property="og:url" content="https:\/\/mg251\.xyz\/schedule\?locations=dauphin-island,saraland"/);
+  assert.match(selectionHtml, /property="og:image" content="https:\/\/mg251\.xyz\/schedule\/opengraph-image\?locations=dauphin-island,saraland"/);
 
   // Social crawlers must receive the artwork metadata in server-rendered HTML.
   const response = await fetch(`${origin}/schedule`, { headers: { "User-Agent": "facebookexternalhit/1.1" } });

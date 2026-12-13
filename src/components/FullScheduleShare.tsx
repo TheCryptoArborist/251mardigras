@@ -30,6 +30,7 @@ async function renderSchedule(
   scheduleUrl: string,
   layout: ScheduleLayout,
   selection: ReturnType<typeof scheduleShareSelection>,
+  regional: boolean,
 ) {
   const banner = new window.Image();
   banner.src = PARADE_SHARE_BANNER_PATH;
@@ -116,7 +117,7 @@ async function renderSchedule(
         ctx.fillText(parade.name, rowX, y + 17, rowWidth);
         ctx.fillStyle = GOLD;
         ctx.font = `700 ${compact ? 25 : 28}px ${FONT}`;
-        ctx.fillText(`${parade.time}  ·  ${parade.route}`, rowX, y + 44, rowWidth);
+        ctx.fillText(`${parade.time}  ·  ${regional ? parade.location : parade.route}`, rowX, y + 44, rowWidth);
         y += ROW_HEIGHT;
       }
     }
@@ -131,7 +132,7 @@ async function renderSchedule(
   const url = new URL(scheduleUrl);
   ctx.fillText(url.host + url.pathname, MARGIN, y + 72);
   ctx.font = `800 30px ${FONT}`;
-  ctx.fillText(`Watch parades live on YouTube  ·  ${MG251_YOUTUBE_HANDLE}`, MARGIN, y + 111, contentWidth);
+  ctx.fillText(`${regional ? "Live coverage on YouTube" : "Watch parades live on YouTube"}  ·  ${MG251_YOUTUBE_HANDLE}`, MARGIN, y + 111, contentWidth);
 
   const png = new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("PNG export failed")), "image/png");
@@ -163,7 +164,9 @@ function supportsFileShare(file: File) {
   }
 }
 
-export function FullScheduleShare({ schedule, scheduleUrl }: { schedule: ParadeSchedule; scheduleUrl: string }) {
+export function FullScheduleShare({
+  schedule, scheduleUrl, regional = false,
+}: { schedule: ParadeSchedule; scheduleUrl: string; regional?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -209,11 +212,11 @@ export function FullScheduleShare({ schedule, scheduleUrl }: { schedule: ParadeS
     async function prepare() {
       try {
         const selection = scheduleShareSelection(schedule, imageDate, selectedScope);
-        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection);
+        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection, regional);
         const blob = await png;
         if (!active) return;
         const label = selection.isRemaining ? `Remaining-Parades-${imageDate}` : "Parade-Schedule";
-        const file = new File([blob], `MG251-${schedule.season}-${label}-${layout}.png`, { type: "image/png" });
+        const file = new File([blob], `MG251-${schedule.season}-${regional ? "Regional-" : ""}${label}-${layout}.png`, { type: "image/png" });
         objectUrl = URL.createObjectURL(blob);
         setResult({ key: imageKey, image: { file, canShare: supportsFileShare(file), width, height, url: objectUrl } });
       } catch {
@@ -225,7 +228,7 @@ export function FullScheduleShare({ schedule, scheduleUrl }: { schedule: ParadeS
       active = false;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [isOpen, imageDate, imageKey, layout, schedule, scheduleUrl, selectedScope]);
+  }, [isOpen, imageDate, imageKey, layout, regional, schedule, scheduleUrl, selectedScope]);
 
   function open() {
     setToday(mobileScheduleDate());
@@ -334,7 +337,7 @@ ${scheduleUrl}`);
                   <Link2 className="h-5 w-5" aria-hidden="true" /> Copy link
                 </button>
               </div>
-              <p className="mt-2 text-sm text-parade-goldSoft">Share the live schedule link for current times and route maps.</p>
+              <p className="mt-2 text-sm text-parade-goldSoft">{regional ? "Share the live link to reopen these same locations with current times and route information." : "Share the live schedule link for current times and route maps."}</p>
               <div className="space-y-2 text-sm text-parade-goldSoft">
                 <p role="status" className={status ? "pt-2" : "sr-only"}>{status}</p>
                 {manualCopy && (
@@ -401,6 +404,11 @@ ${scheduleUrl}`);
                       <Download className="h-4 w-4" aria-hidden="true" /> Download PNG
                     </a>
                   </>
+                )}
+                {regional && (
+                  <a href={`/schedule/opengraph-image${new URL(scheduleUrl).search}`} download={`MG251-${schedule.season}-Regional-Overview.png`} className={imageActionStyle}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download overview card
+                  </a>
                 )}
                 {(image?.canShare || nativeShare) && (
                   <button type="button" className={imageActionStyle} onClick={() => void shareWithDevice()} disabled={sharing}>
