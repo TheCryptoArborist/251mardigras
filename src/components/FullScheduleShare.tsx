@@ -31,6 +31,7 @@ async function renderSchedule(
   layout: ScheduleLayout,
   selection: ReturnType<typeof scheduleShareSelection>,
   regional: boolean,
+  graphicTitle: string,
 ) {
   const banner = new window.Image();
   banner.src = PARADE_SHARE_BANNER_PATH;
@@ -87,7 +88,11 @@ async function renderSchedule(
   }
   ctx.fillStyle = PALE_GOLD;
   ctx.font = `900 52px ${FONT}`;
-  ctx.fillText(schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE, MARGIN, titleY, contentWidth);
+  const titleWidth = ctx.measureText(graphicTitle).width;
+  if (titleWidth > contentWidth) {
+    ctx.font = `900 ${Math.max(24, Math.floor(52 * contentWidth / titleWidth))}px ${FONT}`;
+  }
+  ctx.fillText(graphicTitle, MARGIN, titleY, contentWidth);
   ctx.font = `700 27px ${FONT}`;
   const range = `${displayDateRange}  ·  All times Central`;
   ctx.fillText(isRemaining ? `Remaining parades  ·  ${range}` : range, MARGIN, titleY + 52, contentWidth);
@@ -145,8 +150,8 @@ type Device = "ios" | "android" | "desktop";
 
 const deviceInstructions: Record<Device, string> = {
   ios: "To save to Photos, open the image, press and hold it, then choose the option to save it.",
-  android: "Tap Download PNG, or open the image and press and hold it to save it.",
-  desktop: "Download the PNG to save or upload it. You can also open the image in a new tab.",
+  android: "Tap Download image, or open the image and press and hold it to save it.",
+  desktop: "Download the image to save or upload it. You can also open the image in a new tab.",
 };
 
 function getDevice(): Device {
@@ -165,11 +170,13 @@ function supportsFileShare(file: File) {
 }
 
 export function FullScheduleShare({
-  schedule, scheduleUrl, regional = false,
-}: { schedule: ParadeSchedule; scheduleUrl: string; regional?: boolean }) {
+  schedule, scheduleUrl, regional = false, selectionLabel,
+}: { schedule: ParadeSchedule; scheduleUrl: string; regional?: boolean; selectionLabel?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const preview = useRef<HTMLDetailsElement>(null);
+  const [customTitle, setCustomTitle] = useState("");
   const [layout, setLayout] = useState<ScheduleLayout>("two-columns");
   const [scope, setScope] = useState<ScheduleScope>("upcoming");
   const [today, setToday] = useState("");
@@ -186,7 +193,9 @@ export function FullScheduleShare({
 
   const { seasonComplete, selectedScope, isRemaining } = scheduleShareSelection(schedule, today, scope);
   const imageDate = isRemaining ? today : "";
-  const imageKey = `${selectedScope}:${layout}:${imageDate}:${attempt}`;
+  const defaultTitle = schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE;
+  const graphicTitle = customTitle.trim() || defaultTitle;
+  const imageKey = JSON.stringify([selectedScope, layout, imageDate, attempt, graphicTitle]);
   const image = result?.key === imageKey ? result.image : undefined;
   const error = result?.key === imageKey ? result.error : undefined;
   const preparing = !image && !error;
@@ -212,7 +221,7 @@ export function FullScheduleShare({
     async function prepare() {
       try {
         const selection = scheduleShareSelection(schedule, imageDate, selectedScope);
-        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection, regional);
+        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection, regional, graphicTitle);
         const blob = await png;
         if (!active) return;
         const label = selection.isRemaining ? `Remaining-Parades-${imageDate}` : "Parade-Schedule";
@@ -223,12 +232,13 @@ export function FullScheduleShare({
         if (active) setResult({ key: imageKey, error: "The image couldn’t be prepared. You can still share the schedule link." });
       }
     }
-    void prepare();
+    const timer = window.setTimeout(() => { void prepare(); }, graphicTitle === defaultTitle ? 0 : 200);
     return () => {
       active = false;
+      window.clearTimeout(timer);
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [isOpen, imageDate, imageKey, layout, regional, schedule, scheduleUrl, selectedScope]);
+  }, [isOpen, defaultTitle, graphicTitle, imageDate, imageKey, layout, regional, schedule, scheduleUrl, selectedScope]);
 
   function open() {
     setToday(mobileScheduleDate());
@@ -295,7 +305,7 @@ ${scheduleUrl}`);
   return (
     <>
       <button type="button" ref={trigger} className={actionStyle} aria-haspopup="dialog" onClick={open}>
-        Share full schedule <Share2 className="h-4 w-4" aria-hidden="true" />
+        Share this schedule <Share2 className="h-4 w-4" aria-hidden="true" />
       </button>
       <dialog
         ref={dialog}
@@ -311,54 +321,38 @@ ${scheduleUrl}`);
           <header className="flex items-start justify-between gap-3 border-b border-parade-goldBright/30 px-4 py-3 sm:px-5">
             <div>
               <p className="text-xs font-black uppercase tracking-widest text-parade-goldBright">MG251 · Mobile, Alabama</p>
-              <h2 ref={heading} tabIndex={-1} id="full-schedule-share-title" className="text-xl font-black focus:outline-none">Share full schedule</h2>
-              <p className="mt-0.5 text-sm text-parade-goldSoft">{schedule.title}</p>
+              <h2 ref={heading} tabIndex={-1} id="full-schedule-share-title" className="text-xl font-black focus:outline-none">Share this schedule</h2>
+              <p className="mt-0.5 text-sm text-parade-goldSoft">{selectionLabel ?? schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE}</p>
             </div>
-            <button type="button" aria-label="Close full schedule sharing" className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-white/10" onClick={() => dialog.current?.close()}>
+            <button type="button" aria-label="Close schedule sharing" className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-white/10" onClick={() => dialog.current?.close()}>
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </header>
           <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-4 sm:px-5">
-            <section aria-label="Social sharing">
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {destinations.map(({ name, icon: Icon, mark, href }) => (
-                  <a key={name} href={href} className={tileStyle} target={name === "Email" ? undefined : "_blank"} rel={name === "Email" ? undefined : "noopener noreferrer"}>
-                    {Icon ? <Icon className="h-5 w-5" aria-hidden="true" /> : <span aria-hidden="true" className="text-lg leading-5">{mark}</span>}
-                    {name}
+            <div className="space-y-2">
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={actionStyle} onClick={() => void copyLink()}>
+                  <Link2 className="h-4 w-4" aria-hidden="true" /> Copy link
+                </button>
+                {image ? (
+                  <a href={image.url} download={image.file.name} className={actionStyle}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download image
                   </a>
-                ))}
-                <button type="button" className={tileStyle} onClick={() => void copyLink(true)}>
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" /> Messenger
-                </button>
-                <button type="button" className={tileStyle} aria-expanded={instagramHelp} aria-controls="full-schedule-instagram" onClick={() => setInstagramHelp(!instagramHelp)}>
-                  <Instagram className="h-5 w-5" aria-hidden="true" /> Instagram
-                </button>
-                <button type="button" className={tileStyle} onClick={() => void copyLink()}>
-                  <Link2 className="h-5 w-5" aria-hidden="true" /> Copy link
-                </button>
-              </div>
-              <p className="mt-2 text-sm text-parade-goldSoft">{regional ? "Share the live link to reopen these same locations with current times and route information." : "Share the live schedule link for current times and route maps."}</p>
-              <div className="space-y-2 text-sm text-parade-goldSoft">
-                <p role="status" className={status ? "pt-2" : "sr-only"}>{status}</p>
-                {manualCopy && (
-                  <input aria-label="Schedule link to copy" className="w-full rounded border border-parade-goldBright/60 bg-black/25 p-2 text-base text-white" type="url" readOnly value={scheduleUrl} onFocus={(event) => event.currentTarget.select()} />
+                ) : (
+                  <button type="button" disabled className={actionStyle}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download image
+                  </button>
                 )}
-                {messengerHelp && (
-                  <a href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" className="inline-block font-semibold underline">Open Messenger</a>
-                )}
-                <div id="full-schedule-instagram" hidden={!instagramHelp} className="space-y-2">
-                  <p>{device === "ios"
-                    ? "Save the image to Photos, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."
-                    : "Download the PNG, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."}</p>
-                  {image && (device === "ios"
-                    ? <a href={image.url} target="_blank" rel="noopener" className="inline-block font-semibold underline">Open image to save for Instagram</a>
-                    : <a href={image.url} download={image.file.name} className="inline-block font-semibold underline">Download for Instagram</a>)}
-                </div>
               </div>
-            </section>
+              <p className="text-sm text-parade-goldSoft">The link opens this selection with the latest schedule. Image dates can be adjusted below.</p>
+              <p role="status" className={status ? "text-sm text-parade-goldSoft" : "sr-only"}>{status}</p>
+              {manualCopy && (
+                <input aria-label="Schedule link to copy" className="w-full rounded border border-parade-goldBright/60 bg-black/25 p-2 text-base text-white" type="url" readOnly value={scheduleUrl} onFocus={(event) => event.currentTarget.select()} />
+              )}
+            </div>
             <section aria-label="Schedule image" className="space-y-3 rounded-xl border border-parade-goldBright/30 bg-black/15 p-3">
               <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
-                Parades to include
+                Image dates
                 <select
                   value={selectedScope}
                   disabled={sharing}
@@ -396,24 +390,14 @@ ${scheduleUrl}`);
               </label>
               <div className="flex flex-wrap gap-2">
                 {image && (
-                  <>
-                    <a href={image.url} target="_blank" rel="noopener" className={imageActionStyle}>
-                      <ImageIcon className="h-4 w-4" aria-hidden="true" /> Open image
-                    </a>
-                    <a href={image.url} download={image.file.name} className={imageActionStyle}>
-                      <Download className="h-4 w-4" aria-hidden="true" /> Download PNG
-                    </a>
-                  </>
+                  <a href={image.url} target="_blank" rel="noopener" className={imageActionStyle}>
+                    <ImageIcon className="h-4 w-4" aria-hidden="true" /> Open image
+                  </a>
                 )}
                 {regional && (
                   <a href={`/schedule/opengraph-image${new URL(scheduleUrl).search}`} download={`MG251-${schedule.season}-Regional-Overview.png`} className={imageActionStyle}>
                     <Download className="h-4 w-4" aria-hidden="true" /> Download overview card
                   </a>
-                )}
-                {(image?.canShare || nativeShare) && (
-                  <button type="button" className={imageActionStyle} onClick={() => void shareWithDevice()} disabled={sharing}>
-                    <Share2 className="h-4 w-4" aria-hidden="true" /> {nativeLabel}
-                  </button>
                 )}
                 {!image && !preparing && (
                   <button type="button" className={imageActionStyle} onClick={() => setAttempt((value) => value + 1)}>Retry image</button>
@@ -421,17 +405,76 @@ ${scheduleUrl}`);
               </div>
               {image && <p className="text-sm text-parade-goldSoft">{deviceInstructions[device]}</p>}
               <p role="status" className={imageStatus ? "text-sm text-parade-goldSoft" : "sr-only"}>{imageStatus}</p>
-              {image && (
-                <Image
-                  src={image.url}
-                  alt={`${schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE} image preview${isRemaining ? ", showing remaining parade dates" : ""}. Start times and routes are listed on this page.`}
-                  width={image.width}
-                  height={image.height}
-                  unoptimized
-                  className="mx-auto h-auto max-h-64 w-auto max-w-full rounded object-contain"
+              <label className="block space-y-1 text-sm">
+                <span className="block font-bold">Custom image title <span className="font-normal text-parade-goldSoft">(optional)</span></span>
+                <input
+                  type="text"
+                  maxLength={60}
+                  placeholder={defaultTitle}
+                  value={customTitle}
+                  disabled={sharing}
+                  aria-describedby="mg251-custom-image-title-help"
+                  className="min-h-11 w-full rounded-md border border-parade-goldBright/50 bg-parade-purpleDeep px-2 text-base text-white placeholder:text-purple-100/70"
+                  onChange={(event) => {
+                    const next = event.currentTarget.value;
+                    if ((next.trim() || defaultTitle) !== graphicTitle) setResult(null);
+                    setCustomTitle(next);
+                    if (preview.current) preview.current.open = true;
+                  }}
                 />
-              )}
+              </label>
+              <p id="mg251-custom-image-title-help" className="text-sm text-parade-goldSoft">Up to 60 characters. Leave blank to use the default. Applies only to the schedule image, not the shared link or overview card.</p>
+              <details ref={preview} className="rounded-md border border-white/20 p-2">
+                <summary className="cursor-pointer text-sm font-bold text-parade-goldSoft">Preview schedule image</summary>
+                {image ? (
+                  <Image
+                    src={image.url}
+                    alt={`${graphicTitle} image preview${isRemaining ? ", showing remaining parade dates" : ""}. Start times and routes are listed on this page.`}
+                    width={image.width}
+                    height={image.height}
+                    unoptimized
+                    className="mx-auto mt-2 h-auto max-h-64 w-auto max-w-full rounded object-contain"
+                  />
+                ) : (
+                  <p className="mt-2 text-sm text-parade-goldSoft">{error ? "Preview unavailable." : "Updating preview…"}</p>
+                )}
+              </details>
             </section>
+            <details className="rounded-xl border border-parade-goldBright/30 p-3" aria-label="Social sharing">
+              <summary className="cursor-pointer text-sm font-bold text-parade-goldSoft">More sharing options</summary>
+              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {destinations.map(({ name, icon: Icon, mark, href }) => (
+                  <a key={name} href={href} className={tileStyle} target={name === "Email" ? undefined : "_blank"} rel={name === "Email" ? undefined : "noopener noreferrer"}>
+                    {Icon ? <Icon className="h-5 w-5" aria-hidden="true" /> : <span aria-hidden="true" className="text-lg leading-5">{mark}</span>}
+                    {name}
+                  </a>
+                ))}
+                <button type="button" className={tileStyle} onClick={() => void copyLink(true)}>
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" /> Messenger
+                </button>
+                <button type="button" className={tileStyle} aria-expanded={instagramHelp} aria-controls="full-schedule-instagram" onClick={() => setInstagramHelp(!instagramHelp)}>
+                  <Instagram className="h-5 w-5" aria-hidden="true" /> Instagram
+                </button>
+              </div>
+              <div className="mt-2 space-y-2 text-sm text-parade-goldSoft">
+                {messengerHelp && (
+                  <a href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" className="inline-block font-semibold underline">Open Messenger</a>
+                )}
+                <div id="full-schedule-instagram" hidden={!instagramHelp} className="space-y-2">
+                  <p>{device === "ios"
+                    ? "Save the image to Photos, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."
+                    : "Download the image, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."}</p>
+                  {image && (device === "ios"
+                    ? <a href={image.url} target="_blank" rel="noopener" className="inline-block font-semibold underline">Open image to save for Instagram</a>
+                    : <a href={image.url} download={image.file.name} className="inline-block font-semibold underline">Download for Instagram</a>)}
+                </div>
+                {(image?.canShare || nativeShare) && (
+                  <button type="button" className={imageActionStyle} onClick={() => void shareWithDevice()} disabled={sharing}>
+                    <Share2 className="h-4 w-4" aria-hidden="true" /> {nativeLabel}
+                  </button>
+                )}
+              </div>
+            </details>
           </div>
         </div>
       </dialog>

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, PARADE_AREAS, readParadeLocations, type ParadeLocationId } from "@/lib/regional-parade-schedule";
+import { filterScheduleByRoute, getLocationSchedule, getParadeGraphicTitle, isCityOnly, PARADE_AREAS, readCityParadeRoute, readParadeLocations, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 
 const size = {
   width: 1200,
@@ -9,12 +9,16 @@ const size = {
 };
 
 export async function GET(request: Request) {
-  const ids = readParadeLocations(new URL(request.url).searchParams.getAll("locations"));
+  const query = new URL(request.url).searchParams;
+  const ids = readParadeLocations(query.getAll("locations"));
+  const route = readCityParadeRoute(ids, query.get("route") ?? undefined);
   const title = getParadeGraphicTitle(ids);
-  return isCityOnly(ids) ? cityCard(title) : regionalCard(ids, title);
+  if (!isCityOnly(ids)) return regionalCard(ids, title);
+  const { displayDateRange } = filterScheduleByRoute(getLocationSchedule(ids), route);
+  return cityCard(title, displayDateRange, route);
 }
 
-async function cityCard(title: string) {
+async function cityCard(title: string, dates: string, route: string) {
   const jesterBuffer = await readFile(join(process.cwd(), "public/images/social/schedule-jester.png"));
   const jesterImage = jesterBuffer.buffer.slice(
     jesterBuffer.byteOffset,
@@ -48,10 +52,10 @@ async function cityCard(title: string) {
             {title}
           </div>
           <div style={{ marginTop: 24, color: "#f8eefd", fontSize: 30, fontWeight: 700 }}>
-            Dates • Start Times • Route Maps
+            {route ? `${route} · Dates & Start Times` : "Dates • Start Times • Route Maps"}
           </div>
           <div style={{ marginTop: 30, alignSelf: "flex-start", display: "flex", padding: "14px 24px", borderRadius: 999, background: "#f8c93a", color: "#2b0645", fontSize: 25, fontWeight: 900 }}>
-            January 22 – February 9, 2027
+            {dates}
           </div>
         </div>
 

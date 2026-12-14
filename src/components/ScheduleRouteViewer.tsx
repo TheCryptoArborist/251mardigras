@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowUp, CalendarPlus, ChevronDown, Clock3, ExternalLink, MapPinned, Share2, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, ChevronDown, Clock3, ExternalLink, MapPinned, Share2, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { FullScheduleShare } from "@/components/FullScheduleShare";
 import { ParadeLocationFilter } from "@/components/ParadeLocationFilter";
-import { isCityOnly, type ParadeLocationId } from "@/lib/regional-parade-schedule";
+import { filterScheduleByRoute, isCityOnly, paradeLocationName, scheduleLocationPath, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 import { StatusPill } from "@/components/StatusPill";
 import { createCountdownSnapshot, createParadeShareEvent, type CountdownSnapshot } from "@/lib/countdown-share";
 
@@ -64,6 +65,7 @@ type ScheduleRouteViewerProps = {
   paradeDayContent?: ReactNode;
   locationIds?: ParadeLocationId[];
   scheduleUrl?: string;
+  routeFilter?: string;
 };
 
 type CalendarSelection = { parade: ParadeEntry; day: ParadeDay };
@@ -141,30 +143,34 @@ const routeMaps: RouteMap[] = [
 const routeMapByName = new Map(routeMaps.map((route) => [route.name, route]));
 
 export function ScheduleRouteViewer({
-  schedule, focusParadeId, paradeDayContent, locationIds, scheduleUrl = SCHEDULE_SHARE_BASE_URL,
+  schedule, focusParadeId, paradeDayContent, locationIds, scheduleUrl = SCHEDULE_SHARE_BASE_URL, routeFilter = "",
 }: ScheduleRouteViewerProps) {
   const cityOnly = !locationIds || isCityOnly(locationIds);
   const includesCity = !locationIds || locationIds.includes("mobile");
   const [selectedRouteName, setSelectedRouteName] = useState<string | null>(null);
   const [selectedCalendar, setSelectedCalendar] = useState<CalendarSelection | null>(null);
   const [selectedShare, setSelectedShare] = useState<CountdownSnapshot | null>(null);
-  const [routeFilter, setRouteFilter] = useState("All routes");
+  const router = useRouter();
+  const [routePending, startRouteTransition] = useTransition();
   const [now, setNow] = useState<Date | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const allParades = useMemo(() => schedule.days.flatMap((day) => day.parades.map((parade) => ({ ...parade, day }))), [schedule.days]);
   const firstParade = allParades[0];
   const selectedRoute = selectedRouteName ? routeMapByName.get(selectedRouteName) ?? null : null;
   const routeOptions = useMemo(() => Array.from(new Set(allParades.map((parade) => parade.route))).sort(), [allParades]);
-  const filteredDays = useMemo(
-    () => schedule.days
-      .map((day) => ({ ...day, parades: routeFilter === "All routes" ? day.parades : day.parades.filter((parade) => parade.route === routeFilter) }))
-      .filter((day) => day.parades.length > 0),
-    [routeFilter, schedule.days]
-  );
+  const shareSchedule = useMemo(() => filterScheduleByRoute(schedule, routeFilter), [schedule, routeFilter]);
+  const filteredDays = shareSchedule.days;
+  const listingCount = filteredDays.reduce((count, day) => count + day.parades.length, 0);
+  const selectionSummary = locationIds
+    ? (locationIds.length <= 2 ? locationIds.map(paradeLocationName).join(" · ") : `${locationIds.length} locations`)
+    : "City of Mobile";
+  const selectionLabel = routeFilter ? `${selectionSummary} · ${routeFilter}` : selectionSummary;
   const currentDateKey = now ? getCentralDateKey(now) : null;
   const focusedParade = focusParadeId ? allParades.find((parade) => parade.id === focusParadeId) ?? null : null;
-  const nextParade = now ? findNextParade(allParades, now, routeFilter) : firstParade ?? null;
-  const featuredParade = focusedParade ?? nextParade;
+  const nextParade = now
+    ? findNextParade(allParades, now, routeFilter)
+    : allParades.find((parade) => parade.time !== "Time TBA" && (!routeFilter || parade.route === routeFilter)) ?? firstParade ?? null;
 
   useEffect(() => {
     setNow(new Date());
@@ -174,7 +180,7 @@ export function ScheduleRouteViewer({
 
   useEffect(() => {
     function updateBackToTopVisibility() {
-      setShowBackToTop(window.scrollY > 700);
+      setShowBackToTop(window.scrollY > 240);
     }
 
     updateBackToTopVisibility();
@@ -195,6 +201,31 @@ export function ScheduleRouteViewer({
     };
   }, [selectedCalendar, selectedRouteName]);
 
+  function jumpToDate(date: string) {
+    const day = document.getElementById(date);
+    if (!day) return;
+    const gap = Number.parseFloat(window.getComputedStyle(day).scrollMarginTop) || 0;
+    const top = window.scrollY + day.getBoundingClientRect().top - gap;
+    day.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    // Scroll the schedule window only. scrollIntoView can also move ancestors
+    // (including the outside document when the schedule runs in a preview frame).
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    // The downloadable review runs in an opaque srcdoc frame with no URL to update.
+    if (/^https?:$/.test(window.location.protocol)) {
+      window.history.replaceState(window.history.state, "", `#${date}`);
+    }
+  }
+
+  function backToScheduleTop() {
+    headingRef.current?.focus({ preventScroll: true });
+    if (window.location.hash && /^https?:$/.test(window.location.protocol)) {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url.href);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+
   function openRouteMap(routeName: string) {
     setSelectedRouteName(routeName);
   }
@@ -212,124 +243,79 @@ export function ScheduleRouteViewer({
   }
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white">
-      <span className="pointer-events-none absolute left-[-7rem] top-[-8rem] z-0 h-72 w-72 rounded-full bg-parade-gold/20 blur-3xl" aria-hidden="true" />
+    <main className="relative isolate min-h-screen overflow-clip bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white">
+      <span className="pointer-events-none absolute left-[-7rem] top-[-8rem] z-0 h-72 w-72 rounded-full bg-parade-purple/25 blur-3xl" aria-hidden="true" />
       <span className="pointer-events-none absolute right-[-8rem] top-[18rem] z-0 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-[-10rem] left-[20%] z-0 h-96 w-96 rounded-full bg-parade-gold/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_8%,rgba(255,201,40,0.18),transparent_28%),radial-gradient(circle_at_78%_22%,rgba(255,255,255,0.10),transparent_32%),linear-gradient(180deg,rgba(23,4,47,0.05),rgba(23,4,47,0.34))]" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-[-10rem] left-[20%] z-0 h-96 w-96 rounded-full bg-parade-purple/15 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_8%,rgba(125,37,159,0.12),transparent_28%),radial-gradient(circle_at_78%_22%,rgba(255,255,255,0.04),transparent_32%),linear-gradient(180deg,rgba(23,4,47,0.05),rgba(23,4,47,0.34))]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-        <section className="relative overflow-hidden rounded-[1.55rem] border-2 border-[#ffd45a] bg-[radial-gradient(circle_at_86%_16%,rgba(255,212,90,0.22),transparent_25%),linear-gradient(118deg,#2b0645_0%,#4a0b70_48%,#7d259f_100%)] p-4 text-white shadow-[0_20px_55px_rgba(43,6,69,0.42)] sm:p-5">
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-[linear-gradient(90deg,#d69b16,#ffd45a,#fff2b5,#ffd45a,#d69b16)]" aria-hidden="true" />
-          <span className="pointer-events-none absolute right-[-3.5rem] top-[-4.5rem] h-48 w-48 rounded-full border-[1.75rem] border-[#ffd45a]/15" aria-hidden="true" />
-          <span className="pointer-events-none absolute bottom-[-5.5rem] right-[5rem] h-36 w-36 rounded-full border-[1.25rem] border-white/5" aria-hidden="true" />
-          <span className="pointer-events-none absolute bottom-[-4rem] left-[-3rem] h-36 w-36 rounded-full bg-[#ffd45a]/10 blur-2xl" aria-hidden="true" />
-
-          <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-              <div className="mt-1 hidden sm:block"><BannerArtworkIcon kind="king" size="medium" /></div>
-              <div>
-                <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright"><Sparkles className="h-4 w-4" aria-hidden="true" /> 2027 parade schedule</p>
-                <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-white drop-shadow-lg sm:text-4xl">{schedule.title}</h1>
-                <p className="mt-2 text-base font-black text-parade-goldBright">{schedule.displayDateRange}</p>
-                <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-purple-100">
-                  {cityOnly
-                    ? "City of Mobile parade start times in Central Time, with official city route maps."
-                    : "Parade times are Central. Regional listings use city, organizer and local guide sources. Dates, times and routes can change."}
-                </p>
-              </div>
-            </div>
-
-            <div className="shrink-0 lg:min-w-[17rem]">
-              <ScheduleStat label="First parade" value={firstParade ? `${firstParade.day.label} • ${firstParade.time}` : "Posted"} />
+      <div className="relative z-10 mx-auto max-w-7xl space-y-4 px-4 py-3 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+        <section className="rounded-2xl border border-parade-goldBright/65 bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple p-3.5 shadow-civic sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+            <div>
+              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-black leading-tight tracking-tight text-white focus:outline-none sm:text-4xl">{locationIds ? "2027 Mardi Gras Parade Schedule" : schedule.title}</h1>
+              <p className="mt-1 text-sm font-semibold text-parade-goldSoft">{shareSchedule.displayDateRange} <span className="text-purple-100">· Central time</span></p>
             </div>
           </div>
-
-          <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-            {includesCity && <a
-              href="#all-route-maps"
-              className="inline-flex items-center gap-2 rounded-full border border-[#fff2b5]/65 bg-[#ffd45a] px-4 py-2.5 text-sm font-black text-[#351052] shadow-glow transition hover:-translate-y-0.5 hover:bg-[#fff2b5]"
-            >
-              {cityOnly ? "Route maps" : "City of Mobile route maps"} <MapPinned className="h-4 w-4" aria-hidden="true" />
-            </a>}
-            <FullScheduleShare schedule={schedule} scheduleUrl={scheduleUrl} regional={!cityOnly} />
-            <span className="inline-flex items-center gap-2 px-1 py-2.5 text-xs font-bold text-purple-100">
-              <ShieldCheck className="h-4 w-4 text-parade-goldBright" aria-hidden="true" />
-              {cityOnly ? "Schedule imported" : "Regional listings compiled"} {formatVerificationDate(schedule.lastTranscribedAt)}
-            </span>
+          {locationIds && <div className="mt-3"><ParadeLocationFilter ids={locationIds} /></div>}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-white/20 pt-2.5">
+            <p className="min-w-0 text-sm leading-5 text-purple-100" role="status" aria-atomic="true" data-testid="parade-location-summary">
+              <span className="font-bold text-white">{selectionLabel}</span> <span>· {listingCount} {listingCount === 1 ? "parade" : "parades"}</span>
+            </p>
+            <FullScheduleShare key={scheduleUrl} schedule={shareSchedule} scheduleUrl={scheduleUrl} regional={!cityOnly} selectionLabel={selectionLabel} />
           </div>
-          {locationIds && <div className="relative z-10 mt-4"><ParadeLocationFilter ids={locationIds} /></div>}
         </section>
 
-        {!cityOnly ? null : featuredParade ? (
+        {focusedParade && (
           <FeaturedParadePanel
-            entry={featuredParade}
+            entry={focusedParade}
             now={now}
-            isFocused={Boolean(focusedParade)}
+            isFocused
             onMap={openRouteMap}
             onCalendar={openCalendar}
             onShare={shareParade}
           />
-        ) : (
-          <section className="rounded-[1.35rem] border border-parade-gold/35 bg-white/10 p-5 text-white shadow-civic backdrop-blur">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright">No later starts listed{routeFilter === "All routes" ? "" : ` for ${routeFilter}`}</p>
-            <h2 className="mt-2 text-2xl font-black">The listed start times have passed.</h2>
-            <p className="mt-2 text-sm font-semibold text-purple-100">Check the City’s updates for current parade activity. This schedule does not track live progress or finishing times.</p>
-          </section>
         )}
 
         {paradeDayContent}
 
-        <section id="quick-parade-schedule" className="scroll-mt-28 space-y-4" aria-labelledby="quick-parade-schedule-heading">
-          <div className="relative overflow-hidden rounded-[1.35rem] border-2 border-[#ffd45a] bg-[linear-gradient(120deg,#2b0645_0%,#591284_52%,#7d259f_100%)] text-white shadow-[0_18px_50px_rgba(214,155,22,0.28)]">
-            <span className="pointer-events-none absolute bottom-[-5rem] right-[-3rem] h-44 w-44 rounded-full border-[1.75rem] border-[#ffd45a]/15" aria-hidden="true" />
-
-            <div className="relative z-10 flex flex-col gap-3 bg-[linear-gradient(100deg,#d69b16_0%,#ffd45a_48%,#fff0a5_100%)] px-4 py-4 text-[#351052] md:flex-row md:items-end md:justify-between sm:px-5">
-              <div className="flex items-center gap-3">
-                <BannerArtworkIcon kind="jester" size="medium" />
-                <div>
-                  <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-[#591284]">
-                    <Sparkles className="h-4 w-4" aria-hidden="true" /> Quick schedule
-                  </p>
-                  <h2 id="quick-parade-schedule-heading" className="mt-1 text-3xl font-black tracking-tight text-[#2b0645]">Daily parade listings</h2>
-                </div>
-              </div>
-              <p className="max-w-2xl text-sm font-bold leading-6 text-[#4a0b70]">
-                Select a date below to jump directly to that day’s lineup.
-              </p>
+        <section id="quick-parade-schedule" className="scroll-mt-28 space-y-2 sm:space-y-4" aria-labelledby="quick-parade-schedule-heading">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+            <div className="min-w-0">
+              <h2 id="quick-parade-schedule-heading" className="text-lg font-black tracking-tight text-white sm:text-2xl">Parade listings</h2>
+              {locationIds && nextParade && (
+                <p className="mt-0.5 text-sm leading-5 text-parade-goldSoft">
+                  Next: <a href={`#${nextParade.id}`} className="font-bold underline decoration-white/50 underline-offset-2">{nextParade.name}</a>
+                  {" · "}{compactDateLabel(nextParade.day.label)} · {nextParade.time}
+                </p>
+              )}
             </div>
-
-            <div className="relative z-10 p-4 sm:p-5">
-              <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Jump to a schedule date">
-                {filteredDays.map((day) => (
-                  <a
-                    key={day.date}
-                    href={`#${day.date}`}
-                    className="shrink-0 rounded-full border border-[#ffd45a]/80 bg-[#fffaf0] px-3 py-2 text-xs font-black uppercase tracking-wide text-[#4a0b70] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffd45a]"
-                  >
-                    {compactDateLabel(day.label)}
-                  </a>
-                ))}
-              </div>
-
-              {cityOnly && <div className="mt-4 border-t border-[#ffd45a]/35 pt-4">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-[#ffd45a]">
-                  <BannerArtworkIcon kind="logo" size="small" /> Filter by route
-                </div>
-                <div className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Filter schedule by route">
-                  {["All routes", ...routeOptions].map((route) => (
-                    <button
-                      key={route}
-                      type="button"
-                      onClick={() => setRouteFilter(route)}
-                      aria-pressed={routeFilter === route}
-                      className={`shrink-0 rounded-full border px-3 py-2 text-xs font-black uppercase tracking-wide transition ${routeFilter === route ? "border-[#ffd45a] bg-[#ffd45a] text-[#351052] shadow-glow" : "border-[#fff2b5]/60 bg-[#2b0645]/35 text-[#fffaf0] hover:border-[#ffd45a] hover:bg-[#2b0645]/60"}`}
-                    >
-                      {route}
-                    </button>
-                  ))}
-                </div>
-              </div>}
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <select
+                aria-label="Jump to date"
+                value=""
+                onChange={(event) => jumpToDate(event.currentTarget.value)}
+                className="min-h-11 min-w-0 flex-1 rounded-md border border-parade-goldBright/50 bg-parade-purpleDeep px-2 text-base font-semibold text-white sm:flex-none"
+              >
+                <option value="" disabled>Jump to date</option>
+                {filteredDays.map((day) => <option key={day.date} value={day.date}>{compactDateLabel(day.label)}{day.specialLabel ? ` · ${day.specialLabel}` : ""}</option>)}
+              </select>
+              {locationIds && cityOnly && (
+                <select
+                  aria-label="Filter by route"
+                  value={routeFilter}
+                  aria-disabled={routePending}
+                  onChange={(event) => {
+                    const nextRoute = event.currentTarget.value;
+                    if (!routePending) startRouteTransition(() => router.push(scheduleLocationPath(locationIds, nextRoute), { scroll: false }));
+                  }}
+                  className="min-h-11 min-w-0 flex-1 rounded-md border border-parade-goldBright/50 bg-parade-purpleDeep px-2 text-base font-semibold text-white sm:flex-none"
+                >
+                  <option value="">All routes</option>
+                  {routeOptions.map((route) => <option key={route} value={route}>{route}</option>)}
+                </select>
+              )}
+              {includesCity && <a href="#all-route-maps" className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-bold text-parade-goldSoft underline underline-offset-2"><MapPinned className="h-4 w-4" aria-hidden="true" /> Maps</a>}
             </div>
           </div>
 
@@ -339,16 +325,12 @@ export function ScheduleRouteViewer({
 
               return (
               <section key={day.date} id={day.date} className={`scroll-mt-28 overflow-hidden rounded-[1.35rem] bg-parade-purpleDeep/62 shadow-card backdrop-blur ${isToday ? "border-2 border-parade-gold shadow-glow" : "border border-parade-gold/35"}`} aria-labelledby={`${day.date}-heading`}>
-                <div className="border-b border-parade-gold/25 bg-gradient-to-r from-parade-purpleDeep via-parade-purpleDark to-parade-purple px-4 py-3 text-white sm:px-5">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright">{day.parades.length} parade{day.parades.length === 1 ? "" : "s"}</p>
-                      <h3 id={`${day.date}-heading`} className="mt-1 text-xl font-black leading-tight text-white sm:text-2xl">{day.label}</h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {isToday ? <StatusPill tone="gold">Today</StatusPill> : null}
-                      {day.specialLabel ? <StatusPill tone="gold">{day.specialLabel}</StatusPill> : null}
-                    </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-parade-gold/25 bg-gradient-to-r from-parade-purpleDeep via-parade-purpleDark to-parade-purple px-4 py-2.5 text-white sm:px-5">
+                  <h3 id={`${day.date}-heading`} tabIndex={-1} className="text-lg font-black leading-tight text-white sm:text-xl">{day.label}</h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-bold text-parade-goldSoft">{day.parades.length} {day.parades.length === 1 ? "parade" : "parades"}</p>
+                    {isToday && <StatusPill tone="gold">Today</StatusPill>}
+                    {day.specialLabel && <StatusPill tone="gold">{day.specialLabel}</StatusPill>}
                   </div>
                 </div>
 
@@ -358,14 +340,14 @@ export function ScheduleRouteViewer({
 
                     return (
                       <article key={parade.id} id={parade.id} className={`scroll-mt-28 px-4 py-3.5 transition hover:bg-white/10 sm:px-5 ${focusParadeId === parade.id ? "bg-parade-gold/10 ring-1 ring-inset ring-parade-gold/50" : ""}`}>
-                        <div className="grid gap-3 md:grid-cols-[7.75rem_minmax(0,1fr)_auto] md:items-center">
-                          <div className="inline-flex w-fit items-center rounded-full bg-parade-gold px-3 py-1.5 text-sm font-black uppercase tracking-wide text-parade-purpleDark shadow-glow">
+                        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 md:grid-cols-[7.75rem_minmax(0,1fr)_auto] md:items-center">
+                          <div className="inline-flex w-fit items-center whitespace-nowrap rounded-full border border-parade-gold/35 bg-parade-goldSoft/10 px-2.5 py-1.5 text-sm font-black text-parade-goldSoft sm:px-3">
                             {parade.time}
                           </div>
 
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="text-lg font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
+                              <h4 className="text-base font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
                               {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
                             </div>
                             {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}
@@ -381,7 +363,7 @@ export function ScheduleRouteViewer({
                           </div>
 
                           {parade.officialRouteMapUrl && (
-                            <div className="flex flex-wrap gap-2 md:justify-end">
+                            <div className="col-span-2 flex flex-wrap gap-2 md:col-span-1 md:justify-end">
                               <a
                                 href={parade.officialRouteMapUrl}
                                 target="_blank"
@@ -393,16 +375,16 @@ export function ScheduleRouteViewer({
                               </a>
                             </div>
                           )}
-                          {!parade.regional && <div className="flex flex-wrap gap-2 md:justify-end">
+                          {!parade.regional && <div className="col-span-2 flex flex-wrap gap-2 md:col-span-1 md:justify-end">
                             {parade.sourceUrl ? (
-                              <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
+                              <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
                             ) : (
                             <button
                               type="button"
                               onClick={() => openRouteMap(parade.route)}
-                              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:border-parade-gold hover:bg-parade-gold hover:text-parade-purpleDark"
-                            >
-                              {parade.route} map <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
+                              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:border-parade-gold hover:bg-parade-gold hover:text-parade-purpleDark"
+                             aria-label={`Route map for ${parade.name}, ${parade.route}`}>
+                              Route map <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
                             )}
                             <button
@@ -417,7 +399,7 @@ export function ScheduleRouteViewer({
                             <button
                               type="button"
                               onClick={() => openCalendar(parade, day)}
-                              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:border-parade-gold hover:bg-parade-gold hover:text-parade-purpleDark"
+                              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:-translate-y-0.5 hover:border-parade-gold hover:bg-parade-gold hover:text-parade-purpleDark"
                               aria-label={`Add ${parade.name} to calendar`}
                             >
                               <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" /> Calendar
@@ -434,43 +416,33 @@ export function ScheduleRouteViewer({
           </div>
         </section>
 
-        {includesCity && <>
-        <section className="rounded-[1.35rem] border border-parade-gold/35 bg-white/10 p-4 text-white shadow-civic backdrop-blur sm:p-5">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-parade-goldBright" aria-hidden="true" />
-            <p className="text-sm font-semibold leading-6 text-purple-100">
-              {schedule.defaultRouteNote} MG251 lists Route A for downtown entries without a separate route note and preserves the specific route letters where the official schedule lists one.
-            </p>
-          </div>
-        </section>
-
+        {includesCity && (
         <section id="all-route-maps" className="scroll-mt-28 space-y-5" aria-labelledby="all-route-maps-heading">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright">Route maps</p>
-              <h2 id="all-route-maps-heading" className="mt-1 text-3xl font-black tracking-tight text-white drop-shadow-lg">{cityOnly ? "All route maps" : "City of Mobile route maps"}</h2>
+              <h2 id="all-route-maps-heading" className="text-xl font-black tracking-tight text-white sm:text-2xl">City of Mobile route maps</h2>
             </div>
             <p className="max-w-2xl text-sm font-semibold leading-6 text-purple-100">
-              Browse the full route-map set here, or open maps directly from the parade schedule above.
+              {schedule.defaultRouteNote}
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {routeMaps.map((route) => (
               <RouteMapCard key={route.name} route={route} onOpen={openRouteMap} />
             ))}
           </div>
         </section>
-        </>}
+        )}
 
         <section className="rounded-[1.35rem] border border-parade-gold/45 bg-parade-goldSoft p-5 text-amber-950 shadow-civic">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-purple">Planning note</p>
-          <h2 className="mt-2 text-2xl font-black text-parade-ink">Verify before you roll downtown</h2>
+          <h2 className="text-lg font-black text-parade-ink">Check before you go</h2>
           <p className="mt-2 max-w-4xl text-sm font-semibold leading-6 text-amber-950">
             MG251 is not the official parade authority. {cityOnly
               ? "This page reformats the City of Mobile schedule and includes separately identified special parades."
               : "Regional entries include published listings as well as city and organizer announcements. Check with the host city or parade organizer for updates."} Parade dates, start times, routes and public-safety guidance can change.
           </p>
+          <p className="mt-2 text-xs text-amber-900">{cityOnly ? "Schedule imported" : "Regional listings compiled"} {formatVerificationDate(schedule.lastTranscribedAt)}</p>
           {includesCity && <a
             href={schedule.source.url}
             target="_blank"
@@ -488,7 +460,7 @@ export function ScheduleRouteViewer({
 
       <button
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={backToScheduleTop}
         aria-label="Back to top"
         aria-hidden={!showBackToTop || Boolean(selectedRoute) || Boolean(selectedCalendar) || Boolean(selectedShare)}
         tabIndex={showBackToTop && !selectedRoute && !selectedCalendar && !selectedShare ? 0 : -1}
@@ -502,15 +474,6 @@ export function ScheduleRouteViewer({
         <span className="hidden sm:inline">Back to top</span>
       </button>
     </main>
-  );
-}
-
-function ScheduleStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-[#fff2b5]/70 bg-[linear-gradient(120deg,rgba(255,212,90,0.24),rgba(255,255,255,0.10))] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_25px_rgba(31,3,55,0.24)] backdrop-blur">
-      <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-[#ffd45a]">{label}</p>
-      <p className="mt-1 text-sm font-black leading-tight text-[#fffaf0] sm:text-base">{value}</p>
-    </div>
   );
 }
 
@@ -674,39 +637,12 @@ function CalendarDialog({ selection, onClose }: { selection: CalendarSelection; 
 
 function RouteMapCard({ route, onOpen }: { route: RouteMap; onOpen: (routeName: string) => void }) {
   return (
-    <article id={route.anchor} className="scroll-mt-48 overflow-hidden rounded-[1.35rem] border border-parade-gold/35 bg-parade-purpleDeep/65 text-white shadow-card backdrop-blur sm:scroll-mt-28">
-      <div className="border-b border-parade-gold/25 bg-gradient-to-r from-parade-purpleDeep via-parade-purpleDark to-parade-purple px-4 py-3 text-white">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-parade-goldBright">Route map</p>
-            <h3 className="text-xl font-black text-white">{route.name}</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpen(route.name)}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:bg-white/15"
-          >
-            Enlarge <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-      <button type="button" onClick={() => onOpen(route.name)} className="block w-full bg-white/10 p-2 text-left" aria-label={`Open ${route.name} map`}>
-        <div className="relative h-56 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-civic sm:h-64">
-          <iframe
-            src={`${route.officialMapUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-            title={`${route.name} map preview`}
-            className="pointer-events-none h-full w-full border-0 bg-white"
-            loading="lazy"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-          <span className="pointer-events-none absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full border border-parade-gold/55 bg-parade-purpleDark/95 text-parade-goldBright shadow-glow" aria-hidden="true">
-            <MapPinned className="h-5 w-5" />
-          </span>
-        </div>
+    <div id={route.anchor} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-parade-gold/35 bg-white/10 p-2 sm:px-3">
+      <button type="button" onClick={() => onOpen(route.name)} className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-bold text-white hover:bg-white/10" aria-label={`Open ${route.name} map`}>
+        <MapPinned className="h-4 w-4 text-parade-goldBright" aria-hidden="true" /> {route.name}
       </button>
-      <p className="px-4 pb-4 text-sm font-semibold leading-6 text-purple-100">{route.note}</p>
-    </article>
+      <a href={route.officialMapUrl} target="_blank" rel="noreferrer" aria-label={`Open ${route.name} PDF`} className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-parade-goldSoft underline">Open PDF <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
+    </div>
   );
 }
 
@@ -732,15 +668,20 @@ function RouteMapDialog({ route, schedule, onClose }: { route: RouteMap; schedul
             <p className="text-xs font-black uppercase tracking-[0.18em] text-parade-goldBright">Route map</p>
             <h2 id="route-map-dialog-title" className="mt-1 text-2xl font-black text-white">{route.name}</h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            data-dialog-initial-focus
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/15"
-            aria-label="Close route map"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <a href={route.officialMapUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-parade-goldSoft underline underline-offset-2">
+              Open PDF <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              data-dialog-initial-focus
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/15"
+              aria-label="Close route map"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="max-h-[calc(100dvh-7rem)] overflow-y-auto p-3 text-white sm:p-5">
@@ -877,8 +818,8 @@ function parseParadeTime(value: string) {
 
 function findNextParade(parades: TimedParade[], now: Date, routeFilter: string) {
   return parades
-    .filter((parade) => routeFilter === "All routes" || parade.route === routeFilter)
-    .find((parade) => getParadeStart(parade, parade.day).getTime() > now.getTime()) ?? null;
+    .filter((parade) => !routeFilter || parade.route === routeFilter)
+    .find((parade) => parade.time !== "Time TBA" && getParadeStart(parade, parade.day).getTime() > now.getTime()) ?? null;
 }
 
 function getParadeStatus(parade: ParadeEntry, day: ParadeDay, now: Date, currentDateKey: string | null): ParadeTimeStatus | null {

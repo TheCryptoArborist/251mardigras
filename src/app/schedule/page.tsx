@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import { ScheduleRouteViewer } from "@/components/ScheduleRouteViewer";
-import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, readParadeLocations, scheduleLocationPath } from "@/lib/regional-parade-schedule";
+import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, readCityParadeRoute, readParadeLocations, scheduleLocationPath } from "@/lib/regional-parade-schedule";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ locations?: string | string[] }> };
+type Props = { searchParams: Promise<{ locations?: string | string[]; route?: string | string[] }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const ids = readParadeLocations((await searchParams).locations);
+  const query = await searchParams;
+  const ids = readParadeLocations(query.locations);
+  const route = readCityParadeRoute(ids, query.route);
   const city = isCityOnly(ids);
-  const path = scheduleLocationPath(ids);
+  const path = scheduleLocationPath(ids, route);
   const selectionQuery = path.split("?")[1];
   const image = absoluteUrl(`/schedule/opengraph-image?v=2${selectionQuery ? `&${selectionQuery}` : ""}`);
   const title = getLocationSchedule(ids).title;
-  const graphicTitle = getParadeGraphicTitle(ids);
+  const graphicTitle = `${getParadeGraphicTitle(ids)}${route ? ` · ${route}` : ""}`;
   const metadata = createPageMetadata({
     title,
     description: city
@@ -23,7 +25,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     path,
     image,
     imageAlt: graphicTitle,
-    noIndex: !city,
+    noIndex: !city || Boolean(route),
   });
   return {
     ...metadata,
@@ -32,7 +34,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function SchedulePage({ searchParams }: Props) {
-  const locationIds = readParadeLocations((await searchParams).locations);
-  const path = scheduleLocationPath(locationIds);
-  return <ScheduleRouteViewer key={path} schedule={getLocationSchedule(locationIds)} locationIds={locationIds} scheduleUrl={absoluteUrl(path)} />;
+  const query = await searchParams;
+  const locationIds = readParadeLocations(query.locations);
+  const route = readCityParadeRoute(locationIds, query.route);
+  const path = scheduleLocationPath(locationIds, route);
+  return <ScheduleRouteViewer schedule={getLocationSchedule(locationIds)} locationIds={locationIds} routeFilter={route} scheduleUrl={absoluteUrl(path)} />;
 }
