@@ -37,8 +37,14 @@ export function isCityOnly(ids: ParadeLocationId[]) {
   return ids.length === 1 && ids[0] === "mobile";
 }
 
-export function scheduleLocationPath(ids: ParadeLocationId[]) {
-  if (isCityOnly(ids)) return "/schedule";
+const cityRoutes = new Set(citySchedule.days.flatMap((day) => day.parades.map(({ route }) => route)));
+
+export function readCityParadeRoute(ids: ParadeLocationId[], input?: string | string[]) {
+  return isCityOnly(ids) && typeof input === "string" && cityRoutes.has(input) ? input : "";
+}
+
+export function scheduleLocationPath(ids: ParadeLocationId[], route = "") {
+  if (isCityOnly(ids)) return route ? `/schedule?route=${encodeURIComponent(route)}` : "/schedule";
   const query = ids.length === ALL_PARADE_LOCATIONS.length ? "all" : ids.join(",");
   return `/schedule?locations=${query}`;
 }
@@ -86,6 +92,21 @@ export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
     ...city, days, lastTranscribedAt: "2026-12-13",
     title: `2027 ${ids.length === 1 ? paradeLocationName(ids[0]) : "Mobile Area"} Mardi Gras Parade Schedule`,
     shareGraphicTitle: getParadeGraphicTitle(ids),
+    displayDateRange: start.getTime() === end.getTime() ? rangeFormat.format(start) : rangeFormat.formatRange(start, end),
+  };
+}
+
+export function filterScheduleByRoute(schedule: ParadeSchedule, route: string): ParadeSchedule {
+  if (!route) return schedule;
+  const days = schedule.days
+    .map((day) => ({ ...day, parades: day.parades.filter((parade) => parade.route === route) }))
+    .filter((day) => day.parades.length);
+  if (!days.length) return schedule;
+  const start = new Date(`${days[0].date}T00:00:00Z`);
+  const end = new Date(`${days[days.length - 1].date}T00:00:00Z`);
+  return {
+    ...schedule, days,
+    shareGraphicTitle: `${schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE} · ${route}`,
     displayDateRange: start.getTime() === end.getTime() ? rangeFormat.format(start) : rangeFormat.formatRange(start, end),
   };
 }
