@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": 1,
+  "catalogReviewedOn": "2026-12-16",
+  "directory": {
+    "name": "Mobile Mask – Mobile and Baldwin County Parading Groups",
+    "url": "https://mobilemask.com/mobile-mardi-gras/mardi-gras-organizations/",
+    "listedOrganizations": 58,
+    "existingAssetImportCommit": "5f775aca9ef46e9342561380e888ca1cd33d3f7b",
+    "scope": "Publicly linked organization images; not a complete roster of active Mobile-area mystic societies.",
+    "verification": "Current directory image references and dimensions matched to existing repository asset paths. Existing local images were not re-downloaded or compared pixel-for-pixel to current originals.",
+    "rights": "Publicly displayed marks are not necessarily licensed for republication. Record society permission when confirmed; do not treat the source publisher as the owner by default."
+  },
+  "entries": [
+    {
+      "id": "society:apollos-mystic-ladies",
+      "name": "Apollo’s Mystic Ladies",
+      "localAssetPath": "/images/profile-studio/societies/apollos-mystic-ladies.webp",
+      "localAssetBytes": 51438,
+      "localAssetGitBlobSha": "d88dbc359bbac29b4aa73968710fce96174e88d3",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/apollos-mystic-ladies/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Apollos-Mystic-Ladies.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 596
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:bayport-parading-society",
+      "name": "Bayport Parading Society",
+      "localAssetPath": "/images/profile-studio/societies/bayport-parading-society.webp",
+      "localAssetBytes": 25452,
+      "localAssetGitBlobSha": "a39dd5b6bcc9afc620fb410bd0a3ee8282296166",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/bayport-parading-society/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Bayport.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 597
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:comic-cowboys",
+      "name": "Comic Cowboys",
+      "localAssetPath": "/images/profile-studio/societies/comic-cowboys.webp",
+      "localAssetBytes": 38514,
+      "localAssetGitBlobSha": "83a6f68bea285fc5d58a00bcdff1e23cfc6d44ab",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/comic-cowboys/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Comic-Cows.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 895
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:conde-cavaliers",
+      "name": "Conde Cavaliers",
+      "localAssetPath": "/images/profile-studio/societies/conde-cavaliers.webp",
+      "localAssetBytes": 41138,
+      "localAssetGitBlobSha": "f8ef465e951f892f9f9f5a09e218cca7461dcf56",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/conde-cavaliers/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Conde-Cavaliers-1.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 860
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:conde-explorers",
+      "name": "Conde Explorers",
+      "localAssetPath": "/images/profile-studio/societies/conde-explorers.webp",
+      "localAssetBytes": 38410,
+      "localAssetGitBlobSha": "8cbfea669cc30f05c3e89c64df63a4dcaf62c8b7",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/conde-explorers/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Conde-Exp.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 577
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:crewe-of-columbus",
+      "name": "Crewe of Columbus",
+      "localAssetPath": "/images/profile-studio/societies/crewe-of-columbus.webp",
+      "localAssetBytes": 8246,
+      "localAssetGitBlobSha": "67c5b8e46c4b27795e74b13dd2dbc94bfc173f6f",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/crewe-of-columbus/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Crewe-of-columbus.jpg",
+        "imageDimensions": {
+          "width": 150,
+          "height": 150
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Small source dimensions; seek a larger society-supplied original before print use."
+    },
+    {
+      "id": "society:dauphin-island-peoples-parade",
+      "name": "Dauphin Island People’s Parade",
+      "localAssetPath": "/images/profile-studio/societies/dauphin-island-peoples-parade.webp",
+      "localAssetBytes": 11108,
+      "localAssetGitBlobSha": "f583a0886ad69ae126f29f35537819fd6529d448",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/dauphin-island-peoples-parade/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/dauphin-island-1.jpg",
+        "imageDimensions": {
+          "width": 1920,
+          "height": 1862
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "place-branding",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Directory image is Dauphin Island destination branding, not a verified parade society emblem. Do not automatically present it as a society logo."
+    },
+    {
+      "id": "society:etruscans",
+      "name": "Etruscans",
+      "localAssetPath": "/images/profile-studio/societies/etruscans.svg",
+      "localAssetBytes": 128109,
+      "localAssetGitBlobSha": "c24c6f282bfafc12beab741e7926894cb9a38a52",
+      "source": {
+        "kind": "society-logo-previously-supplied",
+        "repositoryCommit": "6f99263b84239c6da3ec5713f855029f350e582b"
+      },
+      "artworkType": "society-emblem",
+      "reviewStatus": "previously-supplied",
+      "publicUsePermission": "not-recorded",
+      "note": "Existing separately supplied Etruscans logo kept separate from annual Fantasy Island ball artwork."
+    },
+    {
+      "id": "society:infant-mystics",
+      "name": "Infant Mystics",
+      "localAssetPath": "/images/profile-studio/societies/infant-mystics.webp",
+      "localAssetBytes": 16588,
+      "localAssetGitBlobSha": "2b186decd8bbe1a9a112a66b91232e137f7f90b5",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/infant-mystics/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/IMs.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 682
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:joe-cain-procession",
+      "name": "Joe Cain Procession",
+      "localAssetPath": "/images/profile-studio/societies/joe-cain-procession.webp",
+      "localAssetBytes": 27424,
+      "localAssetGitBlobSha": "1bb9123bdf613c2ca4ec2883b8e9355f79937624",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/joe-cain-procession/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Final-Cain-Procession-22.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 720
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "event-organization-emblem",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Procession emblem; not necessarily a separate mystic society."
+    },
+    {
+      "id": "society:joy-of-life",
+      "name": "Joy of Life",
+      "localAssetPath": "/images/profile-studio/societies/joy-of-life.webp",
+      "localAssetBytes": 16416,
+      "localAssetGitBlobSha": "687f18d15d95797f541da24b7afff958847bae7f",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/joy-of-life/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/joy-of-life.jpg",
+        "imageDimensions": {
+          "width": 700,
+          "height": 700
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:knights-of-cote-dazur",
+      "name": "Knights of Cote d’Azur",
+      "localAssetPath": "/images/profile-studio/societies/knights-of-cote-dazur.webp",
+      "localAssetBytes": 54548,
+      "localAssetGitBlobSha": "1ef845da47434af21efaf48659ee25cd177b93ac",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/knights-of-cote-dazur/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Knights-of-Cote-d_Azur.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 614
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:knights-of-ecor-rouge",
+      "name": "Knights of Ecor Rouge",
+      "localAssetPath": "/images/profile-studio/societies/knights-of-ecor-rouge.webp",
+      "localAssetBytes": 49182,
+      "localAssetGitBlobSha": "0d277c31b04a81f5fd171217fdd9b939e20b0967",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/knights-of-ecor-rouge/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/KOER.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 520
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:knights-of-mobile",
+      "name": "Knights of Mobile",
+      "localAssetPath": "/images/profile-studio/societies/knights-of-mobile.webp",
+      "localAssetBytes": 34780,
+      "localAssetGitBlobSha": "4f36107ef4bdb7db46ca7be529d81824754ca5bf",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/knights-of-mobile/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/knights-of-mobile.jpg",
+        "imageDimensions": {
+          "width": 1266,
+          "height": 1266
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:knights-of-revelry",
+      "name": "Knights of Revelry",
+      "localAssetPath": "/images/profile-studio/societies/knights-of-revelry.webp",
+      "localAssetBytes": 16800,
+      "localAssetGitBlobSha": "d923b068df5e9eac1c4291149f81810933bb2a86",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/knights-of-revelry/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/KOR.jpg",
+        "imageDimensions": {
+          "width": 217,
+          "height": 294
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "The current directory links this source file, but the individual file could not be opened through web search. Existing MG251 asset confirmed present. Small source dimensions; seek a larger society-supplied original before print use."
+    },
+    {
+      "id": "society:krewe-de-la-dauphine",
+      "name": "Krewe de la Dauphine",
+      "localAssetPath": "/images/profile-studio/societies/krewe-de-la-dauphine.webp",
+      "localAssetBytes": 51364,
+      "localAssetGitBlobSha": "5709e656b763eb695a1fa46e9245bccc2fe843a3",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-de-la-dauphine/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/KDLD-1.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 526
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:krewe-de-secondline",
+      "name": "Krewe de Secondline",
+      "localAssetPath": "/images/profile-studio/societies/krewe-de-secondline.webp",
+      "localAssetBytes": 40812,
+      "localAssetGitBlobSha": "84149fac7f6df5c902d35f099ef166236e1eb977",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-de-secondline/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Krewe-de-Secondline-2019.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 599
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:krewe-of-goats",
+      "name": "Krewe of Goats",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-goats.webp",
+      "localAssetBytes": 46286,
+      "localAssetGitBlobSha": "90359283707da21a3c6f5decaa8e1c5b75243f7a",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-of-goats/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/New-Krewe-of-Goats-2019.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 619
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:krewe-of-marry-mates",
+      "name": "Krewe of Marry Mates",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-marry-mates.webp",
+      "localAssetBytes": 25338,
+      "localAssetGitBlobSha": "1197615af54dc19b444fb99ae1d7640faf3b9335",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-of-marry-mates/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/krewe-of-the-marry-mates.jpg",
+        "imageDimensions": {
+          "width": 247,
+          "height": 300
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Small source dimensions; seek a larger society-supplied original before print use."
+    },
+    {
+      "id": "society:krewe-of-mullet-mates",
+      "name": "Krewe of Mullet Mates",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-mullet-mates.webp",
+      "localAssetBytes": 36478,
+      "localAssetGitBlobSha": "9d1bcc7df115126d57bbcc05f819a86c43ddbdfe",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-of-mullet-mates/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Mullet-Mates.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 607
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:krewe-of-sparta",
+      "name": "Krewe of Sparta",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-sparta.webp",
+      "localAssetBytes": 27004,
+      "localAssetGitBlobSha": "9ce961fed67acf3cea1c0b02602a42ea5c0bc3a8",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/krewe-of-sparta/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/New-Sparta-Logo-2025.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 511
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:loyal-order-of-the-fire-truck",
+      "name": "Loyal Order of the Fire Truck",
+      "localAssetPath": "/images/profile-studio/societies/loyal-order-of-the-fire-truck.webp",
+      "localAssetBytes": 41980,
+      "localAssetGitBlobSha": "9eee7a10650cb77753e0a6370ab04ef202aec4e6",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/loyal-order-of-the-fire-truck/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Fire-Truck.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 526
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:maids-of-jubilee",
+      "name": "Maids of Jubilee",
+      "localAssetPath": "/images/profile-studio/societies/maids-of-jubilee.webp",
+      "localAssetBytes": 17758,
+      "localAssetGitBlobSha": "2adbd508f6b4a68f8bdadc20ff09421812abc660",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/maids-of-jubilee/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/maids-of-jubilee-2.png",
+        "imageDimensions": {
+          "width": 226,
+          "height": 226
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Small source dimensions; seek a larger society-supplied original before print use."
+    },
+    {
+      "id": "society:maids-of-mirth",
+      "name": "Maids of Mirth",
+      "localAssetPath": "/images/profile-studio/societies/maids-of-mirth.webp",
+      "localAssetBytes": 59876,
+      "localAssetGitBlobSha": "17b19bba586d373cfaa6ca70ae9c6ccbc4f90006",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/maids-of-mirth/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MOM.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 618
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:elexis-i-motorcade",
+      "name": "MAMGA",
+      "directoryName": "Elexis I Motorcade",
+      "aliases": [
+        "Elexis I Motorcade",
+        "Mobile Area Mardi Gras Association",
+        "Mobile Area Mardi Gras Association (MAMGA)"
+      ],
+      "localAssetPath": "/images/profile-studio/societies/elexis-i-motorcade.webp",
+      "localAssetBytes": 43924,
+      "localAssetGitBlobSha": "e19c2dee53a6c6dcc843abb4fd927f1f75c013ba",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/elexis-i-motorcade/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MAMGA.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 662
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "association-emblem",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "The source directory uses the MAMGA logo for the Elexis I Motorcade; retain existing MG251 MAMGA label. Association emblem, not a ball theme."
+    },
+    {
+      "id": "society:massacre-island-secret-society",
+      "name": "Massacre Island Secret Society",
+      "localAssetPath": "/images/profile-studio/societies/massacre-island-secret-society.webp",
+      "localAssetBytes": 53234,
+      "localAssetGitBlobSha": "3dc72267bbf9ab9f6091691541bae0023b8fcb55",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/massacre-island-secret-society/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MISS-EDITED.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 600
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:miracle-on-the-bay",
+      "name": "Miracle on the Bay",
+      "localAssetPath": "/images/profile-studio/societies/miracle-on-the-bay.webp",
+      "localAssetBytes": 12666,
+      "localAssetGitBlobSha": "5ce96b4692002cf9d58c672fa2111ba75f2fae73",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/miracle-on-the-bay/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/New-Miracle-on-the-Bay.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 490
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mlk-business-civic",
+      "name": "MLK Business & Civic",
+      "localAssetPath": "/images/profile-studio/societies/mlk-business-civic.webp",
+      "localAssetBytes": 10114,
+      "localAssetGitBlobSha": "4c9b84158d071143cb23f725dee7cf1548e08741",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mlk-business-civic/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Krewe-of-the-Avenue.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 549
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Source filename refers to Krewe of the Avenue; confirm emblem identity before new public use."
+    },
+    {
+      "id": "society:mlk-monday-mystics",
+      "name": "MLK Monday Mystics",
+      "localAssetPath": "/images/profile-studio/societies/mlk-monday-mystics.webp",
+      "localAssetBytes": 49342,
+      "localAssetGitBlobSha": "15633cf08d4e6d4ce2831ac0a76eb58b771cacda",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mlk-monday-mystics/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MLK-Monday-Mystics.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 409
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mobile-mystical-friends",
+      "name": "Mobile Mystical Friends",
+      "localAssetPath": "/images/profile-studio/societies/mobile-mystical-friends.webp",
+      "localAssetBytes": 26382,
+      "localAssetGitBlobSha": "7aee479edf75bfd92d31ffa59133dc73a393d901",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mobile-mystical-friends/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystical-Friends.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 426
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mobile-mystical-ladies",
+      "name": "Mobile Mystical Ladies",
+      "localAssetPath": "/images/profile-studio/societies/mobile-mystical-ladies.webp",
+      "localAssetBytes": 45032,
+      "localAssetGitBlobSha": "97d798f7248c25982443939c1c8816f0ad51af64",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mobile-mystical-ladies/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MML-Ready.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 602
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mobile-mystical-revelers",
+      "name": "Mobile Mystical Revelers",
+      "localAssetPath": "/images/profile-studio/societies/mobile-mystical-revelers.webp",
+      "localAssetBytes": 35096,
+      "localAssetGitBlobSha": "b2a1e8750579841c7814712d586dc3b4058de879",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mobile-mystical-revelers/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystical-Revelers.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 507
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mobile-mystics",
+      "name": "Mobile Mystics",
+      "localAssetPath": "/images/profile-studio/societies/mobile-mystics.webp",
+      "localAssetBytes": 37062,
+      "localAssetGitBlobSha": "857a28f61376c441179016c4474ef7237096a128",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mobile-mystics/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystics.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 539
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mystic-dj-riders",
+      "name": "Mystic DJ Riders",
+      "localAssetPath": "/images/profile-studio/societies/mystic-dj-riders.webp",
+      "localAssetBytes": 31112,
+      "localAssetGitBlobSha": "289e254b7407a0f7b471b0869e7b1b55f64bdc6a",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mystic-dj-riders/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/New-Mystic-DJs.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 509
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mystic-stripers-society",
+      "name": "Mystic Stripers Society",
+      "localAssetPath": "/images/profile-studio/societies/mystic-stripers-society.webp",
+      "localAssetBytes": 48136,
+      "localAssetGitBlobSha": "45ec5497274afec871ee9774ef45e20afb58fd5c",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mystic-stripers-society/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Stripers.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 415
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mystics-of-pleasure",
+      "name": "Mystics of Pleasure",
+      "localAssetPath": "/images/profile-studio/societies/mystics-of-pleasure.webp",
+      "localAssetBytes": 65296,
+      "localAssetGitBlobSha": "9b5110359965a13d2dc58f970dbe80b6838b3015",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mystics-of-pleasure/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/New-MOP-2019.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 638
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:mystics-of-time",
+      "name": "Mystics of Time",
+      "localAssetPath": "/images/profile-studio/societies/mystics-of-time.webp",
+      "localAssetBytes": 38116,
+      "localAssetGitBlobSha": "38041133e3cd530ff251218e58c8a912c189a43a",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/mystics-of-time/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/MOT.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 312
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:neptunes-daughters",
+      "name": "Neptune’s Daughters",
+      "localAssetPath": "/images/profile-studio/societies/neptunes-daughters.webp",
+      "localAssetBytes": 51870,
+      "localAssetGitBlobSha": "13e21a7992d1a6655e48fcdb20f872c41cd227e0",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/neptunes-daughters/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Neptunes-Daughters.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 597
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:northside-merchants-association",
+      "name": "Northside Merchants Association",
+      "localAssetPath": "/images/profile-studio/societies/northside-merchants-association.webp",
+      "localAssetBytes": 35922,
+      "localAssetGitBlobSha": "079cf757f5f6a7d575ff78d322720a1ebc77408f",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/northside-merchants-association/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Northside-Merchants.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 563
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-angels",
+      "name": "Order of Angels",
+      "localAssetPath": "/images/profile-studio/societies/order-of-angels.webp",
+      "localAssetBytes": 62726,
+      "localAssetGitBlobSha": "62edb2116679fd726b4705135408ebaf7af7f09d",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-angels/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Angels.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 570
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-athena",
+      "name": "Order of Athena",
+      "localAssetPath": "/images/profile-studio/societies/order-of-athena.webp",
+      "localAssetBytes": 26130,
+      "localAssetGitBlobSha": "8a929fef9767b02c7a0999ce58a44cd1abd711de",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-athena/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Athena.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 895
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-butterfly-maidens",
+      "name": "Order of Butterfly Maidens",
+      "localAssetPath": "/images/profile-studio/societies/order-of-butterfly-maidens.webp",
+      "localAssetBytes": 32672,
+      "localAssetGitBlobSha": "442ae0969785f9beb07476ae56244b7bf8074e76",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-butterfly-maidens/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Edited-OOBM-Logo.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 527
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-doves",
+      "name": "Order of Doves",
+      "localAssetPath": "/images/profile-studio/societies/order-of-doves.webp",
+      "localAssetBytes": 53188,
+      "localAssetGitBlobSha": "80456e3d7dc25e6aa6b5639f56dcc6018bff7231",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-doves/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Doves.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 526
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-inca",
+      "name": "Order of Inca",
+      "localAssetPath": "/images/profile-studio/societies/order-of-inca.webp",
+      "localAssetBytes": 56194,
+      "localAssetGitBlobSha": "90dd247a933cece2332f47c9300cc53dd4d2b56c",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-inca/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Inca.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 618
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-isis",
+      "name": "Order of Isis",
+      "localAssetPath": "/images/profile-studio/societies/order-of-isis.webp",
+      "localAssetBytes": 41586,
+      "localAssetGitBlobSha": "eef68159f43b0316ff734c19fa97e0d80c6f1edf",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-isis/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Isis-Revised-for-OOI.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 511
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-kahos",
+      "name": "Order of Kahos",
+      "localAssetPath": "/images/profile-studio/societies/order-of-kahos.webp",
+      "localAssetBytes": 40416,
+      "localAssetGitBlobSha": "27ef1b47cdc6e2edbfd9f7b53646ec4fcad6d629",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-kahos/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/OOK-Logo.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 600
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-lashes",
+      "name": "Order of LaShe’s",
+      "localAssetPath": "/images/profile-studio/societies/order-of-lashes.webp",
+      "localAssetBytes": 44088,
+      "localAssetGitBlobSha": "1c3eed0cff721ac9ee31ed8c88feb883d6ce16e9",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-lashes/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/OOL.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 596
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-many-faces",
+      "name": "Order of Many Faces",
+      "localAssetPath": "/images/profile-studio/societies/order-of-many-faces.webp",
+      "localAssetBytes": 21580,
+      "localAssetGitBlobSha": "ef442a358b6472a5bfcf80d76fe6c7e78c45e7f6",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-many-faces/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/OOMF.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 350
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-misfits",
+      "name": "Order of Misfits",
+      "localAssetPath": "/images/profile-studio/societies/order-of-misfits.webp",
+      "localAssetBytes": 26514,
+      "localAssetGitBlobSha": "634185daf087ec46be2f3a754b9817a09e8929ed",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-misfits/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/order-of-misfits.png",
+        "imageDimensions": {
+          "width": 750,
+          "height": 750
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-mystic-magnolias",
+      "name": "Order of Mystic Magnolias",
+      "localAssetPath": "/images/profile-studio/societies/order-of-mystic-magnolias.webp",
+      "localAssetBytes": 63308,
+      "localAssetGitBlobSha": "1f5213a9d570e16a44a1537c8bcc6c12151763f6",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-mystic-magnolias/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Mystic-Magnolias.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 609
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-myths",
+      "name": "Order of Myths",
+      "localAssetPath": "/images/profile-studio/societies/order-of-myths.webp",
+      "localAssetBytes": 25634,
+      "localAssetGitBlobSha": "7b2c059cb216fa346ddf7def1a48dbee66dfe438",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-myths/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/OOM.jpg",
+        "imageDimensions": {
+          "width": 600,
+          "height": 600
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-olympia",
+      "name": "Order of Olympia",
+      "localAssetPath": "/images/profile-studio/societies/order-of-olympia.webp",
+      "localAssetBytes": 17016,
+      "localAssetGitBlobSha": "e3fb06a3ab25c5edc126051cfea4e895677179fa",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-olympia/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/olympia-new-e1768932882100.jpg",
+        "imageDimensions": {
+          "width": 952,
+          "height": 1282
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-polka-dots",
+      "name": "Order of Polka Dots",
+      "localAssetPath": "/images/profile-studio/societies/order-of-polka-dots.webp",
+      "localAssetBytes": 40894,
+      "localAssetGitBlobSha": "3bde0754caa59ae012a7bf63567a3fae20e70190",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-polka-dots/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Polka-Dots.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 980
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-raskalz",
+      "name": "Order of Raskalz",
+      "localAssetPath": "/images/profile-studio/societies/order-of-raskalz.webp",
+      "localAssetBytes": 20784,
+      "localAssetGitBlobSha": "4da66caafb7b3f4e46d25ffa7a8ea50c5dc1271f",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-raskalz/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Raskalz.jpg",
+        "imageDimensions": {
+          "width": 1016,
+          "height": 1016
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-the-rolling-river",
+      "name": "Order of the Rolling River",
+      "localAssetPath": "/images/profile-studio/societies/order-of-the-rolling-river.webp",
+      "localAssetBytes": 10966,
+      "localAssetGitBlobSha": "f22a2405939db201c55d762870064a12b87772c2",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-the-rolling-river/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/order-rolling-river.jpg",
+        "imageDimensions": {
+          "width": 1920,
+          "height": 1607
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:order-of-venus",
+      "name": "Order of Venus",
+      "localAssetPath": "/images/profile-studio/societies/order-of-venus.webp",
+      "localAssetBytes": 26526,
+      "localAssetGitBlobSha": "edb1f083f6b357f7d54e264a3f84c3983cbf89f7",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/order-of-venus/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/OOV.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 619
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:pharaohs",
+      "name": "Pharaohs",
+      "localAssetPath": "/images/profile-studio/societies/pharaohs.webp",
+      "localAssetBytes": 52964,
+      "localAssetGitBlobSha": "fa01643f583b6b1998637c6c66d669e5575a055d",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/pharaohs/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Pharaohs.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 601
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:prichard-carnival-association",
+      "name": "Prichard Carnival Association",
+      "localAssetPath": "/images/profile-studio/societies/prichard-carnival-association.webp",
+      "localAssetBytes": 23920,
+      "localAssetGitBlobSha": "b242f3c4fde3b0f8330e7319e6c91952300ec23f",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/prichard-carnival-association/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/PCA.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 893
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:the-shadow-barons",
+      "name": "The Shadow Barons",
+      "localAssetPath": "/images/profile-studio/societies/the-shadow-barons.webp",
+      "localAssetBytes": 48148,
+      "localAssetGitBlobSha": "9352f31593fefeaa4cf8c8a686a81b695354a412",
+      "source": {
+        "kind": "mobile-mask-directory",
+        "organizationPageUrl": "https://mobilemask.com/organization/the-shadow-barons/",
+        "imageUrl": "https://mobilemask.com/wp-content/uploads/Shadow-Barons.png",
+        "imageDimensions": {
+          "width": 600,
+          "height": 659
+        },
+        "directoryReferenceCheckedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "public-source-candidate",
+      "publicUsePermission": "not-recorded"
+    }
+  ]
+}
