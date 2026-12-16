@@ -89,7 +89,7 @@ export function getLocationSchedule(ids: ParadeLocationId[]): ParadeSchedule {
   const start = new Date(`${days[0].date}T00:00:00Z`);
   const end = new Date(`${days[days.length - 1].date}T00:00:00Z`);
   return {
-    ...city, days, lastTranscribedAt: "2026-12-13",
+    ...city, days, lastTranscribedAt: "2026-12-16",
     title: `2027 ${ids.length === 1 ? paradeLocationName(ids[0]) : "Mobile Area"} Mardi Gras Parade Schedule`,
     shareGraphicTitle: getParadeGraphicTitle(ids),
     displayDateRange: start.getTime() === end.getTime() ? rangeFormat.format(start) : rangeFormat.formatRange(start, end),
