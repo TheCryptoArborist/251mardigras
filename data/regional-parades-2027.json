@@ -16,7 +16,7 @@
       "https://www.townofdauphinisland.org/announcements",
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
     ],
-    "note": "Date and time are regional-guide listings. No separate 2027 organizer or town announcement verified."
+    "note": "Date and time agree with the Dauphin Island Real Estate 2027 schedule flyer supplied December 16, 2026, and the regional-guide listing. No separate 2027 organizer or town announcement verified."
   },
   {
     "id": "dauphin-island-dauphin-island-peoples-parade-2027",
@@ -35,7 +35,7 @@
       "https://www.townofdauphinisland.org/announcements",
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
     ],
-    "note": "Date and time are regional-guide listings. No separate 2027 organizer or town announcement verified."
+    "note": "Date and time agree with the Dauphin Island Real Estate 2027 schedule flyer supplied December 16, 2026, and the regional-guide listing. No separate 2027 organizer or town announcement verified."
   },
   {
     "id": "robertsdale-order-of-misfits-2027",
@@ -70,6 +70,24 @@
       "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
     ],
     "note": ""
+  },
+  {
+    "id": "dauphin-island-mystic-krewe-of-salty-paws-pet-parade-2027",
+    "name": "Mystic Krewe of Salty Paws Pet Parade",
+    "date": "2027-01-23",
+    "time": "10:00",
+    "location": "Dauphin Island",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "tba"
+    },
+    "route": "Dauphin Island Water Tower Plaza",
+    "sources": [
+      "https://www.eventbrite.com/e/mystic-krewe-of-salty-paws-pet-parade-2027-tickets-2006751951106?aff=ebdssbdestsearch",
+      "https://mobilemask.com/mobile-mardi-gras/events/"
+    ],
+    "note": "January 23 at 10 a.m. agrees with the organizer's ticket listing header, Mobile Mask, and the Dauphin Island Real Estate 2027 schedule flyer supplied December 16, 2026. Organizer listing body contains an inconsistent January 31 date; retain January 23 based on the listed event date and corroboration. Starts at Water Tower Plaza; no separate official 2027 route map verified."
   },
   {
     "id": "elberta-order-of-raskalz-2027",
