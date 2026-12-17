@@ -7,8 +7,19 @@
     "listedOrganizations": 58,
     "existingAssetImportCommit": "5f775aca9ef46e9342561380e888ca1cd33d3f7b",
     "scope": "Publicly linked organization images; not a complete roster of active Mobile-area mystic societies.",
-    "verification": "Current directory image references and dimensions matched to existing repository asset paths. Existing local images were not re-downloaded or compared pixel-for-pixel to current originals.",
-    "rights": "Publicly displayed marks are not necessarily licensed for republication. Record society permission when confirmed; do not treat the source publisher as the owner by default."
+    "verification": "All 58 current directory images were downloaded and compared visually and numerically against local assets. Each deployed MG251 file was verified against the repository's Git blob SHA. All current designs match; no replacement required. Two source images were served as 1536px responsive variants rather than the larger linked originals. This is a design comparison, not byte-identical equality to the original source.",
+    "rights": "Publicly displayed marks are not necessarily licensed for republication. Record society permission when confirmed; do not treat the source publisher as the owner by default.",
+    "imageComparison": {
+      "checkedOn": "2026-12-16",
+      "sourceImagesDownloaded": 58,
+      "repositoryAssetsHashVerified": 58,
+      "designMatches": 58,
+      "designChanges": 0,
+      "imagesReplaced": 0,
+      "sourceReferencesChanged": 0,
+      "method": "Resized comparison on light and dark backgrounds, perceptual hash comparison, and visual review of all 58 side-by-side pairs. Existing optimized WebP assets retained. Source and local bytes differ due to image optimization.",
+      "repoBaselineCommit": "d9f16fb096db63bc86674358fc9db2c00cc43816"
+    }
   },
   "entries": [
     {
@@ -25,7 +36,24 @@
           "width": 600,
           "height": 596
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Apollos-Mystic-Ladies.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 596
+          },
+          "downloadedSha256": "34229a5debe24d6c557208c7eed2fc86d3130e3ac26fe9c96d294ce9fe26bc7a",
+          "comparedLocalGitBlobSha": "d88dbc359bbac29b4aa73968710fce96174e88d3",
+          "localDimensions": {
+            "width": 384,
+            "height": 381
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 10
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -45,7 +73,24 @@
           "width": 600,
           "height": 597
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Bayport.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 597
+          },
+          "downloadedSha256": "bfeca3aa8d4751665ce85c24614f3262a28cdcb4cfc22b10226299daa8134dc2",
+          "comparedLocalGitBlobSha": "a39dd5b6bcc9afc620fb410bd0a3ee8282296166",
+          "localDimensions": {
+            "width": 384,
+            "height": 382
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.111
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -65,7 +110,24 @@
           "width": 600,
           "height": 895
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Comic-Cows.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 895
+          },
+          "downloadedSha256": "10200fd1ecebfd400cda4368313f051e16beddf8f78fce86e55af8dc60ead200",
+          "comparedLocalGitBlobSha": "83a6f68bea285fc5d58a00bcdff1e23cfc6d44ab",
+          "localDimensions": {
+            "width": 257,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.717
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -85,7 +147,24 @@
           "width": 600,
           "height": 860
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Conde-Cavaliers-1.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 860
+          },
+          "downloadedSha256": "fb7fa2a96967d579f59b1c5b17003010456a33a7500c8e37e33da0c7a53a1ba1",
+          "comparedLocalGitBlobSha": "f8ef465e951f892f9f9f5a09e218cca7461dcf56",
+          "localDimensions": {
+            "width": 268,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.929
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -105,7 +184,24 @@
           "width": 600,
           "height": 577
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Conde-Exp.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 577
+          },
+          "downloadedSha256": "13a30331177d4d468efae27b6343b1373bde99c049bc74bb4b44ef3640d78c80",
+          "comparedLocalGitBlobSha": "8cbfea669cc30f05c3e89c64df63a4dcaf62c8b7",
+          "localDimensions": {
+            "width": 384,
+            "height": 369
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.688
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -125,7 +221,24 @@
           "width": 150,
           "height": 150
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Crewe-of-columbus.jpg",
+          "downloadedDimensions": {
+            "width": 150,
+            "height": 150
+          },
+          "downloadedSha256": "75a4aa7128b33d547930079a1d2b09e190b56e4783e8e83be5754ae76a6eb11e",
+          "comparedLocalGitBlobSha": "67c5b8e46c4b27795e74b13dd2dbc94bfc173f6f",
+          "localDimensions": {
+            "width": 150,
+            "height": 150
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.008
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -146,7 +259,24 @@
           "width": 1920,
           "height": 1862
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/dauphin-island-1-1536x1490.jpg",
+          "downloadedDimensions": {
+            "width": 1536,
+            "height": 1490
+          },
+          "downloadedSha256": "4351dcc93b5da9a29a82a8ae8342737ea9c248c3a7e9fe6b32b97f1364619052",
+          "comparedLocalGitBlobSha": "f583a0886ad69ae126f29f35537819fd6529d448",
+          "localDimensions": {
+            "width": 384,
+            "height": 372
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 1.063
+        }
       },
       "artworkType": "place-branding",
       "reviewStatus": "public-source-candidate",
@@ -182,7 +312,24 @@
           "width": 600,
           "height": 682
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/IMs.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 682
+          },
+          "downloadedSha256": "2864ccff6523c9f4d6ed5a03da1fa1ba9187349224c63dd32d5aadb8edd403e8",
+          "comparedLocalGitBlobSha": "2b186decd8bbe1a9a112a66b91232e137f7f90b5",
+          "localDimensions": {
+            "width": 338,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.149
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -202,7 +349,24 @@
           "width": 600,
           "height": 720
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Final-Cain-Procession-22.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 720
+          },
+          "downloadedSha256": "3666f7775a95e8dddf42efe6dc0a9fde20513dcb866fe96fabbc77c3ddb04eb1",
+          "comparedLocalGitBlobSha": "1bb9123bdf613c2ca4ec2883b8e9355f79937624",
+          "localDimensions": {
+            "width": 320,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.452
+        }
       },
       "artworkType": "event-organization-emblem",
       "reviewStatus": "public-source-candidate",
@@ -223,7 +387,24 @@
           "width": 700,
           "height": 700
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/joy-of-life.jpg",
+          "downloadedDimensions": {
+            "width": 700,
+            "height": 700
+          },
+          "downloadedSha256": "e58c8e6e6e225ac941f70b7d1784bde3e11d12c98299f63dd2fbb817cf18800b",
+          "comparedLocalGitBlobSha": "687f18d15d95797f541da24b7afff958847bae7f",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.552
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -243,7 +424,24 @@
           "width": 600,
           "height": 614
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Knights-of-Cote-d_Azur.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 614
+          },
+          "downloadedSha256": "b3ebe278c2fc423195e9092b619d43c33ec3cfc1a183eba31e16efaf95f05f36",
+          "comparedLocalGitBlobSha": "1ef845da47434af21efaf48659ee25cd177b93ac",
+          "localDimensions": {
+            "width": 375,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.652
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -263,7 +461,24 @@
           "width": 600,
           "height": 520
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/KOER.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 520
+          },
+          "downloadedSha256": "ddbdfd6e84ed1f8885b25e8bec2d348e152bfe882567b91e01e3165869b2ebc4",
+          "comparedLocalGitBlobSha": "0d277c31b04a81f5fd171217fdd9b939e20b0967",
+          "localDimensions": {
+            "width": 384,
+            "height": 333
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 6.89
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -283,7 +498,24 @@
           "width": 1266,
           "height": 1266
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/knights-of-mobile.jpg",
+          "downloadedDimensions": {
+            "width": 1266,
+            "height": 1266
+          },
+          "downloadedSha256": "a83e235adc16a7e3d0a69d548e058bc2c79070240d8a39493c04b50e7bb0c80f",
+          "comparedLocalGitBlobSha": "4f36107ef4bdb7db46ca7be529d81824754ca5bf",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.156
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -303,12 +535,29 @@
           "width": 217,
           "height": 294
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/KOR.jpg",
+          "downloadedDimensions": {
+            "width": 217,
+            "height": 294
+          },
+          "downloadedSha256": "9c438f9092c759d640d995888a82553add9f286f08752092d8726414c0907e51",
+          "comparedLocalGitBlobSha": "d923b068df5e9eac1c4291149f81810933bb2a86",
+          "localDimensions": {
+            "width": 217,
+            "height": 294
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.907
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
       "publicUsePermission": "not-recorded",
-      "note": "The current directory links this source file, but the individual file could not be opened through web search. Existing MG251 asset confirmed present. Small source dimensions; seek a larger society-supplied original before print use."
+      "note": "Source image was successfully downloaded and visually matched to the existing MG251 asset on December 16, 2026. Small source dimensions; seek a larger society-supplied original before print use."
     },
     {
       "id": "society:krewe-de-la-dauphine",
@@ -324,7 +573,24 @@
           "width": 600,
           "height": 526
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/KDLD-1.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 526
+          },
+          "downloadedSha256": "9f79f30accd9a63a34197fd79a775954c659337a6cb6cd1a8434892a9efad4a0",
+          "comparedLocalGitBlobSha": "5709e656b763eb695a1fa46e9245bccc2fe843a3",
+          "localDimensions": {
+            "width": 384,
+            "height": 337
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.02
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -344,7 +610,24 @@
           "width": 600,
           "height": 599
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Krewe-de-Secondline-2019.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 599
+          },
+          "downloadedSha256": "cfe655a19f10832f47a46929e79d1bee770538d49ee090299f691a759fe6dd30",
+          "comparedLocalGitBlobSha": "84149fac7f6df5c902d35f099ef166236e1eb977",
+          "localDimensions": {
+            "width": 384,
+            "height": 383
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 7.75
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -364,7 +647,24 @@
           "width": 600,
           "height": 619
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/New-Krewe-of-Goats-2019.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 619
+          },
+          "downloadedSha256": "ecad9c3a3d69b0e952cd8b914061180710837dd6828dc87a6e067f5eb531e436",
+          "comparedLocalGitBlobSha": "90359283707da21a3c6f5decaa8e1c5b75243f7a",
+          "localDimensions": {
+            "width": 372,
+            "height": 384
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 6.19
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -384,7 +684,24 @@
           "width": 247,
           "height": 300
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/krewe-of-the-marry-mates.jpg",
+          "downloadedDimensions": {
+            "width": 247,
+            "height": 300
+          },
+          "downloadedSha256": "418d8cc917f6d377ed4765b9ba295799a422c022466ead9a1f9d24f6e0f5e595",
+          "comparedLocalGitBlobSha": "1197615af54dc19b444fb99ae1d7640faf3b9335",
+          "localDimensions": {
+            "width": 247,
+            "height": 300
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.77
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -405,7 +722,24 @@
           "width": 600,
           "height": 607
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Mullet-Mates.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 607
+          },
+          "downloadedSha256": "4b8a141cb44508b2ba656299350b2763757c3fd43d4b97b510fa5b9604e50bde",
+          "comparedLocalGitBlobSha": "9d1bcc7df115126d57bbcc05f819a86c43ddbdfe",
+          "localDimensions": {
+            "width": 380,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.694
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -425,7 +759,24 @@
           "width": 600,
           "height": 511
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/New-Sparta-Logo-2025.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 511
+          },
+          "downloadedSha256": "1f94df869e1e4155ba84cd33db38dac0b533a6035abea3189135847c3cdd0345",
+          "comparedLocalGitBlobSha": "9ce961fed67acf3cea1c0b02602a42ea5c0bc3a8",
+          "localDimensions": {
+            "width": 384,
+            "height": 327
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 1.609
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -445,7 +796,24 @@
           "width": 600,
           "height": 526
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Fire-Truck.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 526
+          },
+          "downloadedSha256": "7317eadce98979e9f64ef8abaa58ff75b17cccf337ea5dd33a66f84af5df05e3",
+          "comparedLocalGitBlobSha": "9eee7a10650cb77753e0a6370ab04ef202aec4e6",
+          "localDimensions": {
+            "width": 384,
+            "height": 337
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.889
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -465,7 +833,24 @@
           "width": 226,
           "height": 226
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/maids-of-jubilee-2.png",
+          "downloadedDimensions": {
+            "width": 226,
+            "height": 226
+          },
+          "downloadedSha256": "3ef5da1480988400075c86083694857a65e7b1d35bb1786625bc9a29cee060d5",
+          "comparedLocalGitBlobSha": "2adbd508f6b4a68f8bdadc20ff09421812abc660",
+          "localDimensions": {
+            "width": 226,
+            "height": 226
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.339
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -486,7 +871,24 @@
           "width": 600,
           "height": 618
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MOM.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 618
+          },
+          "downloadedSha256": "249ea0b71480157b755a5ef0a161fb20458c89dd64add27df68ad2f53a5e3aea",
+          "comparedLocalGitBlobSha": "17b19bba586d373cfaa6ca70ae9c6ccbc4f90006",
+          "localDimensions": {
+            "width": 373,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.695
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -512,7 +914,24 @@
           "width": 600,
           "height": 662
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MAMGA.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 662
+          },
+          "downloadedSha256": "62ffa65f0b83349b1b5baf6349160fead10567a02a22a145a35cd22e329d9085",
+          "comparedLocalGitBlobSha": "e19c2dee53a6c6dcc843abb4fd927f1f75c013ba",
+          "localDimensions": {
+            "width": 348,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.603
+        }
       },
       "artworkType": "association-emblem",
       "reviewStatus": "public-source-candidate",
@@ -533,7 +952,24 @@
           "width": 600,
           "height": 600
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MISS-EDITED.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 600
+          },
+          "downloadedSha256": "e4b0d1a2d82a55fea4696cb435dbac06c4a6a2c7cd27999ec74339e0056807a0",
+          "comparedLocalGitBlobSha": "3dc72267bbf9ab9f6091691541bae0023b8fcb55",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.255
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -553,7 +989,24 @@
           "width": 600,
           "height": 490
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/New-Miracle-on-the-Bay.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 490
+          },
+          "downloadedSha256": "2e9661b47acf861db341eb6f578a48a13706302a831cb44245a487e7fa1d6b1f",
+          "comparedLocalGitBlobSha": "5ce96b4692002cf9d58c672fa2111ba75f2fae73",
+          "localDimensions": {
+            "width": 384,
+            "height": 314
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.194
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -573,7 +1026,24 @@
           "width": 600,
           "height": 549
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Krewe-of-the-Avenue.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 549
+          },
+          "downloadedSha256": "a05a99325fd4b788e6bca7593023866172a1ecc54c50d3afca4d78b78c1d29c8",
+          "comparedLocalGitBlobSha": "4c9b84158d071143cb23f725dee7cf1548e08741",
+          "localDimensions": {
+            "width": 384,
+            "height": 351
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.226
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -594,7 +1064,24 @@
           "width": 600,
           "height": 409
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MLK-Monday-Mystics.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 409
+          },
+          "downloadedSha256": "7883f96af700b15b232b239ecc2fd8bc2bd3addb9a5df197c47dba83034358cb",
+          "comparedLocalGitBlobSha": "15633cf08d4e6d4ce2831ac0a76eb58b771cacda",
+          "localDimensions": {
+            "width": 384,
+            "height": 262
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.056
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -614,7 +1101,24 @@
           "width": 600,
           "height": 426
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystical-Friends.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 426
+          },
+          "downloadedSha256": "9e512487469afc50109440f947effb5eadcf50db50aaff73193753ba586d8aed",
+          "comparedLocalGitBlobSha": "7aee479edf75bfd92d31ffa59133dc73a393d901",
+          "localDimensions": {
+            "width": 384,
+            "height": 273
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.112
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -634,7 +1138,24 @@
           "width": 600,
           "height": 602
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MML-Ready.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 602
+          },
+          "downloadedSha256": "89afcaf71cf30f03309565a930534a65a637202533d48a1e4bb09229757f27e1",
+          "comparedLocalGitBlobSha": "97d798f7248c25982443939c1c8816f0ad51af64",
+          "localDimensions": {
+            "width": 383,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.448
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -654,7 +1175,24 @@
           "width": 600,
           "height": 507
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystical-Revelers.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 507
+          },
+          "downloadedSha256": "ebc17457689ee4da0e3c24037801c738bc6adf130d15fac5c0a366e64e346204",
+          "comparedLocalGitBlobSha": "b2a1e8750579841c7814712d586dc3b4058de879",
+          "localDimensions": {
+            "width": 384,
+            "height": 324
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.538
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -674,7 +1212,24 @@
           "width": 600,
           "height": 539
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Mobile-Mystics.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 539
+          },
+          "downloadedSha256": "8203e9fd80e9c40942ad886a2d3e5bd0dbf515c74a3e58f977a183ecd98febc8",
+          "comparedLocalGitBlobSha": "857a28f61376c441179016c4474ef7237096a128",
+          "localDimensions": {
+            "width": 384,
+            "height": 345
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 0.823
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -694,7 +1249,24 @@
           "width": 600,
           "height": 509
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/New-Mystic-DJs.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 509
+          },
+          "downloadedSha256": "c99bbd915af60178f983dc6af188a0e6be671323f4fd1361f80b0bbddb366c43",
+          "comparedLocalGitBlobSha": "289e254b7407a0f7b471b0869e7b1b55f64bdc6a",
+          "localDimensions": {
+            "width": 384,
+            "height": 326
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.817
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -714,7 +1286,24 @@
           "width": 600,
           "height": 415
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Stripers.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 415
+          },
+          "downloadedSha256": "9d65242a962a1c87a5150459d365c5ee1bc7771e0ab5084f16bd961fede06d55",
+          "comparedLocalGitBlobSha": "45ec5497274afec871ee9774ef45e20afb58fd5c",
+          "localDimensions": {
+            "width": 384,
+            "height": 266
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 6.938
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -734,7 +1323,24 @@
           "width": 600,
           "height": 638
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/New-MOP-2019.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 638
+          },
+          "downloadedSha256": "6741023ec9dc57a916a8dd1b81a7402e290ebe40f4f58f49ed46a198d1ce4630",
+          "comparedLocalGitBlobSha": "9b5110359965a13d2dc58f970dbe80b6838b3015",
+          "localDimensions": {
+            "width": 361,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.163
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -754,7 +1360,24 @@
           "width": 600,
           "height": 312
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/MOT.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 312
+          },
+          "downloadedSha256": "9399ed80b7f4be669013d1b6ea07469965f0e7b2645269753565150925a8369c",
+          "comparedLocalGitBlobSha": "38041133e3cd530ff251218e58c8a912c189a43a",
+          "localDimensions": {
+            "width": 384,
+            "height": 200
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 8.582
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -774,7 +1397,24 @@
           "width": 600,
           "height": 597
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Neptunes-Daughters.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 597
+          },
+          "downloadedSha256": "283927c0d17f10a97fe24a22f0664038e4182762a611e5cdfbc86cc5e8839db4",
+          "comparedLocalGitBlobSha": "13e21a7992d1a6655e48fcdb20f872c41cd227e0",
+          "localDimensions": {
+            "width": 384,
+            "height": 382
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.777
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -794,11 +1434,29 @@
           "width": 600,
           "height": 563
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Northside-Merchants.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 563
+          },
+          "downloadedSha256": "7d373cd5e9f4928b2fa3a509df0af0994141be0b541bcba6e63b9e22537ee023",
+          "comparedLocalGitBlobSha": "079cf757f5f6a7d575ff78d322720a1ebc77408f",
+          "localDimensions": {
+            "width": 384,
+            "height": 360
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.323
+        }
       },
-      "artworkType": "organization-emblem-candidate",
+      "artworkType": "directory-photograph",
       "reviewStatus": "public-source-candidate",
-      "publicUsePermission": "not-recorded"
+      "publicUsePermission": "not-recorded",
+      "note": "The directory uses a parade photograph rather than a verified permanent organization emblem. Seek the association's official logo."
     },
     {
       "id": "society:order-of-angels",
@@ -814,7 +1472,24 @@
           "width": 600,
           "height": 570
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Angels.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 570
+          },
+          "downloadedSha256": "5971d591e817d19709d7b07f4a03b5759fbee1a2d12abf774c3909aa34ba9738",
+          "comparedLocalGitBlobSha": "62edb2116679fd726b4705135408ebaf7af7f09d",
+          "localDimensions": {
+            "width": 384,
+            "height": 365
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.812
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -834,7 +1509,24 @@
           "width": 600,
           "height": 895
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Athena.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 895
+          },
+          "downloadedSha256": "406ef8dcd6d29389b0e5a39775b687306e066fde41719407b7c8ed2b2196138e",
+          "comparedLocalGitBlobSha": "8a929fef9767b02c7a0999ce58a44cd1abd711de",
+          "localDimensions": {
+            "width": 257,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.951
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -854,7 +1546,24 @@
           "width": 600,
           "height": 527
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Edited-OOBM-Logo.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 527
+          },
+          "downloadedSha256": "280bae1c939b5ba69a3ff8e1beb83b2973145b16a6ea1f0e4b49df17d9e5c0b5",
+          "comparedLocalGitBlobSha": "442ae0969785f9beb07476ae56244b7bf8074e76",
+          "localDimensions": {
+            "width": 384,
+            "height": 337
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 5.192
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -874,7 +1583,24 @@
           "width": 600,
           "height": 526
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Doves.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 526
+          },
+          "downloadedSha256": "5e00320cccd6fbde7316fecdedfdb4a893fff7704ca0bac65b2bf7fb6014b7c8",
+          "comparedLocalGitBlobSha": "80456e3d7dc25e6aa6b5639f56dcc6018bff7231",
+          "localDimensions": {
+            "width": 384,
+            "height": 337
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.882
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -894,7 +1620,24 @@
           "width": 600,
           "height": 618
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Inca.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 618
+          },
+          "downloadedSha256": "efd0810d4d973ca3b6ca26c1c32d55f3bbc63db77e86b868c6575d82c412fb5b",
+          "comparedLocalGitBlobSha": "90dd247a933cece2332f47c9300cc53dd4d2b56c",
+          "localDimensions": {
+            "width": 373,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.436
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -914,7 +1657,24 @@
           "width": 600,
           "height": 511
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Isis-Revised-for-OOI.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 511
+          },
+          "downloadedSha256": "a8e8d4e8a84a4fcfc39ef62d78b403e9bb0819c71897f00f2f0d281ef0f56092",
+          "comparedLocalGitBlobSha": "eef68159f43b0316ff734c19fa97e0d80c6f1edf",
+          "localDimensions": {
+            "width": 384,
+            "height": 327
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 3.247
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -934,7 +1694,24 @@
           "width": 600,
           "height": 600
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/OOK-Logo.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 600
+          },
+          "downloadedSha256": "af3ac66b3457910b56e7477d2738316d1228ccf36d8e06098da457b8411ac424",
+          "comparedLocalGitBlobSha": "27ef1b47cdc6e2edbfd9f7b53646ec4fcad6d629",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 7.04
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -954,7 +1731,24 @@
           "width": 600,
           "height": 596
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/OOL.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 596
+          },
+          "downloadedSha256": "82f20aa9ddc113542eaa40698a571031f465b8ba1e22e1c97a39ccbc9b74539b",
+          "comparedLocalGitBlobSha": "1c3eed0cff721ac9ee31ed8c88feb883d6ce16e9",
+          "localDimensions": {
+            "width": 384,
+            "height": 381
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.119
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -974,7 +1768,24 @@
           "width": 600,
           "height": 350
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/OOMF.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 350
+          },
+          "downloadedSha256": "e07f99d7ce3d65dd40304ca541940120817fc45a5e1495f26ad7c0add749bc49",
+          "comparedLocalGitBlobSha": "ef442a358b6472a5bfcf80d76fe6c7e78c45e7f6",
+          "localDimensions": {
+            "width": 384,
+            "height": 224
+          },
+          "perceptualHashDistance": 2,
+          "meanAbsoluteRgbDifference": 4.71
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -994,7 +1805,24 @@
           "width": 750,
           "height": 750
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/order-of-misfits.png",
+          "downloadedDimensions": {
+            "width": 750,
+            "height": 750
+          },
+          "downloadedSha256": "9059f9d51e4fa42d902db661f52c1999d396040095b049f1938ae19444bb6163",
+          "comparedLocalGitBlobSha": "634185daf087ec46be2f3a754b9817a09e8929ed",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.917
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1014,7 +1842,24 @@
           "width": 600,
           "height": 609
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Mystic-Magnolias.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 609
+          },
+          "downloadedSha256": "dddff466161aaea24c953ec1531e19dce8e11daa55807f08d220e978e2b26ce3",
+          "comparedLocalGitBlobSha": "1f5213a9d570e16a44a1537c8bcc6c12151763f6",
+          "localDimensions": {
+            "width": 378,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 7.283
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1034,11 +1879,29 @@
           "width": 600,
           "height": 600
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/OOM.jpg",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 600
+          },
+          "downloadedSha256": "364f55b7617708c0801430155e83f8e44e0f7b43543b47303f0f7ecb2e5f4080",
+          "comparedLocalGitBlobSha": "7b2c059cb216fa346ddf7def1a48dbee66dfe438",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.639
+        }
       },
-      "artworkType": "organization-emblem-candidate",
+      "artworkType": "directory-photograph",
       "reviewStatus": "public-source-candidate",
-      "publicUsePermission": "not-recorded"
+      "publicUsePermission": "not-recorded",
+      "note": "The directory image is a photograph of the parade's signature float, not a standalone permanent society emblem. Seek the society's official crest."
     },
     {
       "id": "society:order-of-olympia",
@@ -1054,7 +1917,24 @@
           "width": 952,
           "height": 1282
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/olympia-new-e1768932882100.jpg",
+          "downloadedDimensions": {
+            "width": 952,
+            "height": 1282
+          },
+          "downloadedSha256": "2a05cad9ffc18155641dd044871027052ecd5bc9f3950bc8f008f57556b94167",
+          "comparedLocalGitBlobSha": "e3fb06a3ab25c5edc126051cfea4e895677179fa",
+          "localDimensions": {
+            "width": 285,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.452
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1074,7 +1954,24 @@
           "width": 600,
           "height": 980
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Polka-Dots.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 980
+          },
+          "downloadedSha256": "050299a7481cfef190beb93a2f27c1065c528de7b003815f593e6c5b6858fb63",
+          "comparedLocalGitBlobSha": "3bde0754caa59ae012a7bf63567a3fae20e70190",
+          "localDimensions": {
+            "width": 235,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 7.696
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1094,7 +1991,24 @@
           "width": 1016,
           "height": 1016
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Order-of-Raskalz.jpg",
+          "downloadedDimensions": {
+            "width": 1016,
+            "height": 1016
+          },
+          "downloadedSha256": "d137d54a3fc19e75a946c23f9a031d66eff9ef478076e26a27b0b43c5abe92e3",
+          "comparedLocalGitBlobSha": "4da66caafb7b3f4e46d25ffa7a8ea50c5dc1271f",
+          "localDimensions": {
+            "width": 384,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.267
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1114,7 +2028,24 @@
           "width": 1920,
           "height": 1607
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/order-rolling-river-1536x1286.jpg",
+          "downloadedDimensions": {
+            "width": 1536,
+            "height": 1286
+          },
+          "downloadedSha256": "41c01a32cd4fdde03cffb63cc3ec19d230bea4cc1c1776bf19254d46cea16ba2",
+          "comparedLocalGitBlobSha": "f22a2405939db201c55d762870064a12b87772c2",
+          "localDimensions": {
+            "width": 384,
+            "height": 321
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 1.29
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1134,7 +2065,24 @@
           "width": 600,
           "height": 619
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/OOV.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 619
+          },
+          "downloadedSha256": "43cd9414a46887d482ad11d12a82dc4f8962246db0dc35b10b28aa7958d6b2b3",
+          "comparedLocalGitBlobSha": "edb1f083f6b357f7d54e264a3f84c3983cbf89f7",
+          "localDimensions": {
+            "width": 372,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 2.479
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1154,7 +2102,24 @@
           "width": 600,
           "height": 601
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Pharaohs.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 601
+          },
+          "downloadedSha256": "aa8a0261cdc1216b589014c19eedd53e473ce0b80ddf753b51a99bec4b74c08d",
+          "comparedLocalGitBlobSha": "fa01643f583b6b1998637c6c66d669e5575a055d",
+          "localDimensions": {
+            "width": 383,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.937
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1174,7 +2139,24 @@
           "width": 600,
           "height": 893
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/PCA.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 893
+          },
+          "downloadedSha256": "73f556531125087f1f47ab9f424d871038d0e55f601680a8d7069874f607ab6a",
+          "comparedLocalGitBlobSha": "b242f3c4fde3b0f8330e7319e6c91952300ec23f",
+          "localDimensions": {
+            "width": 258,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 5.064
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
@@ -1194,7 +2176,24 @@
           "width": 600,
           "height": 659
         },
-        "directoryReferenceCheckedOn": "2026-12-16"
+        "directoryReferenceCheckedOn": "2026-12-16",
+        "imageContentAudit": {
+          "checkedOn": "2026-12-16",
+          "result": "same-design",
+          "downloadedImageUrl": "https://mobilemask.com/wp-content/uploads/Shadow-Barons.png",
+          "downloadedDimensions": {
+            "width": 600,
+            "height": 659
+          },
+          "downloadedSha256": "ddd5ed0e8f8308c0cd5db2f1d55a108b1990a35ce7cbc37c83680f486210099e",
+          "comparedLocalGitBlobSha": "9352f31593fefeaa4cf8c8a686a81b695354a412",
+          "localDimensions": {
+            "width": 349,
+            "height": 384
+          },
+          "perceptualHashDistance": 0,
+          "meanAbsoluteRgbDifference": 4.015
+        }
       },
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
