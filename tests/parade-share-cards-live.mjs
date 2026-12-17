@@ -8,7 +8,7 @@ const logoPath = "/images/profile-studio/societies/mobile-mystics.webp";
 
 async function checkCard(parade, format, emblem, download = false) {
   const url = new URL("/api/countdown-card", base);
-  url.search = new URLSearchParams({ parade, format, at: String(at), v: "8", ...(download ? { download: "1" } : {}) });
+  url.search = new URLSearchParams({ parade, format, at: String(at), v: "9", ...(download ? { download: "1" } : {}) });
   const response = await fetch(url);
   assert.equal(response.status, 200, `${parade} ${format}`);
   assert.match(response.headers.get("content-type"), /^image\/png/);
@@ -43,5 +43,5 @@ test("social link preview uses the updated landscape image with the same event a
   assert.equal(image.searchParams.get("parade"), "mobile-mystics-2027");
   assert.equal(image.searchParams.get("format"), "preview");
   assert.equal(image.searchParams.get("at"), String(at));
-  assert.equal(image.searchParams.get("v"), "8");
+  assert.equal(image.searchParams.get("v"), "9");
 });

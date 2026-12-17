@@ -189,21 +189,21 @@ function IndividualParadeCard({ snapshot, emblem, format }: { snapshot: Countdow
       </div>
       <div style={{ ...flex, width: "100%", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(23,4,47,0.62)", border: "1px solid rgba(255,201,40,0.45)", borderRadius: wide ? 22 : 30, padding: wide ? "10px 30px" : story ? "24px 24px" : "16px 20px", gap: wide ? 5 : 10 }}>
         {showNumbers ? (
-          <>
-            <div style={{ ...flex, fontSize: wide ? 15 : story ? 26 : 20, color: goldSoft, fontWeight: 700, letterSpacing: 2 }}>COUNTDOWN TO PARADE</div>
+          <div style={{ ...flex, width: "100%", flexDirection: "column", alignItems: "center", gap: wide ? 4 : 12 }}>
+            <div style={{ ...flex, fontSize: wide ? 17 : story ? 26 : 20, color: goldSoft, fontWeight: 700, letterSpacing: 2 }}>COUNTDOWN TO PARADE</div>
             <div style={{ ...flex, width: "100%", justifyContent: "space-around" }}>
               {[
                 { label: "DAYS", value: String(snapshot.days) },
                 { label: "HOURS", value: String(snapshot.hours).padStart(2, "0") },
                 { label: "MINUTES", value: String(snapshot.minutes).padStart(2, "0") }
               ].map(({ label, value }) => (
-                <div key={label} style={{ ...flex, alignItems: "center", justifyContent: "center", flex: 1, gap: wide ? 10 : 14 }}>
+                <div key={label} style={{ ...flex, alignItems: "center", justifyContent: "center", flex: 1, minWidth: 0, gap: wide ? 10 : 12 }}>
                   <div style={{ ...flex, color: gold, fontSize: wide ? 52 : story ? 79 : square ? 52 : 64, lineHeight: 1, fontWeight: 700 }}>{value}</div>
                   <div style={{ ...flex, color: cream, fontSize: wide ? 18 : story ? 24 : square ? 17 : 20, fontWeight: 700 }}>{label}</div>
                 </div>
               ))}
             </div>
-          </>
+          </div>
         ) : (
           <div style={{ ...flex, color: gold, fontWeight: 700, textAlign: "center", fontSize: wide ? 34 : story ? 54 : square ? 38 : 45 }}>{formatCountdownRemaining(snapshot)}</div>
         )}
