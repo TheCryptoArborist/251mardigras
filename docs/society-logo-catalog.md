@@ -7,6 +7,7 @@ The reusable backend asset index is `data/society-logo-catalog.json`. It is a so
 - 58 entries from Mobile Mask's Mobile and Baldwin County parading groups directory, checked December 16, 2026.
 - All 58 have an existing local image file from the November 11, 2026 profile-studio import (US local November 10).
 - One additional, previously supplied Etruscans emblem is indexed separately.
+- Three externally verified society emblems (Dec. 16, 2026) are indexed separately: Order of Pan, The Athenian Civic & Social Club, Inc., and Queens with Dreams. Public society profile artwork was corroborated against event materials or the official Linktree; downloaded source SHA-256, URLs, local image dimensions, and Git blob SHA are recorded. Le Mardi Gras of Royalty remains without an independently verified permanent emblem; the existing annual ball flyer is not a substitute. Direct permission status is not independently recorded.
 - Four existing ball-calendar/directory images are now indexed separately: Carnival Royales (previously published organization crest), Krewe of Phoenix, Krewe of Serendipity, and Los Toros Bravos. The three prior directory candidates are retained in that directory only until their source/identity is independently confirmed. All four public MG251 asset files were visually reviewed and matched against their Git blob SHA. They are not part of the 58-image Mobile Mask audit.
 - The directory does not include every active society, particularly non-parading societies. The ball society roster is maintained separately.
 

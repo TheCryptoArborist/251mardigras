@@ -663,7 +663,8 @@
     "cityStateZip": "Mobile, AL 36605",
     "description": "Ring in the new year with the Order of Pan at its annual New Year’s Eve ball. This year’s theme is Oh Captain My Captain. The ball starts at 8:00 PM Central. Admission is open to the public with a ticket. Ticket price and purchase details are pending.",
     "cost": "Public ticketed event. Price pending.",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Caliroja%C3%A9%201004%20Dauphin%20Island%20Parkway%20Mobile%20AL%2036605"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Caliroja%C3%A9%201004%20Dauphin%20Island%20Parkway%20Mobile%20AL%2036605",
+    "organizationLogoUrl": "/images/profile-studio/societies/order-of-pan.webp"
   },
   {
     "id": "athenian-red-white-sweetheart-ball-2027",
@@ -686,7 +687,8 @@
     "flyerDimensions": {
       "width": 540,
       "height": 757
-    }
+    },
+    "organizationLogoUrl": "/images/profile-studio/societies/athenian-civic-social-club.webp"
   },
   {
     "id": "conde-cavaliers-strike-gold-2027",
@@ -923,7 +925,8 @@
     "description": "Queens with Dreams presents its 13th annual ball, Enchanted Queens, celebrating friendship, creativity, service and sisterhood with fairytale-inspired tables and immersive royal décor. Doors open at 6 PM and close promptly at 7 PM, reopening immediately following the tableau. Two bands perform on two stages, with an open bar included, catering by Naman’s Catering and photo experiences by Magic Memories Photobooth. Tickets are available exclusively through Queens with Dreams members. Ticket price, event end time, dress code and guest eligibility were not specified in the supplied invitation.",
     "cost": "Tickets available exclusively through Queens with Dreams members; price not announced",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Grounds%201035%20Cody%20Road%20North%20Mobile%2C%20AL%2036608",
-    "eventArtworkUrl": "https://www.jotform.com/uploads/PeterToler/form_files/IMG_0362-6b11654e0ceb10.81782362.jpeg"
+    "eventArtworkUrl": "https://www.jotform.com/uploads/PeterToler/form_files/IMG_0362-6b11654e0ceb10.81782362.jpeg",
+    "organizationLogoUrl": "/images/profile-studio/societies/queens-with-dreams.webp"
   },
   {
     "id": "massacre-island-secret-society-masquerade-ball-2027",

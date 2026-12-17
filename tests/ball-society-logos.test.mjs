@@ -55,3 +55,22 @@ test("coverage comes from actual current ball listings and society roster", () =
   console.log(`Published balls: ${publishedWithLogo.length}/${balls.length}; society roster: ${directoryWithLogo.length}/${societies.length}`);
   console.log("Published balls without a logo: " + balls.filter((ball) => !getPublishedBallLogo(ball)).map((ball) => ball.organization).join("; "));
 });
+
+
+test("newly verified society profile emblems are separate from annual artwork", () => {
+  for (const [name, slug] of [
+    ["Order of Pan", "order-of-pan"],
+    ["The Athenian Civic & Social Club, Inc.", "athenian-civic-social-club"],
+    ["Queens with Dreams", "queens-with-dreams"],
+  ]) {
+    const ball = balls.find((event) => event.organization === name);
+    const path = `/images/profile-studio/societies/${slug}.webp`;
+    assert.equal(getPublishedBallLogo(ball).src, path);
+    assert.equal(getBallDirectoryLogo(name).src, path);
+    assert.ok(societies.includes(name));
+    assert.notEqual(path, ball.eventArtworkUrl);
+    assert.notEqual(path, ball.flyerUrl);
+    assert.equal(catalog.entries.find((entry) => entry.id === "society:" + slug).reviewStatus, "verified-organization-profile");
+  }
+  assert.equal(getPublishedBallLogo(balls.find((ball) => ball.organization === "Le Mardi Gras of Royalty — Deaf Society")), undefined);
+});

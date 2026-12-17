@@ -2279,6 +2279,103 @@
       "reviewStatus": "previously-published",
       "publicUsePermission": "not-recorded",
       "note": "Existing published Carnival Royales organization emblem, visually confirmed as the crest with the society name and establishment year, not the Purple Reign ball theme. Deployed bytes matched the repository Git blob. Individual permission not separately recorded."
+    },
+    {
+      "id": "society:order-of-pan",
+      "name": "Order of Pan",
+      "localAssetPath": "/images/profile-studio/societies/order-of-pan.webp",
+      "localAssetBytes": 111946,
+      "localAssetGitBlobSha": "5e41f547db448efa6744eba8e320d7cb57151ed8",
+      "source": {
+        "kind": "society-profile-verified",
+        "organizationPageUrl": "https://www.facebook.com/orderofpan/",
+        "imageUrl": "https://graph.facebook.com/orderofpan/picture?height=512",
+        "imageDimensions": {
+          "width": 720,
+          "height": 720
+        },
+        "sourceSha256": "d1e38e0c320ca2a2493dbc76099bac408236496d46f42114bbf33a002a4a1ac2",
+        "localDimensions": {
+          "width": 512,
+          "height": 512
+        },
+        "reviewedOn": "2026-12-16",
+        "corroboratingSourceUrls": [
+          "https://happeningnext.com/event/order-of-pan-ball-eid3a0dwuo1un"
+        ]
+      },
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-profile",
+      "publicUsePermission": "not-recorded",
+      "note": "Society's public profile image matches the circular Pan crest displayed independently of the 2026–27 Oh Captain My Captain New Year's Eve gala artwork, visible at the center of the host's event flyer. Published host avatar and flyer visually matched; the profile asset is used, not the flyer. Available source is an avatar with original edge clipping; use an original from the society if supplied."
+    },
+    {
+      "id": "society:athenian-civic-social-club",
+      "name": "The Athenian Civic & Social Club, Inc.",
+      "aliases": [
+        "Athenian Civic and Social Club, Inc.",
+        "Athenian Civic and Social Club, Inc",
+        "Athenian Civic & Social Club"
+      ],
+      "localAssetPath": "/images/profile-studio/societies/athenian-civic-social-club.webp",
+      "localAssetBytes": 33484,
+      "localAssetGitBlobSha": "bb908c29b903787a2755c12051bcdfe5ef503086",
+      "source": {
+        "kind": "society-profile-verified",
+        "organizationPageUrl": "https://www.facebook.com/atheniancivicandsocialclub/",
+        "imageUrl": "https://graph.facebook.com/atheniancivicandsocialclub/picture?height=512",
+        "imageDimensions": {
+          "width": 720,
+          "height": 720
+        },
+        "sourceSha256": "40073f5695ca209d4bb0490c43135972e6358b1d7328149b7a119e24f1a41180",
+        "localDimensions": {
+          "width": 512,
+          "height": 512
+        },
+        "reviewedOn": "2026-12-16",
+        "corroboratingSourceUrls": [
+          "https://stayhappening.com/e/halloween-cabaret-E2ISYVA6Y00",
+          "https://mg251.xyz/images/event-flyers/athenian-red-white-sweetheart-ball-2027.jpeg"
+        ]
+      },
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-profile",
+      "publicUsePermission": "not-recorded",
+      "note": "Red column, paired hearts and 1960 inscription match the host's organization profile and both the October 2026 Halloween Cabaret and January 2027 Sweetheart Ball flyers. Profile version is used as-is (paper/photo background); event flyers remain separate."
+    },
+    {
+      "id": "society:queens-with-dreams",
+      "name": "Queens with Dreams",
+      "aliases": [
+        "Queens With Dreams Inc"
+      ],
+      "localAssetPath": "/images/profile-studio/societies/queens-with-dreams.webp",
+      "localAssetBytes": 26192,
+      "localAssetGitBlobSha": "83a8a93550bc8a3baff5ec3192cc7cf5c918a39e",
+      "source": {
+        "kind": "society-profile-verified",
+        "organizationPageUrl": "https://linktr.ee/QueensWithDreamsInc",
+        "imageUrl": "https://ugc.production.linktr.ee/ca6947fb-05ab-4448-9566-8dd844efaa58_download--2-.gif",
+        "imageDimensions": {
+          "width": 600,
+          "height": 600
+        },
+        "sourceSha256": "a4a71e91cb8c9f3cb8b68c9dc5986bb16edd0265accc66d271b9ea640a94a8a3",
+        "localDimensions": {
+          "width": 512,
+          "height": 512
+        },
+        "reviewedOn": "2026-12-16",
+        "corroboratingSourceUrls": [
+          "https://www.facebook.com/queenswithdreamsinc",
+          "https://graph.facebook.com/queenswithdreamsinc/picture?height=512"
+        ]
+      },
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-profile",
+      "publicUsePermission": "not-recorded",
+      "note": "Official Linktree links to society's main community Facebook and Instagram pages. Its original animated avatar displays the same pink crown, ribbon and establishment year 2014 as the linked Facebook profile avatar. Static original GIF frame 40 was extracted to retain the entire banner; no annual Enchanted Queens art was used."
     }
   ]
 }
