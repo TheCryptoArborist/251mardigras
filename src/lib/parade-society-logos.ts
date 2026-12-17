@@ -69,12 +69,15 @@ export function getPublishedBallLogo(ball: BallLogoInput): ParadeSocietyLogo | u
 }
 
 // Explicit parade-listing aliases, never substring or fuzzy matches.
-// MAMGA's association emblem represents its own royal processions.
+// The MAMGA and MCA association emblems represent their own royal processions.
 const paradeAliases: Record<string, string> = {
   [nameKey("Pharaohs’ Mystic Society")]: "society:pharaohs",
   [nameKey("Monday Mystics")]: "society:mlk-monday-mystics",
   [nameKey("King Elexis I")]: "society:elexis-i-motorcade",
   [nameKey("MAMGA Mammoth")]: "society:elexis-i-motorcade",
+  [nameKey("Floral Parade")]: "society:mobile-carnival-association",
+  [nameKey("King Felix III & Floral Parade")]: "society:mobile-carnival-association",
+  [nameKey("King Felix III Parade")]: "society:mobile-carnival-association",
   // The combined listing includes Mystics of Pleasure; the alt text identifies
   // only that society, not The Marshals.
   [nameKey("Mystics of Pleasure with The Marshals")]: "society:mystics-of-pleasure",

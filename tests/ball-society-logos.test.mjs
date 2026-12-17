@@ -27,7 +27,7 @@ test("uses supplied organization logos and respects date-only restrictions", () 
   assert.equal(getPublishedBallLogo({ organization: "MLK Business & Civic" }), undefined);
 });
 
-test("directory aliases resolve from the catalog and legacy candidates remain limited", () => {
+test("directory aliases resolve from the catalog and confirmed marks are reusable", () => {
   assert.equal(getBallDirectoryLogo("Order of Misfits/Monde Ball").name, "Order of Misfits");
   assert.equal(getBallDirectoryLogo("MAMGA Grand Marshal’s Ball").name, "MAMGA");
   assert.equal(getBallDirectoryLogo("Krewe de Secondline/Port City Secondliners").name, "Krewe de Secondline");
@@ -35,8 +35,10 @@ test("directory aliases resolve from the catalog and legacy candidates remain li
   assert.equal(getBallDirectoryLogo("Carnival Royales").name, "Carnival Royales");
   for (const name of ["Krewe of Phoenix", "Krewe of Serendipity", "Los Toros Bravos"]) {
     assert.equal(getBallDirectoryLogo(name).name, name);
-    assert.equal(getBallSocietyLogo(name), undefined);
-    assert.equal(getParadeSocietyLogo({ id: "test", name }), undefined);
+    assert.equal(getBallSocietyLogo(name).name, name);
+    assert.equal(getParadeSocietyLogo({ id: "test", name }).name, name);
+    assert.match(getBallSocietyLogo(name).src, /^\/images\/profile-studio\/societies\//);
+    assert.equal(catalog.entries.find((entry) => entry.name === name).reviewStatus, "verified-organization-website");
   }
   assert.equal(getBallDirectoryLogo("Dauphin Island People’s Parade"), undefined);
   assert.equal(getBallDirectoryLogo("Northside Merchants Association"), undefined);

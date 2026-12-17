@@ -2202,62 +2202,86 @@
     {
       "id": "society:krewe-of-phoenix",
       "name": "Krewe of Phoenix",
-      "localAssetPath": "/images/ball-societies/krewe-of-phoenix.webp",
-      "localAssetBytes": 44752,
-      "localAssetGitBlobSha": "1dcdf26a817a26c2c112bff3305a570287659854",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-phoenix.webp",
+      "localAssetBytes": 76168,
+      "localAssetGitBlobSha": "42772f34a85478cdc4854fe3df36203e20ca218b",
       "source": {
-        "kind": "existing-ball-directory",
-        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
-        "localDimensions": {
-          "width": 240,
-          "height": 240
+        "kind": "official-organization-website",
+        "organizationPageUrl": "https://www.thekop.org/",
+        "imageUrl": "https://static.wixstatic.com/media/378df4_4fc31f77e5994cbcade360feeaa39c47~mv2.png",
+        "imageDimensions": {
+          "width": 470,
+          "height": 470
         },
-        "reviewedOn": "2026-12-16"
+        "sourceSha256": "1772f29152bbb0a092d6a4dd90100fe27113e986981e8fa039d8f77df854bb6d",
+        "localDimensions": {
+          "width": 469,
+          "height": 470
+        },
+        "reviewedOn": "2026-12-16",
+        "previousLocalAssetPath": "/images/ball-societies/krewe-of-phoenix.webp",
+        "previousLocalAssetGitBlobSha": "1dcdf26a817a26c2c112bff3305a570287659854"
       },
-      "artworkType": "organization-emblem-candidate",
-      "reviewStatus": "previously-published-candidate",
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-website",
       "publicUsePermission": "not-recorded",
-      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+      "note": "Official site's Phoenix Logo2 image matches the existing red and gold phoenix crest and founding year. Use the full named crest, not the annual ball artwork."
     },
     {
       "id": "society:krewe-of-serendipity",
       "name": "Krewe of Serendipity",
-      "localAssetPath": "/images/ball-societies/krewe-of-serendipity.webp",
-      "localAssetBytes": 14720,
-      "localAssetGitBlobSha": "ec59d9765cbde4067f0435b485585fcd5e0ebf20",
+      "localAssetPath": "/images/profile-studio/societies/krewe-of-serendipity.webp",
+      "localAssetBytes": 27512,
+      "localAssetGitBlobSha": "8a4e86624f2b8912f4e2c3a57985992547d19389",
       "source": {
-        "kind": "existing-ball-directory",
-        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
-        "localDimensions": {
-          "width": 240,
-          "height": 160
+        "kind": "official-organization-website",
+        "organizationPageUrl": "https://kreweofserendipity.com/",
+        "imageUrl": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/A1a5WB8BLpSMyOW0/photoroom_20250618_154920-2-d9542GWWyoFZ2xw2.PNG",
+        "imageDimensions": {
+          "width": 375,
+          "height": 250
         },
-        "reviewedOn": "2026-12-16"
+        "sourceSha256": "077f158f0be3a87214072d5105da187eb047c7358a3e9d4a85589d455ed70783",
+        "localDimensions": {
+          "width": 325,
+          "height": 144
+        },
+        "reviewedOn": "2026-12-16",
+        "previousLocalAssetPath": "/images/ball-societies/krewe-of-serendipity.webp",
+        "previousLocalAssetGitBlobSha": "ec59d9765cbde4067f0435b485585fcd5e0ebf20"
       },
-      "artworkType": "organization-emblem-candidate",
-      "reviewStatus": "previously-published-candidate",
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-website",
       "publicUsePermission": "not-recorded",
-      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+      "note": "The official site's header explicitly identifies this colorful KOS lettering as the organization's logo. Visually matches the existing ball directory mark. Transparent outer padding trimmed, no artwork removed."
     },
     {
       "id": "society:los-toros-bravos",
       "name": "Los Toros Bravos",
-      "localAssetPath": "/images/ball-societies/los-toros-bravos.webp",
-      "localAssetBytes": 14068,
-      "localAssetGitBlobSha": "e50e8c9d593c307726942f9049baa26bbccdca96",
+      "localAssetPath": "/images/profile-studio/societies/los-toros-bravos.webp",
+      "localAssetBytes": 81156,
+      "localAssetGitBlobSha": "66a9c19f4b4293c714a803fe85bb6445932cd2cc",
       "source": {
-        "kind": "existing-ball-directory",
-        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
-        "localDimensions": {
-          "width": 240,
-          "height": 129
+        "kind": "official-organization-website",
+        "organizationPageUrl": "https://lostorosbravos.com/",
+        "imageUrl": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/dWxOaqOn4RCov46B/ltb-logo-update-08012025-YrD4Dlqq4DCgRaV7.png",
+        "imageDimensions": {
+          "width": 1920,
+          "height": 2116
         },
-        "reviewedOn": "2026-12-16"
+        "sourceSha256": "b5ebb837cc6518d8b91320f44318d07af5577e043015b6239a71180bd1f84bc1",
+        "localDimensions": {
+          "width": 463,
+          "height": 512
+        },
+        "reviewedOn": "2026-12-16",
+        "previousLocalAssetPath": "/images/ball-societies/los-toros-bravos.webp",
+        "previousLocalAssetGitBlobSha": "e50e8c9d593c307726942f9049baa26bbccdca96"
       },
-      "artworkType": "organization-emblem-candidate",
-      "reviewStatus": "previously-published-candidate",
+      "artworkType": "society-emblem",
+      "reviewStatus": "verified-organization-website",
       "publicUsePermission": "not-recorded",
-      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+      "note": "Current official homepage presents the fighting bull and flags emblem, separately from event artwork, with the same gold wordmark used by the existing directory. The society expressly describes the emblem and its connection to Spanish Fort. Use the full emblem; preserve the old wordmark file for backward compatibility."
     },
     {
       "id": "society:carnival-royales",
@@ -2376,6 +2400,35 @@
       "reviewStatus": "verified-organization-profile",
       "publicUsePermission": "not-recorded",
       "note": "Official Linktree links to society's main community Facebook and Instagram pages. Its original animated avatar displays the same pink crown, ribbon and establishment year 2014 as the linked Facebook profile avatar. Static original GIF frame 40 was extracted to retain the entire banner; no annual Enchanted Queens art was used."
+    },
+    {
+      "id": "society:mobile-carnival-association",
+      "name": "Mobile Carnival Association",
+      "localAssetPath": "/images/profile-studio/societies/mobile-carnival-association.webp",
+      "localAssetBytes": 27114,
+      "localAssetGitBlobSha": "64f7f64ea37811582c6339ee27e1072f9605dc99",
+      "source": {
+        "kind": "official-organization-website",
+        "organizationPageUrl": "https://mcamobile.com/",
+        "imageUrl": "https://mobilecarnival.wpengine.com/wp-content/uploads/2023/09/mca0-1.png",
+        "imageDimensions": {
+          "width": 496,
+          "height": 278
+        },
+        "sourceSha256": "5bf72f8d13d045d0b98daacea8984351e085f40b796423474792bcfc6b65ea9b",
+        "localDimensions": {
+          "width": 496,
+          "height": 278
+        },
+        "reviewedOn": "2026-12-16",
+        "corroboratingSourceUrls": [
+          "https://mcamobile.com/events/"
+        ]
+      },
+      "artworkType": "association-emblem",
+      "reviewStatus": "verified-organization-website",
+      "publicUsePermission": "not-recorded",
+      "note": "Official MCA site header identifies this crown and wordmark as the association logo. MCA's own events page identifies its youth Floral Parade and King Felix III processions. This is an association emblem, not an independent society crest or annual theme; only the explicitly named MCA parade listings are mapped."
     }
   ]
 }

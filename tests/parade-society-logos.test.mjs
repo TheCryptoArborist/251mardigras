@@ -32,6 +32,11 @@ test("explicit listing aliases use the correct organization or procession emblem
   assert.equal(logo("Monday Mystics").name, "MLK Monday Mystics");
   assert.equal(logo("King Elexis I").name, "MAMGA");
   assert.equal(logo("MAMGA Mammoth").src, logo("King Elexis I").src);
+  for (const name of ["Floral Parade", "King Felix III & Floral Parade", "King Felix III Parade"]) {
+    assert.equal(logo(name).name, "Mobile Carnival Association");
+    assert.notEqual(logo(name).src, logo("King Elexis I").src);
+  }
+  assert.equal(logo("Krewe of Serendipity").name, "Krewe of Serendipity");
   assert.equal(logo("Joe Cain Marchers").name, "Joe Cain Procession");
   assert.equal(logo("Mystics of Pleasure with The Marshals").name, "Mystics of Pleasure");
 });
@@ -39,7 +44,7 @@ test("explicit listing aliases use the correct organization or procession emblem
 test("does not confuse unrelated societies, generic events, photos or uncertain emblems", () => {
   for (const name of [
     "Order of Myths", "Northside Merchants", "Dauphin Island People’s Parade", "Joe Cain Society",
-    "MLK Business & Civic Organization Parade", "King Felix III Parade", "Floral Parade",
+    "MLK Business & Civic Organization Parade",
     "Senior Bowl Mardi Gras Player Parade", "Foley Parade",
   ]) {
     assert.equal(logo(name), undefined, name);
