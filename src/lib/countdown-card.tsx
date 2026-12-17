@@ -8,6 +8,7 @@ import { COUNTDOWN_CARD_SIZES, formatCountdownRemaining, getSocietyCountdown, ty
 import { PARADE_SHARE_BANNER_PATH, PARADE_SHARE_BANNER_RATIO } from "@/lib/brand";
 
 import { MG251_YOUTUBE_HANDLE } from "@/lib/social-links";
+import { getParadeSocietyLogo } from "@/lib/parade-society-logos";
 import { renderFantasyIslandCard } from "@/lib/fantasy-island-card";
 
 import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
@@ -46,9 +47,51 @@ function getSocietyLogo(path: string) {
   return logo;
 }
 
+// Only resolve assets from the same trusted catalog used by the schedule. Never
+// accept a file path from share URL parameters or use seasonal/theme artwork.
+const paradeLogoData = new Map<string, Promise<string>>();
+
+async function loadParadeEmblem(snapshot: CountdownSnapshot) {
+  const { paradeId, name } = snapshot.event;
+  if (!paradeId) return undefined;
+  const emblem = getParadeSocietyLogo({ id: paradeId, name });
+  if (!emblem) return undefined;
+  let pending = paradeLogoData.get(emblem.src);
+  if (!pending) {
+    pending = sharp(join(process.cwd(), "public", emblem.src), { limitInputPixels: 20_000_000 })
+      .resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer()
+      .then((bytes) => `data:image/png;base64,${bytes.toString("base64")}`)
+      .catch((error) => { paradeLogoData.delete(emblem.src); throw error; });
+    paradeLogoData.set(emblem.src, pending);
+  }
+  try {
+    return { ...emblem, image: await pending };
+  } catch {
+    // A missing image must never prevent someone from sharing parade details.
+    return undefined;
+  }
+}
+
+type ParadeEmblem = NonNullable<Awaited<ReturnType<typeof loadParadeEmblem>>>;
+
 export async function renderCountdownCard(snapshot: CountdownSnapshot, format: CardFormat, headers?: HeadersInit) {
   const society = snapshot.event.societyId ? getSocietyCountdown(snapshot.event.societyId, snapshot.event.theme, snapshot.event.milestone) : undefined;
   if (society === MOBILE_MYSTICS_BALL_COUNTDOWN) return renderMobileMysticsCard(snapshot, format, headers);
+  if (snapshot.event.paradeId) {
+    const emblem = await loadParadeEmblem(snapshot);
+    const responseHeaders = new Headers(headers);
+    responseHeaders.set("X-Countdown-Parade-Logo", emblem?.src ?? "none");
+    const size = COUNTDOWN_CARD_SIZES[format];
+    return new ImageResponse(
+      <div style={{ ...flex, width: "100%", height: "100%", position: "relative", overflow: "hidden", background: `linear-gradient(145deg, ${purpleDeep} 0%, ${purple} 52%, ${purpleDark} 100%)`, color: cream, fontFamily: "sans-serif" }}>
+        <CardDecorations width={size.width} height={size.height} />
+        <IndividualParadeCard snapshot={snapshot} emblem={emblem} format={format} />
+      </div>,
+      { ...size, headers: responseHeaders }
+    );
+  }
   const artwork = await (society ? getSocietyLogo(society.logoPath) : getShareBanner());
   if (snapshot.event.theme === "fantasy-island") return renderFantasyIslandCard(snapshot, format, artwork, headers);
   const size = COUNTDOWN_CARD_SIZES[format];
@@ -113,6 +156,67 @@ function CardDecorations({ width, height }: { width: number; height: number }) {
   );
 }
 
+function IndividualParadeCard({ snapshot, emblem, format }: { snapshot: CountdownSnapshot; emblem?: ParadeEmblem; format: CardFormat }) {
+  const wide = format === "preview";
+  const story = format === "story";
+  const square = format === "square";
+  const { event } = snapshot;
+  const mark = wide ? 232 : story ? 344 : square ? 216 : 278;
+  const lines = eventNameLines(event.name, wide && emblem ? 25 : 28);
+  const titleSize = wide ? (lines.length > 1 ? 54 : 58) : story ? (lines.length > 1 ? 76 : 80) : square ? (lines.length > 1 ? 55 : 60) : (lines.length > 1 ? 64 : 70);
+  const titleAlign = wide && emblem ? "flex-start" : "center";
+  const textAlign = wide && emblem ? "left" : "center";
+  const timeAndRoute = event.route ? `${event.timeLabel} • ${event.route}` : event.timeLabel;
+  const showNumbers = snapshot.hasScheduledTime && !snapshot.expired && snapshot.totalMilliseconds >= 60_000;
+
+  return (
+    <div style={{ ...flex, position: "absolute", top: wide ? 34 : story ? 205 : square ? 48 : 64, bottom: wide ? 34 : story ? 220 : square ? 48 : 64, left: wide ? 68 : 82, right: wide ? 68 : 82, flexDirection: "column", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ ...flex, color: goldSoft, fontWeight: 700, fontSize: wide ? 22 : story ? 34 : 28, letterSpacing: wide ? 3 : 4 }}>MOBILE MARDI GRAS 2027</div>
+      <div style={{ ...flex, width: "100%", alignItems: "center", justifyContent: "center", flexDirection: wide ? "row" : "column", gap: wide ? 42 : story ? 40 : square ? 22 : 30, flexShrink: 0 }}>
+        {emblem && (
+          <div style={{ ...flex, width: mark, height: mark, flexShrink: 0, alignItems: "center", justifyContent: "center", borderRadius: wide ? 26 : 36, background: cream, border: `4px solid ${gold}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={emblem.image} width={mark - 28} height={mark - 28} alt={`${emblem.name} emblem`} />
+          </div>
+        )}
+        <div style={{ ...flex, flexDirection: "column", alignItems: titleAlign, textAlign, width: wide && emblem ? 780 : "100%", flexShrink: 1, minWidth: 0, gap: wide ? 12 : story ? 24 : square ? 11 : 16 }}>
+          <div style={{ ...flex, width: "100%", flexDirection: "column", alignItems: titleAlign, fontSize: titleSize, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.8 }}>
+            {lines.map((line, index) => <div key={index} style={flex}>{line}</div>)}
+          </div>
+          <div style={{ ...flex, color: goldSoft, fontWeight: 700, fontSize: wide ? 30 : story ? 44 : square ? 34 : 40 }}>{event.dateLabel}</div>
+          <div style={{ ...flex, color: cream, fontSize: wide ? 27 : story ? 37 : square ? 29 : 34, fontWeight: 700 }}>{timeAndRoute}</div>
+        </div>
+      </div>
+      <div style={{ ...flex, width: "100%", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(23,4,47,0.62)", border: "1px solid rgba(255,201,40,0.45)", borderRadius: wide ? 22 : 30, padding: wide ? "10px 30px" : story ? "24px 24px" : "16px 20px", gap: wide ? 5 : 10 }}>
+        {showNumbers ? (
+          <>
+            <div style={{ ...flex, fontSize: wide ? 15 : story ? 26 : 20, color: goldSoft, fontWeight: 700, letterSpacing: 2 }}>COUNTDOWN TO PARADE</div>
+            <div style={{ ...flex, width: "100%", justifyContent: "space-around" }}>
+              {[
+                { label: "DAYS", value: String(snapshot.days) },
+                { label: "HOURS", value: String(snapshot.hours).padStart(2, "0") },
+                { label: "MINUTES", value: String(snapshot.minutes).padStart(2, "0") }
+              ].map(({ label, value }) => (
+                <div key={label} style={{ ...flex, alignItems: "center", justifyContent: "center", flex: 1, gap: wide ? 10 : 14 }}>
+                  <div style={{ ...flex, color: gold, fontSize: wide ? 52 : story ? 79 : square ? 52 : 64, lineHeight: 1, fontWeight: 700 }}>{value}</div>
+                  <div style={{ ...flex, color: cream, fontSize: wide ? 18 : story ? 24 : square ? 17 : 20, fontWeight: 700 }}>{label}</div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div style={{ ...flex, color: gold, fontWeight: 700, textAlign: "center", fontSize: wide ? 34 : story ? 54 : square ? 38 : 45 }}>{formatCountdownRemaining(snapshot)}</div>
+        )}
+        <div style={{ ...flex, color: goldSoft, fontSize: wide ? 15 : story ? 24 : square ? 17 : 20 }}>{snapshot.hasScheduledTime ? "Countdown" : "Details"} as of {snapshot.dateLabel}</div>
+      </div>
+      <div style={{ ...flex, width: "100%", alignItems: "center", flexDirection: wide ? "row" : "column", justifyContent: "space-between", gap: wide ? 20 : story ? 14 : 10, borderTop: "1px solid rgba(255,201,40,0.35)", paddingTop: wide ? 12 : story ? 24 : 16 }}>
+        <div style={{ ...flex, color: gold, fontWeight: 700, fontSize: wide ? 44 : story ? 84 : square ? 53 : 66, lineHeight: 1, letterSpacing: -2 }}>MG251.xyz</div>
+        <div style={{ ...flex, color: cream, fontWeight: 700, fontSize: wide ? 21 : story ? 30 : square ? 24 : 27 }}>Watch live on YouTube • {MG251_YOUTUBE_HANDLE}</div>
+      </div>
+    </div>
+  );
+}
+
 function SocietyCard({ snapshot, logo, logoAlt, format }: { snapshot: CountdownSnapshot; logo: string; logoAlt: string; format: CardFormat }) {
   const wide = format === "preview";
   const story = format === "story";
@@ -167,8 +271,8 @@ function ShareBanner({ banner, width }: { banner: string; width: number }) {
   return <img src={banner} width={width} height={Math.round(width / PARADE_SHARE_BANNER_RATIO)} alt="Mardi Gras - Mobile, Alabama" style={{ flexShrink: 0 }} />;
 }
 
-function eventNameLines(name: string) {
-  if (name.length <= 34) return [name];
+function eventNameLines(name: string, maxLength = 34) {
+  if (name.length <= maxLength) return [name];
   const words = name.split(/\s+/);
   let split = 1;
   let difference = Number.POSITIVE_INFINITY;
