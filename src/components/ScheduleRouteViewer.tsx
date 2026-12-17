@@ -372,14 +372,14 @@ export function ScheduleRouteViewer({
                                 {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
                               </div>
                               {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}
-                              {parade.regional && <p className="mt-1 text-sm text-purple-100">
+                              <p data-parade-route className="mt-1 text-sm text-purple-100">
                                 {parade.routeStatus === "tba" ? `Route TBA${parade.route !== "Route TBA" ? ` · ${parade.route}` : ""}` : parade.route}
                                 {parade.routeStatus === "partial" ? " · Full route pending" : ""}
                                 {parade.timeStatus === "conflicting_listings" ? " · Start time not confirmed" : ""}
                                 {parade.timeStatus === "combined_listing" ? " · Shared procession listing" : ""}
-                              </p>}
-                              {parade.routeNote ? (
-                                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">{parade.sourceUrl ? parade.routeNote : "Route exception listed by official schedule"}</p>
+                              </p>
+                              {parade.routeNote && parade.routeNote.trim() !== parade.route.trim() ? (
+                                <p data-parade-route-note className="mt-1 text-xs font-semibold leading-relaxed text-purple-100">{parade.routeNote}</p>
                               ) : null}
                             </div>
                           </div>
