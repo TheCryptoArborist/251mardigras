@@ -5,6 +5,8 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { formatCommunityEventDate, getApprovedBalls } from "@/lib/community-events";
 import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
 import BallDirectory from "./BallDirectory";
+import societies from "@/data/ball-societies.json";
+import { getBallDirectoryLogo, getPublishedBallLogo, type ParadeSocietyLogo } from "@/lib/parade-society-logos";
 
 export const metadata: Metadata = {
   title: "2027 Mardi Gras Balls and Celebrations",
@@ -15,6 +17,11 @@ export const metadata: Metadata = {
 
 export default function BallsPage() {
   const balls = getApprovedBalls(2027);
+  const directoryLogos: Record<string, ParadeSocietyLogo> = {};
+  for (const name of societies) {
+    const logo = getBallDirectoryLogo(name);
+    if (logo) directoryLogos[name] = logo;
+  }
 
   return (
     <main className="bg-parade-cream">
@@ -47,28 +54,44 @@ export default function BallsPage() {
                 </article>
               );
             }
-            const src = ball.eventArtworkUrl ?? ball.organizationLogoUrl;
+            const logo = getPublishedBallLogo(ball);
             return (
-              <article key={ball.id} className="flex flex-col gap-4 rounded-2xl border border-parade-line bg-white p-5 shadow-card sm:flex-row">
-                {src && <Image src={src} alt="" width={112} height={112} className="h-24 w-24 shrink-0 rounded-xl bg-parade-goldSoft object-contain" />}
-                <div>
-                  <p className="text-sm font-semibold text-parade-muted">{ball.organization}</p>
-                  <h3 className="mt-1 text-xl font-black text-parade-purpleDark">{ball.title}</h3>
-                  <p className="mt-3 flex items-start gap-2 text-sm"><CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />{formatCommunityEventDate(ball)}</p>
-                  {ball.venueName && <p className="mt-2 flex items-start gap-2 text-sm"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />{ball.venueName}</p>}
-                  {ball.ballVisibility === "schedule-only"
-                    ? <p className="mt-3 text-sm font-bold text-parade-purple">Invitation only</p>
-                    : <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-parade-purple underline">
-                        <Link href={`/events/${ball.slug}`}>View ball details</Link>
-                        {ball.slug === MOBILE_MYSTICS_BALL_COUNTDOWN.eventSlug && <Link href={MOBILE_MYSTICS_BALL_COUNTDOWN.path}>View ball countdown</Link>}
-                      </div>}
+              <article key={ball.id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-parade-line bg-white p-4 shadow-card sm:p-5" data-ball-card={ball.slug}>
+                <div className="flex min-w-0 items-start gap-3">
+                  {logo && (
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-parade-line bg-white p-1 sm:h-16 sm:w-16" data-society-logo="ball">
+                      <Image src={logo.src} alt={`${logo.name} emblem`} width={56} height={56} sizes="(min-width: 640px) 56px, 48px" loading="lazy" className="h-full w-full object-contain" />
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words text-sm font-semibold text-parade-muted">{ball.organization}</p>
+                    <h3 className="mt-1 break-words text-xl font-black leading-tight text-parade-purpleDark">{ball.title}</h3>
+                  </div>
                 </div>
+                <div className="space-y-2">
+                  <p className="flex items-start gap-2 text-sm"><CalendarDays className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{formatCommunityEventDate(ball)}</p>
+                  {ball.venueName && <p className="flex items-start gap-2 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{ball.venueName}</p>}
+                </div>
+                {ball.ballVisibility === "schedule-only"
+                  ? <p className="text-sm font-bold text-parade-purple">Invitation only</p>
+                  : <>
+                      {ball.eventArtworkUrl && (
+                        <Link href={`/events/${ball.slug}#${ball.flyerUrl ? "event-flyer" : "event-artwork"}`} className="flex w-fit max-w-full items-center gap-3 rounded-lg text-sm font-bold text-parade-purple underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-parade-purple" data-ball-artwork>
+                          <Image src={ball.eventArtworkUrl} alt="" width={56} height={56} sizes="56px" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg border border-parade-line bg-parade-cream object-contain p-0.5" />
+                          <span>{ball.flyerUrl ? "View ball flyer" : "View ball artwork"}</span>
+                        </Link>
+                      )}
+                      <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-parade-purple underline">
+                        <Link className="inline-flex min-h-11 items-center" href={`/events/${ball.slug}`}>View ball details</Link>
+                        {ball.slug === MOBILE_MYSTICS_BALL_COUNTDOWN.eventSlug && <Link className="inline-flex min-h-11 items-center" href={MOBILE_MYSTICS_BALL_COUNTDOWN.path}>View ball countdown</Link>}
+                      </div>
+                    </>}
               </article>
             );
           })}
         </div>
       </section>
-      <BallDirectory />
+      <BallDirectory logos={directoryLogos} />
     </main>
   );
 }

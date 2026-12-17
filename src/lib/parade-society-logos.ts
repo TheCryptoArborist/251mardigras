@@ -12,14 +12,60 @@ function nameKey(name: string) {
 
 const byName = new Map<string, ParadeSocietyLogo>();
 const byId = new Map<string, ParadeSocietyLogo>();
+const directoryOnly = new Map<string, ParadeSocietyLogo>();
 
 for (const entry of catalog.entries) {
   if (!eligibleArtwork.has(entry.artworkType) || pendingIdentity.has(entry.id)) continue;
   const logo = { src: entry.localAssetPath, name: entry.name };
+  // Pre-existing ball directory candidates stay available there, but are not
+  // introduced into other public listings before their identity is confirmed.
+  if (entry.source.kind === "existing-ball-directory") {
+    directoryOnly.set(nameKey(entry.name), logo);
+    continue;
+  }
   byId.set(entry.id, logo);
   for (const name of [entry.name, ...("aliases" in entry ? entry.aliases ?? [] : [])]) {
     byName.set(nameKey(name), logo);
   }
+}
+
+/** Exact name/alias lookup for a reusable organization emblem. */
+export function getSocietyLogo(name: string): ParadeSocietyLogo | undefined {
+  return byName.get(nameKey(name));
+}
+
+const ballAliases: Record<string, string> = {
+  [nameKey("Krewe de Secondline/Port City Secondliners")]: "society:krewe-de-secondline",
+  [nameKey("MAMGA Grand Marshal’s Ball")]: "society:elexis-i-motorcade",
+  [nameKey("Order of Misfits/Monde Ball")]: "society:order-of-misfits",
+};
+
+export function getBallSocietyLogo(name: string): ParadeSocietyLogo | undefined {
+  const alias = ballAliases[nameKey(name)];
+  return alias ? byId.get(alias) : getSocietyLogo(name);
+}
+
+/** Only the existing society-submission directory may reuse legacy candidates. */
+export function getBallDirectoryLogo(name: string): ParadeSocietyLogo | undefined {
+  return getBallSocietyLogo(name) ?? directoryOnly.get(nameKey(name));
+}
+
+type BallLogoInput = {
+  organization: string;
+  ballVisibility?: string;
+  organizationLogoUrl?: string;
+  eventArtworkUrl?: string;
+  flyerUrl?: string;
+};
+
+/** Preserve approved organization-specific images, never repurpose a theme or flyer as a crest. */
+export function getPublishedBallLogo(ball: BallLogoInput): ParadeSocietyLogo | undefined {
+  if (ball.ballVisibility === "date-only") return undefined;
+  const supplied = ball.organizationLogoUrl?.trim();
+  if (supplied && supplied !== ball.eventArtworkUrl?.trim() && supplied !== ball.flyerUrl?.trim()) {
+    return { src: supplied, name: ball.organization };
+  }
+  return getBallSocietyLogo(ball.organization);
 }
 
 // Explicit parade-listing aliases, never substring or fuzzy matches.

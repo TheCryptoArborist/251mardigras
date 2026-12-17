@@ -4,23 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Search, VenetianMask } from "lucide-react";
 import societies from "@/data/ball-societies.json";
-import artwork from "../profile-studio/societies.json";
+import type { ParadeSocietyLogo } from "@/lib/parade-society-logos";
 
 const formUrl = "https://form.jotform.com/263255927154058";
 const normalize = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "");
-const societyArtwork = new Map(artwork.map(({ name, src }) => [normalize(name), src]));
-const additionalArtwork = new Map([
-  ["Krewe of Phoenix", "/images/ball-societies/krewe-of-phoenix.webp"],
-  ["Krewe of Serendipity", "/images/ball-societies/krewe-of-serendipity.webp"],
-  ["Los Toros Bravos", "/images/ball-societies/los-toros-bravos.webp"],
-]);
-const artworkAliases = new Map([
-  ["Krewe de Secondline/Port City Secondliners", "Krewe de Secondline"],
-  ["MAMGA Grand Marshal’s Ball", "MAMGA"],
-  ["Order of Misfits/Monde Ball", "Order of Misfits"],
-]);
-
-export default function BallDirectory() {
+export default function BallDirectory({ logos }: { logos: Record<string, ParadeSocietyLogo> }) {
   const [search, setSearch] = useState("");
   const matches = societies.filter((name) => normalize(name).includes(normalize(search.trim())));
 
@@ -38,15 +26,14 @@ export default function BallDirectory() {
       <p className="my-4 text-sm text-parade-muted" aria-live="polite">{matches.length} {matches.length === 1 ? "society" : "societies"} found</p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map((name) => {
-          const artworkName = artworkAliases.get(name) ?? name;
-          const src = additionalArtwork.get(name) ?? societyArtwork.get(normalize(artworkName));
+          const logo = logos[name];
           return (
             <li key={name}>
-              <a href={formUrl + "?q3_textbox1=" + encodeURIComponent(name)} aria-label={`Submit ball details for ${name}`} className="group flex min-h-24 items-center gap-4 rounded-xl border border-parade-line border-l-4 border-l-parade-gold bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-parade-purple">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-parade-goldSoft">
-                  {src ? <Image src={src} alt="" width={48} height={48} className="h-12 w-12 object-contain" /> : <VenetianMask className="h-7 w-7 text-parade-purple" aria-hidden="true" />}
+              <a href={formUrl + "?q3_textbox1=" + encodeURIComponent(name)} aria-label={`Submit ball details for ${name}`} className="group flex min-h-24 items-center gap-3 sm:gap-4 rounded-xl border border-parade-line border-l-4 border-l-parade-gold bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-parade-purple">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-parade-line bg-white sm:h-14 sm:w-14" data-society-logo={logo ? "directory" : undefined}>
+                  {logo ? <Image src={logo.src} alt="" width={48} height={48} sizes="(min-width: 640px) 48px, 40px" loading="lazy" className="h-10 w-10 object-contain sm:h-12 sm:w-12" /> : <VenetianMask className="h-7 w-7 text-parade-purple" aria-hidden="true" />}
                 </span>
-                <span className="flex-1 font-bold leading-tight text-parade-purpleDark">{name}</span>
+                <span className="min-w-0 flex-1 break-words font-bold leading-tight text-parade-purpleDark">{name}</span>
                 <ArrowUpRight className="h-5 w-5 shrink-0 text-parade-purple group-hover:text-parade-purpleDeep" aria-hidden="true" />
               </a>
             </li>

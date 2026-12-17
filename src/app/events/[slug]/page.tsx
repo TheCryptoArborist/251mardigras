@@ -13,6 +13,7 @@ import {
 } from "@/lib/community-events";
 
 import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
+import { getPublishedBallLogo } from "@/lib/parade-society-logos";
 
 // Refresh the archived/upcoming state automatically after the event ends.
 export const revalidate = 300;
@@ -222,13 +223,14 @@ function EventFlyerSection({ event }: { event: ApprovedEvent }) {
 }
 
 function OrganizationLogo({ event }: { event: ApprovedEvent }) {
-  if (!event.organizationLogoUrl) {
-    return null;
-  }
+  const logo = event.eventType === "Ball"
+    ? getPublishedBallLogo(event)
+    : event.organizationLogoUrl ? { src: event.organizationLogoUrl, name: event.organization } : undefined;
+  if (!logo) return null;
 
   return (
-    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-glow">
-      <Image src={event.organizationLogoUrl} alt={`${event.organization} logo`} fill sizes="56px" className="object-contain p-1.5" />
+    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-parade-gold/40 bg-white shadow-glow" data-society-logo={event.eventType === "Ball" ? "ball-detail" : undefined}>
+      <Image src={logo.src} alt={`${logo.name} logo`} fill sizes="56px" className="object-contain p-1.5" />
     </span>
   );
 }

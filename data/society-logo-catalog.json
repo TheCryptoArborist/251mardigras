@@ -2198,6 +2198,87 @@
       "artworkType": "organization-emblem-candidate",
       "reviewStatus": "public-source-candidate",
       "publicUsePermission": "not-recorded"
+    },
+    {
+      "id": "society:krewe-of-phoenix",
+      "name": "Krewe of Phoenix",
+      "localAssetPath": "/images/ball-societies/krewe-of-phoenix.webp",
+      "localAssetBytes": 44752,
+      "localAssetGitBlobSha": "1dcdf26a817a26c2c112bff3305a570287659854",
+      "source": {
+        "kind": "existing-ball-directory",
+        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
+        "localDimensions": {
+          "width": 240,
+          "height": 240
+        },
+        "reviewedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "previously-published-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+    },
+    {
+      "id": "society:krewe-of-serendipity",
+      "name": "Krewe of Serendipity",
+      "localAssetPath": "/images/ball-societies/krewe-of-serendipity.webp",
+      "localAssetBytes": 14720,
+      "localAssetGitBlobSha": "ec59d9765cbde4067f0435b485585fcd5e0ebf20",
+      "source": {
+        "kind": "existing-ball-directory",
+        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
+        "localDimensions": {
+          "width": 240,
+          "height": 160
+        },
+        "reviewedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "previously-published-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+    },
+    {
+      "id": "society:los-toros-bravos",
+      "name": "Los Toros Bravos",
+      "localAssetPath": "/images/ball-societies/los-toros-bravos.webp",
+      "localAssetBytes": 14068,
+      "localAssetGitBlobSha": "e50e8c9d593c307726942f9049baa26bbccdca96",
+      "source": {
+        "kind": "existing-ball-directory",
+        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
+        "localDimensions": {
+          "width": 240,
+          "height": 129
+        },
+        "reviewedOn": "2026-12-16"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "previously-published-candidate",
+      "publicUsePermission": "not-recorded",
+      "note": "Existing ball directory artwork, visually reviewed and matched to the deployed Git blob. Retain directory use only until the society/source identity is independently confirmed."
+    },
+    {
+      "id": "society:carnival-royales",
+      "name": "Carnival Royales",
+      "localAssetPath": "/images/event-logos/carnival-royales.jpeg",
+      "localAssetBytes": 142130,
+      "localAssetGitBlobSha": "fc60abdf5df7a8326f8104c88fe55e95c4294983",
+      "source": {
+        "kind": "approved-event-organization-logo",
+        "repositoryCommit": "26b120f9f808126fc8776fd1649c16f824b2ca63",
+        "localDimensions": {
+          "width": 1170,
+          "height": 979
+        },
+        "reviewedOn": "2026-12-16",
+        "eventId": "carnival-royales-purple-reign-2027"
+      },
+      "artworkType": "organization-emblem-candidate",
+      "reviewStatus": "previously-published",
+      "publicUsePermission": "not-recorded",
+      "note": "Existing published Carnival Royales organization emblem, visually confirmed as the crest with the society name and establishment year, not the Purple Reign ball theme. Deployed bytes matched the repository Git blob. Individual permission not separately recorded."
     }
   ]
 }
