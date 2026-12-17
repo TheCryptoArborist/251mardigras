@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ScheduleRouteViewer } from "@/components/ScheduleRouteViewer";
+import { getParadeSocietyLogoMap } from "@/lib/parade-society-logos";
 import { getLocationSchedule, getParadeGraphicTitle, isCityOnly, readCityParadeRoute, readParadeLocations, scheduleLocationPath } from "@/lib/regional-parade-schedule";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 
@@ -38,5 +39,6 @@ export default async function SchedulePage({ searchParams }: Props) {
   const locationIds = readParadeLocations(query.locations);
   const route = readCityParadeRoute(locationIds, query.route);
   const path = scheduleLocationPath(locationIds, route);
-  return <ScheduleRouteViewer schedule={getLocationSchedule(locationIds)} locationIds={locationIds} routeFilter={route} scheduleUrl={absoluteUrl(path)} />;
+  const schedule = getLocationSchedule(locationIds);
+  return <ScheduleRouteViewer schedule={schedule} societyLogos={getParadeSocietyLogoMap(schedule)} locationIds={locationIds} routeFilter={route} scheduleUrl={absoluteUrl(path)} />;
 }

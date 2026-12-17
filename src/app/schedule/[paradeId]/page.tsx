@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import paradeSchedule2027 from "../../../../data/parade-schedule-2027.json";
 import { ScheduleRouteViewer, type ParadeSchedule } from "@/components/ScheduleRouteViewer";
+import { getParadeSocietyLogoMap } from "@/lib/parade-society-logos";
 import { absoluteUrl, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { COUNTDOWN_CARD_SIZES, buildCountdownCardUrl, createParadeShareEvent, formatCountdownRemaining, parseCountdownSnapshot } from "@/lib/countdown-share";
 import { getParadeShareEvent } from "@/lib/parade-share";
@@ -74,6 +75,7 @@ export default async function ParadeScheduleDetailPage({ params }: { params: Pro
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(paradeJsonLd(match.parade, match.day.date))} />
       <ScheduleRouteViewer
         schedule={schedule}
+        societyLogos={getParadeSocietyLogoMap(schedule)}
         focusParadeId={match.parade.id}
         paradeDayContent={
           <div className="space-y-4">

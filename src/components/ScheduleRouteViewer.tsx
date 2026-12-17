@@ -9,6 +9,7 @@ import { FullScheduleShare } from "@/components/FullScheduleShare";
 import { ParadeLocationFilter } from "@/components/ParadeLocationFilter";
 import { filterScheduleByRoute, isCityOnly, paradeLocationName, scheduleLocationPath, type ParadeLocationId } from "@/lib/regional-parade-schedule";
 import { StatusPill } from "@/components/StatusPill";
+import type { ParadeSocietyLogo } from "@/lib/parade-society-logos";
 import { createCountdownSnapshot, createParadeShareEvent, type CountdownSnapshot } from "@/lib/countdown-share";
 
 const CountdownShareDialog = dynamic(() => import("@/components/CountdownShareDialog").then((module) => module.CountdownShareDialog), { ssr: false });
@@ -61,6 +62,7 @@ type RouteMap = {
 
 type ScheduleRouteViewerProps = {
   schedule: ParadeSchedule;
+  societyLogos?: Record<string, ParadeSocietyLogo>;
   focusParadeId?: string;
   paradeDayContent?: ReactNode;
   locationIds?: ParadeLocationId[];
@@ -143,7 +145,7 @@ const routeMaps: RouteMap[] = [
 const routeMapByName = new Map(routeMaps.map((route) => [route.name, route]));
 
 export function ScheduleRouteViewer({
-  schedule, focusParadeId, paradeDayContent, locationIds, scheduleUrl = SCHEDULE_SHARE_BASE_URL, routeFilter = "",
+  schedule, societyLogos = {}, focusParadeId, paradeDayContent, locationIds, scheduleUrl = SCHEDULE_SHARE_BASE_URL, routeFilter = "",
 }: ScheduleRouteViewerProps) {
   const cityOnly = !locationIds || isCityOnly(locationIds);
   const includesCity = !locationIds || locationIds.includes("mobile");
@@ -337,33 +339,53 @@ export function ScheduleRouteViewer({
                 <div className="divide-y divide-parade-gold/20 bg-white/5">
                   {day.parades.map((parade) => {
                     const paradeStatus = now && parade.time !== "Time TBA" ? getParadeStatus(parade, day, now, currentDateKey) : null;
+                    const societyLogo = societyLogos[parade.id];
 
                     return (
                       <article key={parade.id} id={parade.id} className={`scroll-mt-28 px-4 py-3.5 transition hover:bg-white/10 sm:px-5 ${focusParadeId === parade.id ? "bg-parade-gold/10 ring-1 ring-inset ring-parade-gold/50" : ""}`}>
-                        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 md:grid-cols-[7.75rem_minmax(0,1fr)_auto] md:items-center">
-                          <div className="inline-flex w-fit items-center whitespace-nowrap rounded-full border border-parade-gold/35 bg-parade-goldSoft/10 px-2.5 py-1.5 text-sm font-black text-parade-goldSoft sm:px-3">
+                        <div className="grid grid-cols-1 items-start gap-y-2.5 lg:grid-cols-[7.75rem_minmax(0,1fr)_auto] lg:items-center lg:gap-x-3">
+                          <div className="hidden w-fit items-center whitespace-nowrap rounded-full border border-parade-gold/35 bg-parade-goldSoft/10 px-2.5 py-1.5 text-sm font-black text-parade-goldSoft sm:px-3 lg:inline-flex">
                             {parade.time}
                           </div>
 
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="text-base font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
-                              {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
+                          <div className="flex min-w-0 items-start gap-3 lg:items-center">
+                            {societyLogo && (
+                              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-parade-gold/40 bg-white p-1 shadow-sm sm:h-14 sm:w-14" data-society-logo>
+                                <Image
+                                  src={societyLogo.src}
+                                  alt={`${societyLogo.name} emblem`}
+                                  title={societyLogo.name}
+                                  width={48}
+                                  height={48}
+                                  sizes="(min-width: 640px) 48px, 40px"
+                                  className="h-full w-full object-contain"
+                                  loading="lazy"
+                                />
+                              </div>
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <div className="mb-1 inline-flex w-fit items-center whitespace-nowrap rounded-full border border-parade-gold/35 bg-parade-goldSoft/10 px-2.5 py-1.5 text-sm font-black text-parade-goldSoft sm:px-3 lg:hidden">
+                                {parade.time}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <h4 className="min-w-0 break-words text-base font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
+                                {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
+                              </div>
+                              {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}
+                              {parade.regional && <p className="mt-1 text-sm text-purple-100">
+                                {parade.routeStatus === "tba" ? `Route TBA${parade.route !== "Route TBA" ? ` · ${parade.route}` : ""}` : parade.route}
+                                {parade.routeStatus === "partial" ? " · Full route pending" : ""}
+                                {parade.timeStatus === "conflicting_listings" ? " · Start time not confirmed" : ""}
+                                {parade.timeStatus === "combined_listing" ? " · Shared procession listing" : ""}
+                              </p>}
+                              {parade.routeNote ? (
+                                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">{parade.sourceUrl ? parade.routeNote : "Route exception listed by official schedule"}</p>
+                              ) : null}
                             </div>
-                            {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}
-                            {parade.regional && <p className="mt-1 text-sm text-purple-100">
-                              {parade.routeStatus === "tba" ? `Route TBA${parade.route !== "Route TBA" ? ` · ${parade.route}` : ""}` : parade.route}
-                              {parade.routeStatus === "partial" ? " · Full route pending" : ""}
-                              {parade.timeStatus === "conflicting_listings" ? " · Start time not confirmed" : ""}
-                              {parade.timeStatus === "combined_listing" ? " · Shared procession listing" : ""}
-                            </p>}
-                            {parade.routeNote ? (
-                              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-purple-100">{parade.sourceUrl ? parade.routeNote : "Route exception listed by official schedule"}</p>
-                            ) : null}
                           </div>
 
                           {parade.officialRouteMapUrl && (
-                            <div className="col-span-2 flex flex-wrap gap-2 md:col-span-1 md:justify-end">
+                            <div className="flex min-w-0 flex-wrap gap-2 lg:justify-end">
                               <a
                                 href={parade.officialRouteMapUrl}
                                 target="_blank"
@@ -375,7 +397,7 @@ export function ScheduleRouteViewer({
                               </a>
                             </div>
                           )}
-                          {!parade.regional && <div className="col-span-2 flex flex-wrap gap-2 md:col-span-1 md:justify-end">
+                          {!parade.regional && <div className="flex min-w-0 flex-wrap gap-2 lg:justify-end">
                             {parade.sourceUrl ? (
                               <a href={parade.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/45 bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white">Organizer route info <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
                             ) : (
