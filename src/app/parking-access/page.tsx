@@ -14,7 +14,7 @@ const MOB_CITY_RIDES_EMAIL = "mobcityrides@gmail.com";
 const CITY_UPDATES_URL = "https://www.cityofmobile.gov/city-updates/";
 const CITY_PARKING_URL = "https://www.cityofmobile.gov/mardi-gras-parade-parking/";
 const POLICE_MARDI_GRAS_URL = "https://www.mobilepd.org/mardi-gras/";
-const VISIT_MOBILE_ACCESS_URL = "https://www.mobile.org/events/mardi-gras/accessible-mardi-gras/";
+const SNASY_MOBILE_URL = "https://snasy.vip/mobile/";
 const CITY_HELP_URL = "https://www.cityofmobile.gov/services/311/";
 
 export default async function ParkingAccessPage() {
@@ -92,13 +92,13 @@ function ParadeDayAccess() {
       </header>
 
       <div className="grid gap-3 p-4 sm:p-5 lg:grid-cols-2">
-        <article className="rounded-2xl border border-parade-gold/35 bg-white p-4 lg:col-span-2">
-          <p className="inline-flex items-center gap-2 rounded-full bg-parade-goldSoft px-2.5 py-1 text-xs font-black text-parade-purpleDark"><Accessibility className="h-4 w-4" aria-hidden="true" /> Dates published by Visit Mobile</p>
-          <h3 className="mt-2 text-xl font-black text-parade-purpleDark">Accessible parade viewing · January 29–31, 2027</h3>
-          <p className="mt-2 text-base leading-6 text-parade-muted">Visit Mobile lists a free SNASY program with reserved parking at Fort Conde, reserved viewing at Mardi Gras Park and Spanish Plaza, and an accessible family restroom with an adult changing table. Advance registration is required for families using the program.</p>
-          <p className="mt-2 text-sm leading-6 text-parade-muted">Those are the dates currently listed. For other parade dates, or to confirm drop-off and step-free access, ask Mobile 311 or contact your venue.</p>
+        <article id="snasy-beads-and-bowl" aria-labelledby="snasy-beads-and-bowl-title" className="scroll-mt-28 rounded-2xl border border-parade-gold/35 bg-white p-4 lg:col-span-2">
+          <p className="inline-flex items-center gap-2 rounded-full bg-parade-goldSoft px-2.5 py-1 text-xs font-black text-parade-purpleDark"><Accessibility className="h-4 w-4" aria-hidden="true" /> Free accessibility support from SNASY</p>
+          <h3 id="snasy-beads-and-bowl-title" className="mt-2 text-xl font-black text-parade-purpleDark">SNASY Beads &amp; Bowl · January 29–31, 2027</h3>
+          <p className="mt-2 text-base leading-6 text-parade-muted">SNASY offers free accessibility support for families in downtown Mobile, including accessible family restrooms and an adult changing station. Registration is optional. Registered families get priority for available accessible parking and parade viewing, but spaces are not guaranteed.</p>
+          <p className="mt-2 text-sm leading-6 text-parade-muted">Check with SNASY for final parking directions and station hours. For other parade dates, ask Mobile 311 or contact your venue about drop-off and step-free access.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <OfficialLink href={VISIT_MOBILE_ACCESS_URL}>Visit Mobile guide &amp; registration</OfficialLink>
+            <OfficialLink href={SNASY_MOBILE_URL}>SNASY details &amp; optional registration</OfficialLink>
             <OfficialLink href={CITY_HELP_URL}>Ask Mobile 311</OfficialLink>
           </div>
         </article>
