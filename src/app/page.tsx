@@ -122,7 +122,17 @@ export default async function HomePage() {
           <p className="text-xs font-black uppercase tracking-wide text-parade-goldBright">City of Mobile announcement · December 21, 2026</p>
           <h2 id="mlk-construction-heading" className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">MLK construction to pause for Lundi Gras and Mardi Gras Day parades</h2>
           <p className="mt-3 text-sm leading-6 text-purple-100 sm:text-base">The City of Mobile announced that construction along Dr. Martin Luther King Jr. Avenue will not disrupt Mardi Gras parades using the roadway. The construction site will be temporarily demobilized and stabilized before Monday, February 8, 2027. Both Route D on Lundi Gras and Route B on Mardi Gras Day use MLK Avenue.</p>
-          <p className="mt-2 text-sm leading-6 text-purple-100">Preparations beginning in late January include temporary paving and striping, sod, gravel where needed, cleanup, and moving construction barrels outside the barricades to maintain pedestrian access. The planned break is not expected to affect the August 2027 project completion target.</p>
+          <h3 className="mt-4 text-base font-black text-parade-goldBright">How the City will prepare the roadway and viewing areas</h3>
+          <p className="mt-1 text-sm leading-6 text-purple-100">Preparations begin in late January and will be completed before the February 8 parades to maintain safe pedestrian access and near-normal viewing conditions.</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-purple-100">
+            <li>Temporary asphalt paving where needed</li>
+            <li>Installation of sod in disturbed areas</li>
+            <li>Placement of rock or gravel in designated areas</li>
+            <li>Temporary roadway striping</li>
+            <li>General site stabilization and cleanup</li>
+            <li>Placement of orange construction barrels along the roadway and outside parade barricades to preserve pedestrian and barricade access</li>
+          </ul>
+          <p className="mt-3 text-sm leading-6 text-purple-100">The Mardi Gras break was included in the original construction schedule, and the project remains on track for anticipated completion in August 2027.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-parade-gold/35 bg-white/5 p-3">
               <h3 className="font-black text-parade-goldBright">Lundi Gras · February 8 · Route D</h3>
