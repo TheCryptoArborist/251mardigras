@@ -6,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        // Social crawlers need the public countdown PNG for link previews.
-        allow: ["/", "/api/countdown-card"],
+        // Allow public event artwork and countdown previews while blocking other API routes.
+        allow: ["/", "/api/countdown-card", "/api/events/*/share-card"],
         disallow: ["/admin", "/admin/", "/api", "/api/"]
       }
     ],

@@ -94,7 +94,7 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
             <p className="inline-flex rounded-full border border-parade-gold/40 bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-parade-goldBright">
               {event.eventType}
             </p>
-            <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">{event.title}</h1>
+            <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">{event.title}{event.eventStatus === "cancelled" ? " Canceled" : ""}</h1>
             <div className="mt-3 flex items-center gap-3">
               <OrganizationLogo event={event} />
               <p className="text-base font-bold text-purple-100">Hosted by {event.organization}</p>

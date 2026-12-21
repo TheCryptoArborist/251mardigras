@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import {
   Archive,
   ArrowRight,
@@ -21,6 +22,9 @@ import { getApprovedCommunityEvents, type CommunityEvent } from "@/lib/community
 import { getDowntownDiscoveries } from "@/lib/parade-day-discovery";
 import { createHomepageParadeEvents } from "@/lib/homepage-parade-countdown";
 import { HomepageParadeCountdown } from "@/components/HomepageParadeCountdown";
+import { HomepageCancellationNotice } from "@/components/HomepageCancellationNotice";
+import { isBowlCancellationNoticeActive } from "@/lib/homepage-cancellation-notice";
+import { createPageMetadata, DEFAULT_SITE_TITLE } from "@/lib/seo";
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { SocialBrandIcon } from "@/components/SocialBrandIcon";
 import { MG251_SOCIAL_LINKS } from "@/lib/social-links";
@@ -28,6 +32,18 @@ import { BUY_ME_COFFEE_URL, PATREON_SUPPORT_URL, YOUTUBE_SUPPORTER_URL } from "@
 import paradeSchedule2027 from "../../data/parade-schedule-2027.json";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  if (!isBowlCancellationNoticeActive(Date.now())) return {};
+  return {
+    ...createPageMetadata({
+      title: DEFAULT_SITE_TITLE,
+      description: "68 Ventures Bowl Parade canceled: Greer’s Market Mardi Gras Parade, December 22, 2026. Find Mobile Mardi Gras 2027 parade schedules, routes and events.",
+      path: "/"
+    }),
+    title: { absolute: DEFAULT_SITE_TITLE }
+  };
+}
 
 const HOMEPAGE_VIDEO_SRC = "/videos/dragon-home-screen-bg.mp4";
 const HOMEPAGE_VIDEO_POSTER = "/videos/dragon-home-screen-poster.jpg";
@@ -79,6 +95,7 @@ export default async function HomePage() {
   ];
   return (
     <div className="bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white">
+      {isBowlCancellationNoticeActive(now.getTime()) && <HomepageCancellationNotice initialNow={now.getTime()} />}
       <section className="relative isolate overflow-hidden border-b border-parade-line bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple text-white">
         <div className="absolute inset-0 z-0 bg-gradient-to-br from-parade-purpleDeep/90 via-parade-purpleDark/78 to-parade-purple/66" aria-hidden="true" />
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_8%,rgba(255,201,40,0.24),transparent_30%),radial-gradient(circle_at_82%_30%,rgba(255,255,255,0.12),transparent_35%),linear-gradient(180deg,rgba(23,4,47,0.10),rgba(23,4,47,0.46))]" aria-hidden="true" />

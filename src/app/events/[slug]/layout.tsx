@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getCommunityEventBySlug, fullEventLocation, communityEventSummary, hasCommunityEventEnded } from "@/lib/community-events";
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata, jsonLdScript } from "@/lib/seo";
 import { buildCommunityEventCardUrl, EVENT_CARD_SIZES } from "@/lib/community-event-share";
+import { BOWL_CANCELLATION } from "@/lib/homepage-cancellation-notice";
 
 export const revalidate = 300;
 
@@ -25,16 +26,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const image = absoluteUrl(buildCommunityEventCardUrl(event, "preview"));
-  const imageAlt = `${event.title}, hosted by ${event.organization}. Event details on MG251.`;
+  const bowlCanceled = event.slug === BOWL_CANCELLATION.slug && event.eventStatus === "cancelled";
+  const imageAlt = bowlCanceled ? `${BOWL_CANCELLATION.eventTitle} canceled by the 68 Ventures Bowl` : `${event.title}, hosted by ${event.organization}. Event details on MG251.`;
   const metadata = createPageMetadata({
-    title: event.title,
-    description: communityEventSummary(event),
+    title: bowlCanceled ? BOWL_CANCELLATION.seoTitle : event.title,
+    description: bowlCanceled ? BOWL_CANCELLATION.seoDescription : communityEventSummary(event),
     path: `/events/${event.slug}`,
     image,
     imageAlt
   });
   return {
     ...metadata,
+    ...(bowlCanceled ? { title: { absolute: BOWL_CANCELLATION.seoTitle } } : {}),
     openGraph: {
       ...metadata.openGraph,
       images: [{ url: image, ...EVENT_CARD_SIZES.preview, type: "image/png", alt: imageAlt }]

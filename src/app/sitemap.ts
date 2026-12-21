@@ -3,6 +3,7 @@ import paradeSchedule2027 from "../../data/parade-schedule-2027.json";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 import { getApprovedCommunityEvents } from "@/lib/community-events";
 import { absoluteUrl } from "@/lib/seo";
+import { BOWL_CANCELLATION } from "@/lib/homepage-cancellation-notice";
 import { ARCADE_GAMES } from "@/lib/arcade";
 import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
 import { ETRUSCANS_2028_PATH } from "@/lib/etruscans-2028";
@@ -14,7 +15,7 @@ const paradeSchedule = paradeSchedule2027 as ParadeSchedule;
 const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/balls"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/kingcakeoff"), changeFrequency: "weekly", priority: 0.8 },
-  { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
+  { url: absoluteUrl("/"), lastModified: new Date(BOWL_CANCELLATION.startsAt), changeFrequency: "daily", priority: 1 },
   { url: absoluteUrl("/countdown"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/links"), changeFrequency: "daily", priority: 0.95 },
   { url: absoluteUrl("/links/support"), changeFrequency: "weekly", priority: 0.82 },
@@ -43,6 +44,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const eventRoutes = getApprovedCommunityEvents().map((event) => ({
     url: absoluteUrl(`/events/${event.slug}`),
+    ...(event.slug === BOWL_CANCELLATION.slug ? { lastModified: new Date(BOWL_CANCELLATION.startsAt) } : {}),
     changeFrequency: "weekly" as const,
     priority: 0.72
   }));
