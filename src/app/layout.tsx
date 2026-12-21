@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  verification: {
+    google: "0SvONRmFGTty4cSAExc_nbc4v8YyoRTILYuOtbFvAMI"
+  },
   alternates: {
     canonical: SITE_URL
   },
