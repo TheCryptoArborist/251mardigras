@@ -118,6 +118,18 @@ export default async function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-7 sm:space-y-10 sm:px-6 sm:py-10 lg:px-8">
+        <section id="mlk-construction-announcement" aria-labelledby="mlk-construction-heading" className="scroll-mt-24 rounded-2xl border border-parade-gold/45 bg-parade-purpleDeep p-4 shadow-civic sm:p-6">
+          <p className="text-xs font-black uppercase tracking-wide text-parade-goldBright">City of Mobile announcement · December 21, 2026</p>
+          <h2 id="mlk-construction-heading" className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">MLK Boulevard construction will pause for MAMGA parades</h2>
+          <p className="mt-3 text-sm leading-6 text-purple-100 sm:text-base">The City of Mobile announced that work on Martin Luther King Jr. Boulevard will not disrupt Mardi Gras parades using the roadway. The construction site will be temporarily demobilized and stabilized before the Mobile Area Mardi Gras Association (MAMGA) parades on Monday, February 8, 2027.</p>
+          <p className="mt-2 text-sm leading-6 text-purple-100">Preparations beginning in late January include temporary paving and striping, sod, gravel where needed, cleanup, and moving construction barrels outside the barricades to maintain pedestrian access. The planned break is not expected to affect the project's August 2027 completion target.</p>
+          <p className="mt-2 text-sm font-bold leading-6 text-parade-goldSoft">No parade time or route changes were announced.</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
+            <Link href="/schedule#2027-02-08" className="inline-flex min-h-11 items-center gap-2 text-parade-goldBright underline underline-offset-4">View February 8 parade listings <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <a href="https://www.cityofmobile.gov/mardigras/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-white underline underline-offset-4">Official City Mardi Gras dashboard <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
+        </section>
+
         <section aria-labelledby="plan-visit-heading">
           <h2 id="plan-visit-heading" className="text-xl font-bold leading-tight text-white sm:text-2xl">
             Plan Your Visit
