@@ -978,21 +978,16 @@
     "startDateTime": "2026-12-22T18:30:00-06:00",
     "endDateTime": "2026-12-22T23:59:00-06:00",
     "endTimeUnconfirmed": true,
-    "dateLabel": "Tue, Dec 22, 2026 • Parade rolls at 6:30 PM CT",
+    "dateLabel": "CANCELED — originally Tue, Dec 22, 2026 at 6:30 PM CT",
     "venueName": "Downtown Mobile",
     "venueAddress": "Starts and finishes on South Claiborne Street; route via Government, Conception, St. Francis, Royal and Church streets",
     "cityStateZip": "Mobile, AL 36602",
-    "description": "Enjoy a taste of Carnival three days before Christmas as the 68 Ventures Bowl presents the Greer’s Markets Mardi Gras Parade. The organizer describes it as Mobile’s largest Mardi Gras parade, with floats from 20 mystic societies and riders tossing beads, MoonPies and other traditional throws. Free and open to the public. The parade rolls at 6:30 PM Central; the end time has not been announced. The official route map is included below.",
+    "description": "The 68 Ventures Bowl officially canceled the Greer’s Markets Mardi Gras Parade on December 21, 2026, due to forecasted inclement weather and concerns for the safety of participants and spectators. The parade will not take place on December 22. The bowl game and game-day festivities remain scheduled for Saturday, December 26, at Hancock Whitney Stadium.",
     "cost": "Free admission",
     "audience": "All-Ages",
-    "ticketUrl": "https://68venturesbowl.com/events-2/greers-markets-cashsaversal-com-mardi-gras/",
-    "ticketLabel": "Official event information",
-    "flyerUrl": "/images/event-flyers/greers-markets-mardi-gras-parade-2026.webp",
-    "flyerDimensions": {
-      "width": 1088,
-      "height": 1408
-    },
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bienville%20Square%20Mobile%20AL"
+    "ticketUrl": "https://www.facebook.com/photo/?fbid=1854534120014830&set=a.493188169482772",
+    "ticketLabel": "Official cancellation announcement",
+    "eventStatus": "cancelled"
   },
   {
     "id": "braided-river-twelfth-night-2027",

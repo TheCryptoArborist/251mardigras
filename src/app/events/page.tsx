@@ -92,6 +92,7 @@ export default function CommunityEventsPage() {
 }
 
 function EventCard({ event }: { event: CommunityEvent }) {
+  const attendanceUnavailable = event.eventStatus === "cancelled" || event.eventStatus === "postponed";
   return (
     <article className="overflow-hidden rounded-[1.5rem] border border-parade-line bg-gradient-to-br from-white via-parade-cream to-parade-purpleMist shadow-card">
       <EventCardMedia event={event} />
@@ -101,6 +102,7 @@ function EventCard({ event }: { event: CommunityEvent }) {
           <div className="min-w-0 flex-1">
             <p className="text-xs font-black uppercase tracking-wide text-parade-purple">{event.eventType}</p>
             <h2 className="mt-2 text-2xl font-black text-parade-purpleDark">{event.title}</h2>
+            {attendanceUnavailable && <p className="mt-2 inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-black uppercase text-red-800">{event.eventStatus === "cancelled" ? "Canceled" : "Postponed"}</p>}
             <p className="mt-1 text-sm font-bold text-parade-muted">Hosted by {event.organization}</p>
           </div>
         </div>
@@ -120,12 +122,12 @@ function EventCard({ event }: { event: CommunityEvent }) {
             Event details <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <CommunityEventShareButton event={event} />
-          <a href={`/api/events/${event.id}/ics`} className="inline-flex items-center gap-2 rounded-full border border-parade-line bg-white px-4 py-2 text-sm font-black text-parade-purple hover:bg-parade-purpleSoft">
+          {!attendanceUnavailable && <><a href={`/api/events/${event.id}/ics`} className="inline-flex items-center gap-2 rounded-full border border-parade-line bg-white px-4 py-2 text-sm font-black text-parade-purple hover:bg-parade-purpleSoft">
             Add to Calendar <Download className="h-4 w-4" aria-hidden="true" />
           </a>
           <a href={buildGoogleCalendarUrl(event)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-parade-line bg-white px-4 py-2 text-sm font-black text-parade-purple hover:bg-parade-purpleSoft">
             Google Calendar <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </a></>}
           {event.mapUrl ? (
             <a href={event.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-parade-line bg-white px-4 py-2 text-sm font-black text-parade-purple hover:bg-parade-purpleSoft">
               Map / Directions <ExternalLink className="h-4 w-4" aria-hidden="true" />

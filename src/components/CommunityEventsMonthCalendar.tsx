@@ -160,7 +160,7 @@ export function CommunityEventsMonthCalendar({ events }: { events: CommunityEven
                           className="block rounded-xl bg-parade-purple px-2 py-1.5 text-left text-[0.68rem] font-black leading-4 text-white transition hover:bg-parade-purpleDark"
                         >
                           <span className="block truncate">{event.title}</span>
-                          <span className="mt-0.5 block truncate text-[0.62rem] font-bold text-parade-goldBright">{formatEventTime(event.startDateTime)} CT</span>
+                          <span className="mt-0.5 block truncate text-[0.62rem] font-bold text-parade-goldBright">{event.eventStatus === "cancelled" ? "CANCELED" : event.eventStatus === "postponed" ? "POSTPONED" : `${formatEventTime(event.startDateTime)} CT`}</span>
                         </Link>
                         <CommunityEventShareButton event={event} variant="compact" className="w-full" />
                       </div>
@@ -216,7 +216,7 @@ function MobileAgenda({ events }: { events: CommunityEvent[] }) {
           <Link href={`/events/${event.slug}`} className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parade-purple">
             <p className="text-xs font-black uppercase tracking-wide text-parade-purple">{formatAgendaDate(event.startDateTime)}</p>
             <h4 className="mt-1 text-base font-black text-parade-purpleDark">{event.title}</h4>
-            <p className="mt-1 text-sm font-semibold text-parade-muted">{event.eventType} • {formatEventTime(event.startDateTime)} CT</p>
+            <p className="mt-1 text-sm font-semibold text-parade-muted">{event.eventType} • {event.eventStatus === "cancelled" ? "CANCELED" : event.eventStatus === "postponed" ? "POSTPONED" : `${formatEventTime(event.startDateTime)} CT`}</p>
           </Link>
           <CommunityEventShareButton event={event} className="mt-3" />
         </article>

@@ -48,7 +48,8 @@ export default async function CommunityEventDetailPage({ params }: CommunityEven
         ? { title: "This event is sold out", description: "Check with the organizer for any availability updates. If you already have tickets, you can still save the event to your calendar." }
         : null;
   const hasArtwork = Boolean(event.flyerUrl || event.eventArtworkUrl);
-  const ticketUrl = hasEnded || attendanceUnavailable ? undefined : event.ticketUrl;
+  const cancellationSource = event.eventStatus === "cancelled" && event.ticketLabel === "Official cancellation announcement";
+  const ticketUrl = cancellationSource ? event.ticketUrl : hasEnded || attendanceUnavailable ? undefined : event.ticketUrl;
   const primaryActionClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full border px-3 py-2 text-center text-sm font-black transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright";
 
   return (
