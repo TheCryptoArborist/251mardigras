@@ -120,12 +120,27 @@ export default async function HomePage() {
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-7 sm:space-y-10 sm:px-6 sm:py-10 lg:px-8">
         <section id="mlk-construction-announcement" aria-labelledby="mlk-construction-heading" className="scroll-mt-24 rounded-2xl border border-parade-gold/45 bg-parade-purpleDeep p-4 shadow-civic sm:p-6">
           <p className="text-xs font-black uppercase tracking-wide text-parade-goldBright">City of Mobile announcement · December 21, 2026</p>
-          <h2 id="mlk-construction-heading" className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">MLK Boulevard construction will not disrupt Mardi Gras parades</h2>
-          <p className="mt-3 text-sm leading-6 text-purple-100 sm:text-base">The City of Mobile announced that work on Martin Luther King Jr. Boulevard will not disrupt Mardi Gras parades using the roadway. The construction site will be temporarily demobilized and stabilized before the parades scheduled for Monday, February 8, 2027.</p>
+          <h2 id="mlk-construction-heading" className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">MLK construction to pause for Lundi Gras and Mardi Gras Day parades</h2>
+          <p className="mt-3 text-sm leading-6 text-purple-100 sm:text-base">The City of Mobile announced that construction along Dr. Martin Luther King Jr. Avenue will not disrupt Mardi Gras parades using the roadway. The construction site will be temporarily demobilized and stabilized before Monday, February 8, 2027. Both Route D on Lundi Gras and Route B on Mardi Gras Day use MLK Avenue.</p>
           <p className="mt-2 text-sm leading-6 text-purple-100">Preparations beginning in late January include temporary paving and striping, sod, gravel where needed, cleanup, and moving construction barrels outside the barricades to maintain pedestrian access. The planned break is not expected to affect the August 2027 project completion target.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-parade-gold/35 bg-white/5 p-3">
+              <h3 className="font-black text-parade-goldBright">Lundi Gras · February 8 · Route D</h3>
+              <ul className="mt-1 space-y-1 text-sm leading-6 text-purple-100">
+                <li>2:00 PM · MLK Business &amp; Civic Organization Parade</li>
+                <li>2:30 PM · MLK Monday Mystics</li>
+                <li>3:00 PM · Northside Merchants</li>
+              </ul>
+            </div>
+            <div className="rounded-xl border border-parade-gold/35 bg-white/5 p-3">
+              <h3 className="font-black text-parade-goldBright">Mardi Gras Day · February 9 · Route B</h3>
+              <p className="mt-1 text-sm leading-6 text-purple-100">2:00 PM · MAMGA Mammoth Parade</p>
+            </div>
+          </div>
           <p className="mt-2 text-sm font-bold leading-6 text-parade-goldSoft">No parade time or route changes were announced.</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
             <Link href="/schedule#2027-02-08" className="inline-flex min-h-11 items-center gap-2 text-parade-goldBright underline underline-offset-4">View February 8 parade listings <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/schedule#2027-02-09" className="inline-flex min-h-11 items-center gap-2 text-parade-goldBright underline underline-offset-4">View February 9 parade listings <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <a href="https://www.cityofmobile.gov/mardigras/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-white underline underline-offset-4">Official City Mardi Gras dashboard <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
           </div>
         </section>
