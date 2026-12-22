@@ -3,6 +3,7 @@ import paradeSchedule2027 from "../../data/parade-schedule-2027.json";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 import { getApprovedCommunityEvents } from "@/lib/community-events";
 import { absoluteUrl } from "@/lib/seo";
+import { MLK_CONSTRUCTION } from "@/lib/mlk-construction-notice";
 import { BOWL_CANCELLATION } from "@/lib/homepage-cancellation-notice";
 import { ARCADE_GAMES } from "@/lib/arcade";
 import { FANTASY_ISLAND_COUNTDOWN } from "@/lib/countdown-share";
@@ -27,6 +28,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/play"), changeFrequency: "weekly", priority: 0.8 },
   { url: absoluteUrl("/submit-event"), changeFrequency: "monthly", priority: 0.75 },
   { url: absoluteUrl("/food-drink"), changeFrequency: "weekly", priority: 0.85 },
+  { url: absoluteUrl(MLK_CONSTRUCTION.path), lastModified: new Date(MLK_CONSTRUCTION.startsAt), changeFrequency: "monthly", priority: 0.7 },
   { url: absoluteUrl("/parking-access"), changeFrequency: "weekly", priority: 0.85 },
   { url: absoluteUrl("/weather"), changeFrequency: "daily", priority: 0.8 },
   { url: absoluteUrl("/mardi-gras-gear"), changeFrequency: "weekly", priority: 0.75 },

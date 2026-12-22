@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Accessibility, Car, ExternalLink, Mail, MapPinned, MessageSquare, Phone, TrafficCone } from "lucide-react";
 import { CategoryResourcePage } from "@/components/CategoryResourcePage";
+import { MlkConstructionAdvisory } from "@/components/MlkConstructionAdvisory";
 import { ParkingMapEmbed } from "@/components/ParkingMapEmbed";
 import { getResources } from "@/lib/data-access";
 
@@ -34,6 +35,7 @@ export default async function ParkingAccessPage() {
       showHeroQuickView={false}
       contentWidth="wide"
     >
+      <MlkConstructionAdvisory initialNow={Date.now()} />
       <ParadeDayAccess />
       <ParkingAccessMap />
       <FeaturedVendor />

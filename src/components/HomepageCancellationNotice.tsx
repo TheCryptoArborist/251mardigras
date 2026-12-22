@@ -4,19 +4,21 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BOWL_CANCELLATION, isBowlCancellationNoticeActive } from "@/lib/homepage-cancellation-notice";
+import { homepageAnnouncementMode, HOMEPAGE_FULL_SIZE_MS } from "@/lib/announcement-policy";
+import { BOWL_CANCELLATION } from "@/lib/homepage-cancellation-notice";
 
 export function HomepageCancellationNotice({ initialNow }: { initialNow: number }) {
-  const [active, setActive] = useState(() => isBowlCancellationNoticeActive(initialNow));
+  const [mode, setMode] = useState(() => homepageAnnouncementMode(BOWL_CANCELLATION, initialNow));
 
   useEffect(() => {
     const expires = Date.parse(BOWL_CANCELLATION.endsAt);
+    const fullEnd = Math.min(expires, Date.parse(BOWL_CANCELLATION.startsAt) + HOMEPAGE_FULL_SIZE_MS);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const update = () => {
       clearTimeout(timer);
       const now = Date.now();
-      setActive(isBowlCancellationNoticeActive(now));
-      const remaining = expires - now;
+      setMode(homepageAnnouncementMode(BOWL_CANCELLATION, now));
+      const remaining = (now < fullEnd ? fullEnd : expires) - now;
       if (remaining > 0) timer = setTimeout(update, remaining + 20);
     };
     update();
@@ -29,7 +31,14 @@ export function HomepageCancellationNotice({ initialNow }: { initialNow: number 
     };
   }, []);
 
-  if (!active) return null;
+  if (mode === "hidden") return null;
+  if (mode === "compact") return (
+    <aside className="border-b border-[#ffb2a8] bg-[#fff4f0] text-[#30141b]">
+      <Link href={BOWL_CANCELLATION.path} className="mx-auto flex min-h-11 max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm font-bold sm:px-6 lg:px-8">
+        {BOWL_CANCELLATION.headline} <span className="inline-flex items-center gap-1 underline">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+      </Link>
+    </aside>
+  );
 
   return (
     <section id="bowl-parade-cancellation" aria-labelledby="bowl-parade-cancellation-heading" className="border-b border-[#ffb2a8] bg-[#fff4f0] text-[#30141b]">
