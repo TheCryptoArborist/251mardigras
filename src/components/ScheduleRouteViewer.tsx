@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { MlkConstructionAdvisory } from "@/components/MlkConstructionAdvisory";
 import { FullScheduleShare } from "@/components/FullScheduleShare";
 import { ParadeLocationFilter } from "@/components/ParadeLocationFilter";
 import { filterScheduleByRoute, isCityOnly, paradeLocationName, scheduleLocationPath, type ParadeLocationId } from "@/lib/regional-parade-schedule";
@@ -449,6 +450,7 @@ export function ScheduleRouteViewer({
             </p>
           </div>
 
+          <MlkConstructionAdvisory />
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {routeMaps.map((route) => (
               <RouteMapCard key={route.name} route={route} onOpen={openRouteMap} />
