@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { PARADE_SHARE_BANNER_PATH } from "@/lib/brand";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 
+import { paginateScheduleCards, renderSocialScheduleCards, SOCIAL_CARD_WIDTH, SOCIAL_CARD_HEIGHT, zipScheduleCards } from "@/lib/schedule-social-cards";
 import { MG251_YOUTUBE_HANDLE } from "@/lib/social-links";
 import { CITY_PARADE_GRAPHIC_TITLE, mobileScheduleDate, scheduleShareSelection, type ScheduleScope } from "@/lib/schedule-share";
 
@@ -20,6 +21,7 @@ const PALE_GOLD = "#fff2b5";
 const FONT = "system-ui, sans-serif";
 
 type ScheduleLayout = "two-columns" | "single-column";
+type ScheduleFormat = "social-cards" | "full-length";
 
 function dayHeight(day: ParadeSchedule["days"][number]) {
   return DAY_HEIGHT + day.parades.length * ROW_HEIGHT;
@@ -145,7 +147,8 @@ async function renderSchedule(
   return { png, width: canvas.width, height: canvas.height };
 }
 
-type ScheduleImage = { file: File; url: string; canShare: boolean; width: number; height: number };
+type ScheduleImage = { file: File; url: string; width: number; height: number; dateRange?: string };
+type ScheduleImages = { images: ScheduleImage[]; canShare: boolean; zipUrl?: string; zipName?: string };
 type Device = "ios" | "android" | "desktop";
 
 const deviceInstructions: Record<Device, string> = {
@@ -161,9 +164,9 @@ function getDevice(): Device {
   return "desktop";
 }
 
-function supportsFileShare(file: File) {
+function supportsFileShare(files: File[]) {
   try {
-    return typeof navigator.share === "function" && navigator.canShare?.({ files: [file] }) === true;
+    return typeof navigator.share === "function" && navigator.canShare?.({ files }) === true;
   } catch {
     return false;
   }
@@ -177,12 +180,13 @@ export function FullScheduleShare({
   const heading = useRef<HTMLHeadingElement>(null);
   const preview = useRef<HTMLDetailsElement>(null);
   const [customTitle, setCustomTitle] = useState("");
+  const [format, setFormat] = useState<ScheduleFormat>("social-cards");
   const [layout, setLayout] = useState<ScheduleLayout>("two-columns");
   const [scope, setScope] = useState<ScheduleScope>("upcoming");
   const [today, setToday] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [result, setResult] = useState<{ key: string; image?: ScheduleImage; error?: string } | null>(null);
+  const [result, setResult] = useState<{ key: string; data?: ScheduleImages; error?: string } | null>(null);
   const [sharing, setSharing] = useState(false);
   const [device, setDevice] = useState<Device>("desktop");
   const [nativeShare, setNativeShare] = useState(false);
@@ -195,11 +199,15 @@ export function FullScheduleShare({
   const imageDate = isRemaining ? today : "";
   const defaultTitle = schedule.shareGraphicTitle ?? CITY_PARADE_GRAPHIC_TITLE;
   const graphicTitle = customTitle.trim() || defaultTitle;
-  const imageKey = JSON.stringify([selectedScope, layout, imageDate, attempt, graphicTitle]);
-  const image = result?.key === imageKey ? result.image : undefined;
+  const social = format === "social-cards";
+  const imageKey = JSON.stringify([selectedScope, format, layout, imageDate, attempt, graphicTitle, scheduleUrl]);
+  const data = result?.key === imageKey ? result.data : undefined;
+  const image = !social ? data?.images[0] : undefined;
+  const cards = social ? data?.images : undefined;
+  const canShareImages = data?.canShare ?? false;
   const error = result?.key === imageKey ? result.error : undefined;
-  const preparing = !image && !error;
-  const imageStatus = error ?? (preparing ? "Preparing schedule image…" : "");
+  const preparing = !data && !error;
+  const imageStatus = error ?? (preparing ? (social ? "Preparing social cards…" : "Preparing schedule image…") : "");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -217,17 +225,35 @@ export function FullScheduleShare({
   useEffect(() => {
     if (!isOpen) return;
     let active = true;
-    let objectUrl: string | undefined;
+    const objectUrls: string[] = [];
+    const createUrl = (blob: Blob) => { const url = URL.createObjectURL(blob); objectUrls.push(url); return url; };
     async function prepare() {
       try {
         const selection = scheduleShareSelection(schedule, imageDate, selectedScope);
-        const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection, regional, graphicTitle);
-        const blob = await png;
-        if (!active) return;
         const label = selection.isRemaining ? `Remaining-Parades-${imageDate}` : "Parade-Schedule";
-        const file = new File([blob], `MG251-${schedule.season}-${regional ? "Regional-" : ""}${label}-${layout}.png`, { type: "image/png" });
-        objectUrl = URL.createObjectURL(blob);
-        setResult({ key: imageKey, image: { file, canShare: supportsFileShare(file), width, height, url: objectUrl } });
+        const baseName = `MG251-${schedule.season}-${regional ? "Regional-" : ""}${label}`;
+        if (social) {
+          const pages = paginateScheduleCards(selection.days);
+          if (!pages.length) throw new Error("No parades match this selection");
+          const blobs = await renderSocialScheduleCards(pages, graphicTitle, regional);
+          if (!active) return;
+          const files = blobs.map((blob, i) => new File([blob],
+            `${baseName}-Card-${String(i + 1).padStart(2, "0")}-of-${String(blobs.length).padStart(2, "0")}.png`, { type: "image/png" }));
+          const zip = files.length > 1 ? await zipScheduleCards(files).catch(() => undefined) : undefined;
+          if (!active) return;
+          const images = files.map((file, i) => ({
+            file, url: createUrl(file), width: SOCIAL_CARD_WIDTH, height: SOCIAL_CARD_HEIGHT, dateRange: pages[i].dateRange,
+          }));
+          setResult({ key: imageKey, data: {
+            images, canShare: supportsFileShare(files), zipUrl: zip ? createUrl(zip) : undefined, zipName: `${baseName}-Social-Cards.zip`,
+          } });
+        } else {
+          const { png, width, height } = await renderSchedule(schedule, scheduleUrl, layout, selection, regional, graphicTitle);
+          const blob = await png;
+          if (!active) return;
+          const file = new File([blob], `${baseName}-${layout}.png`, { type: "image/png" });
+          setResult({ key: imageKey, data: { images: [{ file, width, height, url: createUrl(blob) }], canShare: supportsFileShare([file]) } });
+        }
       } catch {
         if (active) setResult({ key: imageKey, error: "The image couldn’t be prepared. You can still share the schedule link." });
       }
@@ -236,9 +262,9 @@ export function FullScheduleShare({
     return () => {
       active = false;
       window.clearTimeout(timer);
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [isOpen, defaultTitle, graphicTitle, imageDate, imageKey, layout, regional, schedule, scheduleUrl, selectedScope]);
+  }, [isOpen, defaultTitle, graphicTitle, imageDate, imageKey, layout, regional, schedule, scheduleUrl, selectedScope, social]);
 
   function open() {
     setToday(mobileScheduleDate());
@@ -254,16 +280,16 @@ export function FullScheduleShare({
   }
 
   async function shareWithDevice() {
-    if (sharing || (!image?.canShare && !nativeShare)) return;
+    if (sharing || (!canShareImages && !nativeShare)) return;
     setSharing(true);
     setStatus("");
     try {
-      await navigator.share(image?.canShare
-        ? { files: [image.file], title: schedule.title }
+      await navigator.share(canShareImages && data
+        ? { files: data.images.map(({ file }) => file), title: schedule.title }
         : { url: scheduleUrl, title: schedule.title });
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
-        setStatus("Device sharing couldn’t open. Try Copy link or Download PNG.");
+        setStatus("Device sharing couldn’t open. Try Copy link or save the images below.");
       }
     } finally {
       setSharing(false);
@@ -288,7 +314,7 @@ export function FullScheduleShare({
   const message = encodeURIComponent(`${schedule.title}
 ${scheduleUrl}`);
   const destinations = [
-    { name: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+    { name: "Facebook (link)", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
     { name: "X", mark: "𝕏", href: `https://twitter.com/intent/tweet?text=${title}&url=${url}` },
     { name: "WhatsApp", icon: MessageCircle, href: `https://wa.me/?text=${message}` },
     { name: "Telegram", icon: Send, href: `https://t.me/share/url?url=${url}&text=${title}` },
@@ -299,8 +325,8 @@ ${scheduleUrl}`);
   const tileStyle = "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-parade-goldBright/35 bg-white/5 px-1 py-2 text-center text-sm font-semibold text-parade-goldSoft hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-parade-goldBright";
   const imageActionStyle = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-3 py-2 text-center text-sm font-semibold hover:bg-white/10 disabled:opacity-50";
   const nativeLabel = device === "desktop"
-    ? (image?.canShare ? "More options (image)" : "More options (link)")
-    : (image?.canShare ? "Share image with device" : "Share link with device");
+    ? (canShareImages ? (social ? "Share all cards" : "More options (image)") : "More options (link)")
+    : (canShareImages ? (social ? "Share all cards with device" : "Share image with device") : "Share link with device");
 
   return (
     <>
@@ -334,7 +360,15 @@ ${scheduleUrl}`);
                 <button type="button" className={actionStyle} onClick={() => void copyLink()}>
                   <Link2 className="h-4 w-4" aria-hidden="true" /> Copy link
                 </button>
-                {image ? (
+                {social ? (
+                  canShareImages ? <button type="button" className={actionStyle} disabled={sharing} onClick={() => void shareWithDevice()}>
+                    <Share2 className="h-4 w-4" aria-hidden="true" /> Share all cards
+                  </button> : data?.zipUrl ? <a href={data.zipUrl} download={data.zipName} className={actionStyle}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download all cards (ZIP)
+                  </a> : cards?.[0] ? <a href={cards[0].url} download={cards[0].file.name} className={actionStyle}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download card
+                  </a> : <button type="button" disabled className={actionStyle}>Preparing cards…</button>
+                ) : image ? (
                   <a href={image.url} download={image.file.name} className={actionStyle}>
                     <Download className="h-4 w-4" aria-hidden="true" /> Download image
                   </a>
@@ -351,6 +385,20 @@ ${scheduleUrl}`);
               )}
             </div>
             <section aria-label="Schedule image" className="space-y-3 rounded-xl border border-parade-goldBright/30 bg-black/15 p-3">
+              <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
+                Image format
+                <select value={format} disabled={sharing} className="min-h-11 max-w-full rounded-md border border-parade-goldBright/60 bg-parade-purpleDeep px-2 text-base text-white"
+                  onChange={(event) => {
+                    setResult(null);
+                    setFormat(event.currentTarget.value as ScheduleFormat);
+                  }}>
+                  <option value="social-cards">Facebook / Instagram cards (recommended)</option>
+                  <option value="full-length">Full-length schedule image</option>
+                </select>
+              </label>
+              <p className="text-sm text-parade-goldSoft">{social
+                ? "Save and post all 4:5 cards together on Facebook or Instagram to avoid one very tall schedule image."
+                : "One complete schedule image. Facebook may crop tall images in its feed; tap the image to see the entire schedule."}</p>
               <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
                 Image dates
                 <select
@@ -371,7 +419,7 @@ ${scheduleUrl}`);
               {seasonComplete
                 ? <p className="text-sm text-parade-goldSoft">Parade season has ended. You can still save the full-season schedule.</p>
                 : selectedScope === "upcoming" && <p className="text-sm text-parade-goldSoft">Past dates drop off at midnight Mobile time. Today’s parades stay on the image all day.</p>}
-              <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
+              {!social && <label className="flex flex-wrap items-center gap-2 text-sm font-bold">
                 Image layout
                 <select
                   value={layout}
@@ -387,7 +435,7 @@ ${scheduleUrl}`);
                   <option value="two-columns">Two columns</option>
                   <option value="single-column">Single column (larger text)</option>
                 </select>
-              </label>
+              </label>}
               <div className="flex flex-wrap gap-2">
                 {image && (
                   <a href={image.url} target="_blank" rel="noopener" className={imageActionStyle}>
@@ -399,11 +447,15 @@ ${scheduleUrl}`);
                     <Download className="h-4 w-4" aria-hidden="true" /> Download overview card
                   </a>
                 )}
-                {!image && !preparing && (
+                {!data && !preparing && (
                   <button type="button" className={imageActionStyle} onClick={() => setAttempt((value) => value + 1)}>Retry image</button>
                 )}
               </div>
               {image && <p className="text-sm text-parade-goldSoft">{deviceInstructions[device]}</p>}
+              {cards && <p className="text-sm text-parade-goldSoft">
+                Save {cards.length === 1 ? "the card" : `all ${cards.length} cards`}, then select {cards.length === 1 ? "it" : "them in order"} when creating your Facebook or Instagram photo post.
+                {device === "ios" ? " Open each image and press and hold to save it to Photos." : ""}
+              </p>}
               <p role="status" className={imageStatus ? "text-sm text-parade-goldSoft" : "sr-only"}>{imageStatus}</p>
               <label className="block space-y-1 text-sm">
                 <span className="block font-bold">Custom image title <span className="font-normal text-parade-goldSoft">(optional)</span></span>
@@ -424,7 +476,32 @@ ${scheduleUrl}`);
                 />
               </label>
               <p id="mg251-custom-image-title-help" className="text-sm text-parade-goldSoft">Up to 60 characters. Leave blank to use the default. Applies only to the schedule image, not the shared link or overview card.</p>
-              <details ref={preview} className="rounded-md border border-white/20 p-2">
+              {social ? (
+                cards && <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-parade-goldSoft">{cards.length} {cards.length === 1 ? "card" : "cards"} · 1080 × 1350 each</p>
+                    {data?.zipUrl && canShareImages && <a href={data.zipUrl} download={data.zipName} className={imageActionStyle}>Download ZIP</a>}
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {cards.map((card, index) => (
+                      <div key={card.file.name} className="min-w-0 rounded-lg border border-parade-goldBright/30 p-2">
+                        <p className="text-sm font-bold text-parade-goldSoft">Card {index + 1} of {cards.length}</p>
+                        <p className="mb-2 text-xs text-parade-goldSoft">{card.dateRange}</p>
+                        <a href={card.url} target="_blank" rel="noopener" aria-label={`Open card ${index + 1}: ${card.dateRange}`}>
+                          <Image src={card.url} alt={`${graphicTitle}, ${card.dateRange}, card ${index + 1} of ${cards.length}`}
+                            width={card.width} height={card.height} unoptimized className="mx-auto h-auto w-full max-w-[270px] rounded object-contain" />
+                        </a>
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          <a href={card.url} download={card.file.name} className={imageActionStyle} aria-label={`Download card ${index + 1}`}>
+                            <Download className="h-4 w-4" aria-hidden="true" /> Download
+                          </a>
+                          <a href={card.url} target="_blank" rel="noopener" className={imageActionStyle} aria-label={`Open card ${index + 1} image`}>Open</a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : <details ref={preview} className="rounded-md border border-white/20 p-2">
                 <summary className="cursor-pointer text-sm font-bold text-parade-goldSoft">Preview schedule image</summary>
                 {image ? (
                   <Image
@@ -438,7 +515,7 @@ ${scheduleUrl}`);
                 ) : (
                   <p className="mt-2 text-sm text-parade-goldSoft">{error ? "Preview unavailable." : "Updating preview…"}</p>
                 )}
-              </details>
+              </details>}
             </section>
             <details className="rounded-xl border border-parade-goldBright/30 p-3" aria-label="Social sharing">
               <summary className="cursor-pointer text-sm font-bold text-parade-goldSoft">More sharing options</summary>
@@ -461,14 +538,15 @@ ${scheduleUrl}`);
                   <a href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" className="inline-block font-semibold underline">Open Messenger</a>
                 )}
                 <div id="full-schedule-instagram" hidden={!instagramHelp} className="space-y-2">
-                  <p>{device === "ios"
+                  <p>{social ? "Save all cards above, then select them in order in an Instagram multi-photo post."
+                    : device === "ios"
                     ? "Save the image to Photos, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."
                     : "Download the image, then open Instagram and upload it. Instagram may crop the tall schedule to fit a post."}</p>
                   {image && (device === "ios"
                     ? <a href={image.url} target="_blank" rel="noopener" className="inline-block font-semibold underline">Open image to save for Instagram</a>
                     : <a href={image.url} download={image.file.name} className="inline-block font-semibold underline">Download for Instagram</a>)}
                 </div>
-                {(image?.canShare || nativeShare) && (
+                {(canShareImages || nativeShare) && (
                   <button type="button" className={imageActionStyle} onClick={() => void shareWithDevice()} disabled={sharing}>
                     <Share2 className="h-4 w-4" aria-hidden="true" /> {nativeLabel}
                   </button>
