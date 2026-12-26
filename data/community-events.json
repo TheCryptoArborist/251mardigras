@@ -1271,5 +1271,41 @@
     "venueAddress": "Bienville Square (countdown and navigation); MoonPie Drop at the RSA Trustmark Building",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bienville%20Square%2C%20Mobile%2C%20AL",
     "description": "Join the Main Stage countdown and watch Mobile’s signature MoonPie drop as the clock reaches midnight, welcoming 2027. Directions lead to Bienville Square for the countdown. Times are Central and subject to change; check the official schedule before attending."
+  },
+  {
+    "status": "approved",
+    "title": "MAMGA Regal Magazine Release",
+    "organization": "Mobile Area Mardi Gras Association (MAMGA)",
+    "eventType": "Celebration",
+    "startDateTime": "2027-01-02T16:00:00-06:00",
+    "venueName": "The Locale",
+    "venueAddress": "4128 Government Blvd.",
+    "cityStateZip": "Mobile, AL",
+    "description": "MAMGA will introduce its 2027 royal courts and grand marshal at the Regal Magazine release. Dressy attire is requested. Tickets will be available at the door and admission includes a copy of the magazine.",
+    "slug": "mamga-regal-magazine-release-2027",
+    "id": "mamga-regal-magazine-release-2027",
+    "endDateTime": "2027-01-02T23:59:59-06:00",
+    "endTimeUnconfirmed": true,
+    "cost": "Tickets at the door",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Locale%2C%204128%20Government%20Blvd%2C%20Mobile%2C%20AL",
+    "organizationLogoUrl": "/images/profile-studio/societies/elexis-i-motorcade.webp"
+  },
+  {
+    "status": "approved",
+    "title": "Saraland Mardi Gras Tree Lighting",
+    "organization": "Krewe of Sparta (participating)",
+    "eventType": "Celebration",
+    "startDateTime": "2027-01-14T17:30:00-06:00",
+    "venueName": "Saraland Town Center Park",
+    "venueAddress": "East side of U.S. 43, just north of Second Avenue",
+    "cityStateZip": "Saraland, AL",
+    "description": "Join the Krewe of Sparta for Saraland’s fourth annual Mardi Gras tree lighting. The outdoor celebration takes place before the City Council meeting. Admission is free.",
+    "slug": "saraland-mardi-gras-tree-lighting-2027",
+    "id": "saraland-mardi-gras-tree-lighting-2027",
+    "endDateTime": "2027-01-14T23:59:59-06:00",
+    "endTimeUnconfirmed": true,
+    "cost": "Free admission",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Saraland%20Town%20Center%20Park%2C%20Saraland%2C%20AL",
+    "organizationLogoUrl": "/images/profile-studio/societies/krewe-of-sparta.webp"
   }
 ]
