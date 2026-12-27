@@ -44,3 +44,16 @@ test("ZIP includes independent files and valid directory records", async () => {
   assert.equal(view.getUint32(centralOffset, true), 0x02014b50);
   assert.equal(zip.type, "application/zip");
 });
+
+test("regional parades include the corrected Saraland start and both pet parades", () => {
+  const days = getLocationSchedule(ALL_PARADE_LOCATIONS).days;
+  for (const [date, name, time] of [
+    ["2027-02-06", "Krewe of Sparta", "12:00 PM"],
+    ["2027-01-30", "Mystic Mutts of Revelry", "3:00 PM"],
+    ["2027-02-08", "MoonPies on Main Kid and Pet Parade", "4:00 PM"],
+    ["2027-02-08", "MoonPies on Main Float Parade", "6:00 PM"],
+  ]) {
+    const matches = days.find(day => day.date === date)?.parades.filter(p => p.name === name);
+    assert.deepEqual(matches?.map(p => p.time), [time]);
+  }
+});

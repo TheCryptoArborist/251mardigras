@@ -80,9 +80,9 @@
     "status": {
       "date": "published_listing",
       "time": "published_listing",
-      "route": "tba"
+      "route": "organizer_published"
     },
-    "route": "Dauphin Island Water Tower Plaza",
+    "route": "Water Tower Plaza, north on LeMoyne, right on Chaumont, right on Key, right on Bienville back to the water tower",
     "sources": [
       "https://www.eventbrite.com/e/mystic-krewe-of-salty-paws-pet-parade-2027-tickets-2006751951106?aff=ebdssbdestsearch",
       "https://mobilemask.com/mobile-mardi-gras/events/"
@@ -133,10 +133,11 @@
     "status": {
       "date": "published_listing",
       "time": "published_listing",
-      "route": "tba"
+      "route": "partial"
     },
-    "route": "",
+    "route": "School staging area to Highway 59 at 15th Street, then toward Beach Boulevard",
     "sources": [
+      "https://www.gulfshores.com/events-calendar/community/pleasure-island-revelers-mardi-gras-parade/",
       "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
     ],
@@ -195,6 +196,23 @@
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
     ],
     "note": "Matching published date and time in two guides. No 2027 city route notice verified."
+  },
+  {
+    "id": "fairhope-mystic-mutts-of-revelry-2027",
+    "name": "Mystic Mutts of Revelry",
+    "date": "2027-01-30",
+    "time": "15:00",
+    "location": "Fairhope",
+    "status": {
+      "date": "organizer_published",
+      "time": "organizer_published",
+      "route": "venue_published"
+    },
+    "route": "Fairhoper’s Community Park, downtown Fairhope",
+    "sources": [
+      "https://www.havenforanimals.org/mardi-gras-pet-parade-mmor-2027/"
+    ],
+    "note": "The Haven’s Mardi Gras walking pet parade."
   },
   {
     "id": "fairhope-knights-of-ecor-rouge-2027",
@@ -274,6 +292,25 @@
     "note": "Mobile Mask groups both Prichard organizations under noon. Keep the grouping rather than promising separate start times."
   },
   {
+    "id": "saraland-krewe-of-sparta-2027",
+    "name": "Krewe of Sparta",
+    "date": "2027-02-06",
+    "time": "12:00",
+    "location": "Saraland",
+    "status": {
+      "date": "published_listing",
+      "time": "published_listing",
+      "route": "partial"
+    },
+    "route": "Highway 43",
+    "sources": [
+      "https://www.facebook.com/groups/310358539454000/?multi_permalinks=2519480835208415",
+      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
+      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
+    ],
+    "note": "The December 12 Saraland Mardi Gras Association recruitment post gives noon on Highway 43. Full route pending."
+  },
+  {
     "id": "mullet-point-krewe-of-mullet-mates-2027",
     "name": "Krewe of Mullet Mates",
     "date": "2027-02-06",
@@ -346,24 +383,6 @@
       "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
     ],
     "note": "Matching published date and time in two guides. No 2027 city route notice verified."
-  },
-  {
-    "id": "saraland-krewe-of-sparta-2027",
-    "name": "Krewe of Sparta",
-    "date": "2027-02-06",
-    "time": "19:00",
-    "location": "Saraland",
-    "status": {
-      "date": "published_listing",
-      "time": "published_listing",
-      "route": "tba"
-    },
-    "route": "",
-    "sources": [
-      "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/",
-      "https://mobilemask.com/mobile-mardi-gras/parade-routes/"
-    ],
-    "note": "Mobile Mask shows a map. No 2027 city or organizer route notice verified. Do not carry over the prior year’s route."
   },
   {
     "id": "prichard-prichard-carnival-association-2027",
@@ -467,6 +486,24 @@
     "route": "",
     "sources": [
       "https://mobilemask.com/mobile-mardi-gras/parade-schedule-routes/"
+    ],
+    "note": ""
+  },
+  {
+    "id": "orange-beach-moonpies-on-main-kid-and-pet-parade-2027",
+    "name": "MoonPies on Main Kid and Pet Parade",
+    "date": "2027-02-08",
+    "time": "16:00",
+    "location": "Orange Beach",
+    "status": {
+      "date": "city_announced",
+      "time": "city_announced",
+      "route": "venue_published"
+    },
+    "route": "Main Street at The Wharf",
+    "sources": [
+      "https://orangebeachal.gov/427/Mardi-Gras",
+      "https://www.gulfshores.com/attraction/mardi-gras/"
     ],
     "note": ""
   },

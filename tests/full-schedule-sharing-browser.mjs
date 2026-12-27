@@ -203,7 +203,7 @@ try {
   assert.equal(await chooseLocation("Dauphin Island").getAttribute("aria-pressed"), "false");
   await Promise.all([regionalPage.waitForURL(/locations=orange-beach/), chooseLocation("Orange Beach").click()]);
   await regionalPage.getByTestId("parade-location-summary").getByText("Orange Beach", { exact: true }).waitFor();
-  assert.equal(await listings.count(), 3);
+  assert.equal(await listings.count(), 4);
   const officialMap = "https://www.orangebeachal.gov/ImageRepository/Document?documentId=6357";
   for (const parade of ["Mystics of Pleasure with The Marshals", "Orange Beach Mardi Gras Parade"]) {
     const map = listings.getByRole("link", { name: `Official route map for ${parade}`, exact: true });
@@ -218,11 +218,11 @@ try {
   await regionalPage.getByTestId("parade-location-summary").getByText("City of Mobile", { exact: true }).waitFor();
   await Promise.all([regionalPage.waitForURL(/locations=dauphin-island$/), chooseLocation("Dauphin Island").click()]);
   await regionalPage.getByTestId("parade-location-summary").getByText("Dauphin Island", { exact: true }).waitFor();
-  assert.equal(await listings.count(), 3);
+  assert.equal(await listings.count(), 4);
   await Promise.all([regionalPage.waitForURL(/locations=dauphin-island,saraland$/), chooseLocation("Saraland").click()]);
   await regionalPage.getByTestId("parade-location-summary").getByText("Dauphin Island · Saraland", { exact: true }).waitFor();
   await listings.first().waitFor();
-  assert.equal(await listings.count(), 4);
+  assert.equal(await listings.count(), 5);
   assert.equal(await listings.getByText("Conde Cavaliers").count(), 0);
   assert.equal(await listings.getByText("Krewe of Sparta").count(), 1);
   assert.equal(await listings.getByRole("link", { name: /Official route map/ }).count(), 0);
@@ -236,13 +236,13 @@ try {
   assert.equal(copiedLink, `${canonical}?locations=dauphin-island,saraland`);
   const reopened = await region.newPage();
   await reopened.goto(copiedLink.replace("https://mg251.xyz", origin), { waitUntil: "domcontentloaded" });
-  assert.equal(await reopened.locator("#quick-parade-schedule article").count(), 4);
-  assert.match(await reopened.getByTestId("parade-location-summary").textContent(), /Dauphin Island · Saraland · 4 parades/);
+  assert.equal(await reopened.locator("#quick-parade-schedule article").count(), 5);
+  assert.match(await reopened.getByTestId("parade-location-summary").textContent(), /Dauphin Island · Saraland · 5 parades/);
   await reopened.close();
   const lines = await regionalPage.evaluate(() => window.shareCanvasText);
   assert(lines.includes("Mobile Area Mardi Gras Parades"));
   assert(lines.some((line) => line.includes("1:00 PM") && line.includes("Dauphin Island")));
-  assert(lines.some((line) => line.includes("7:00 PM") && line.includes("Saraland")));
+  assert(lines.some((line) => line.includes("12:00 PM") && line.includes("Saraland")));
   assert(!lines.some((line) => line.includes("Conde Cavaliers")));
   const pngDownload = regionalPage.waitForEvent("download");
   await downloadRegional.click();
@@ -257,12 +257,12 @@ try {
   await regionalDialog.getByRole("button", { name: "Close schedule sharing" }).click();
   await chooseLocation("Select all").click();
   await regionalPage.getByTestId("parade-location-summary").getByText("16 locations", { exact: true }).waitFor();
-  assert.equal(await listings.count(), 75);
+  assert.equal(await listings.count(), 78);
   assert.equal(await listings.getByText("Listing sources", { exact: true }).count(), 0);
   assert(await listings.getByText("Route TBA", { exact: true }).count() > 0);
   assert.equal(await listings.getByText("Conde Cavaliers").count(), 1);
   assert.equal(await listings.getByText("Time TBA", { exact: true }).count(), 3);
-  assert.equal(await listings.getByText("Mystic Krewe of Salty Paws Pet Parade", { exact: true }).count(), 0);
+  assert.equal(await listings.getByText("Mystic Krewe of Salty Paws Pet Parade", { exact: true }).count(), 1);
   await regionalPage.getByRole("button", { name: "Share this schedule", exact: true }).click();
   await regionalDialog.getByRole("link", { name: "Download image", exact: true }).waitFor();
   await regionalPage.evaluate(() => { window.shareCanvasText = []; });
