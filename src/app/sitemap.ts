@@ -14,6 +14,7 @@ import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
 const paradeSchedule = paradeSchedule2027 as ParadeSchedule;
 
 const staticRoutes: MetadataRoute.Sitemap = [
+  { url: absoluteUrl("/news"), changeFrequency: "daily", priority: 0.9 },
   { url: absoluteUrl("/balls"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/kingcakeoff"), changeFrequency: "weekly", priority: 0.8 },
   { url: absoluteUrl("/"), lastModified: new Date(BOWL_CANCELLATION.startsAt), changeFrequency: "daily", priority: 1 },

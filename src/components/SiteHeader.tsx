@@ -9,6 +9,7 @@ import { SITE_BRAND_NAME, SITE_LOGO_ALT, SITE_LOGO_PATH } from "@/lib/brand";
 
 const primaryItems = [
   { href: "/schedule", label: "Schedule", mobileLabel: "Parade Schedule" },
+  { href: "/news", label: "News", mobileLabel: "Mardi Gras News" },
   { href: "/events", label: "Events", mobileLabel: "Community Events" },
   { href: "/balls", label: "Balls", mobileLabel: "Mardi Gras Balls" },
   { href: "/watch", label: "Watch", mobileLabel: "Watch Parades" }
@@ -140,11 +141,13 @@ export function SiteHeader() {
             <Image src={SITE_LOGO_PATH} alt={SITE_LOGO_ALT} width={48} height={48} className="h-full w-full object-contain" priority />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-base font-black leading-tight tracking-tight sm:text-lg">{SITE_BRAND_NAME}</span>
+            <span className="block text-base font-black tracking-tight min-[480px]:hidden">MG251</span>
+            <span className="hidden truncate text-base font-black leading-tight tracking-tight min-[480px]:block sm:text-lg">{SITE_BRAND_NAME}</span>
             <span className="hidden truncate text-xs font-medium text-purple-100 sm:block">Your guide to Mobile Mardi Gras</span>
           </span>
         </Link>
 
+        <Link className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-full bg-parade-goldBright px-3 text-sm font-black text-parade-purpleDeep focus-visible:outline-offset-4 xl:hidden" href="/news" onClick={closeMenus} aria-current={currentDestination("/news")}>News</Link>
         <details ref={(node) => { menusRef.current.mobile = node; }} onToggle={handleToggle} className="group/mobile-menu shrink-0 xl:hidden">
           <summary aria-controls="mobile-site-navigation" className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-parade-gold/40 bg-white/10 px-3 py-2 text-sm font-black text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parade-gold [&::-webkit-details-marker]:hidden">
             <Menu className="h-4 w-4 group-open/mobile-menu:hidden" aria-hidden="true" />
@@ -176,7 +179,7 @@ export function SiteHeader() {
 
         <nav ref={desktopNavRef} className="hidden shrink-0 items-center gap-1 text-sm font-semibold xl:flex" aria-label="Primary navigation">
           {primaryItems.map((item) => (
-            <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={currentDestination(item.href)} data-active={isActiveDestination(item.href)} className={desktopLinkClasses}>
+            <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={currentDestination(item.href)} data-active={isActiveDestination(item.href)} className={item.href === "/news" ? "inline-flex min-h-11 items-center rounded-full bg-parade-goldBright px-4 font-black text-parade-purpleDeep hover:bg-parade-goldSoft focus-visible:outline-offset-4 aria-[current=page]:underline" : desktopLinkClasses}>
               {item.label}
             </Link>
           ))}

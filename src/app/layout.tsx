@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SocialClickTracker } from "@/components/SocialClickTracker";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DEFAULT_SITE_DESCRIPTION, DEFAULT_SITE_TITLE, organizationJsonLd, jsonLdScript, SITE_NAME, SITE_URL, websiteJsonLd } from "@/lib/seo";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-xl focus:bg-parade-goldBright focus:px-4 focus:py-3 focus:font-bold focus:text-parade-purpleDeep focus:shadow-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-parade-purpleDeep">
           Skip to content
         </a>
+        <SocialClickTracker />
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="scroll-mt-24">{children}</main>
         <SiteFooter />

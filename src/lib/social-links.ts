@@ -1,16 +1,17 @@
+export const FACEBOOK_PAGE = "https://www.facebook.com/mardigrasmobileal/";
 export const MG251_YOUTUBE_HANDLE = "@MobileMardiGras";
 
 export const MG251_SOCIAL_LINKS = [
   {
-    label: "YouTube",
-    href: `https://www.youtube.com/${MG251_YOUTUBE_HANDLE}?sub_confirmation=1`,
-    action: "Subscribe",
+    label: "Facebook",
+    href: FACEBOOK_PAGE,
+    action: "Follow",
     featured: true
   },
   {
-    label: "Facebook",
-    href: "https://m.facebook.com/mardigrasmobileal/",
-    action: "Follow",
+    label: "YouTube",
+    href: `https://www.youtube.com/${MG251_YOUTUBE_HANDLE}?sub_confirmation=1`,
+    action: "Subscribe",
     featured: true
   },
   {

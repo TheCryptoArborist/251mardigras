@@ -1,5 +1,6 @@
 "use client";
 
+import { CoverageLink } from "@/components/NewsLinks";
 import { ArrowUp, CalendarPlus, ChevronDown, Clock3, ExternalLink, MapPinned, Share2, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -260,6 +261,7 @@ export function ScheduleRouteViewer({
               <p className="mt-1 text-sm font-semibold text-parade-goldSoft">{shareSchedule.displayDateRange} <span className="text-purple-100">· Central time</span></p>
             </div>
           </div>
+          <CoverageLink />
           {locationIds && <div className="mt-3"><ParadeLocationFilter ids={locationIds} /></div>}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-white/20 pt-2.5">
             <p className="min-w-0 text-sm leading-5 text-purple-100" role="status" aria-atomic="true" data-testid="parade-location-summary">

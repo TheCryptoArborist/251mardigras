@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { CoverageLink } from "@/components/NewsLinks";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -110,6 +111,7 @@ export default function EtruscansMysticSocietyPage() {
                 ))}
               </div>
 
+              <CoverageLink society />
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href={officialWebsiteUrl}

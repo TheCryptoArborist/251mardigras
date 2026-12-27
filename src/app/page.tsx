@@ -27,8 +27,7 @@ import { homepageAnnouncementMode } from "@/lib/announcement-policy";
 import { BOWL_CANCELLATION, isBowlCancellationNoticeActive } from "@/lib/homepage-cancellation-notice";
 import { createPageMetadata, DEFAULT_SITE_TITLE } from "@/lib/seo";
 import { VisitorCounter } from "@/components/VisitorCounter";
-import { SocialBrandIcon } from "@/components/SocialBrandIcon";
-import { MG251_SOCIAL_LINKS } from "@/lib/social-links";
+import { HomeNews, SocialLinksStrip } from "@/components/NewsLinks";
 import { BUY_ME_COFFEE_URL, PATREON_SUPPORT_URL, YOUTUBE_SUPPORTER_URL } from "@/lib/seed-data";
 import paradeSchedule2027 from "../../data/parade-schedule-2027.json";
 
@@ -136,6 +135,7 @@ export default async function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-7 sm:space-y-10 sm:px-6 sm:py-10 lg:px-8">
+        <HomeNews />
         <section aria-labelledby="plan-visit-heading">
           <h2 id="plan-visit-heading" className="text-xl font-bold leading-tight text-white sm:text-2xl">
             Plan Your Visit
@@ -188,52 +188,6 @@ export default async function HomePage() {
         <VisitorCounter />
       </div>
     </div>
-  );
-}
-
-function SocialLinksStrip() {
-  return (
-    <section aria-labelledby="homepage-follow-heading">
-      <h3 id="homepage-follow-heading" className="text-sm font-black text-parade-goldBright sm:text-base">
-        Follow Mobile Mardi Gras
-      </h3>
-      <p className="mt-1 text-xs leading-5 text-purple-100">
-        Parade videos, live coverage, and updates on your favorite platform.
-      </p>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        {MG251_SOCIAL_LINKS.filter((link) => link.featured).map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex min-h-14 items-center justify-center gap-2.5 rounded-xl border border-parade-gold/60 bg-parade-gold/15 px-3 py-2.5 text-parade-goldBright transition hover:border-parade-goldBright hover:bg-parade-goldBright hover:text-parade-purpleDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright"
-            aria-label={`${link.label} ${link.action} (opens in a new tab)`}
-          >
-            <span className="shrink-0"><SocialBrandIcon platform={link.label} /></span>
-            <span className="text-left">
-              <span className="block text-sm font-black">{link.label}</span>
-              <span className="block text-xs font-semibold text-purple-100 group-hover:text-parade-purpleDark">{link.action}</span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {MG251_SOCIAL_LINKS.filter((link) => !link.featured).map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-parade-gold/35 bg-parade-purpleDeep/70 px-2.5 py-2 text-xs font-bold text-white transition hover:border-parade-goldBright hover:bg-parade-goldBright hover:text-parade-purpleDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parade-goldBright"
-            aria-label={`${link.action} on ${link.label} (opens in a new tab)`}
-          >
-            <SocialBrandIcon platform={link.label} />
-            <span>{link.label}</span>
-          </a>
-        ))}
-      </div>
-    </section>
   );
 }
 

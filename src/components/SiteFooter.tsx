@@ -1,5 +1,6 @@
 "use client";
 
+import { MG251_SOCIAL_LINKS as socialLinks } from "@/lib/social-links";
 import Link from "next/link";
 import { ExternalLink, HeartHandshake } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -11,34 +12,12 @@ const FACEBOOK_SUPPORTER_URL =
   "https://www.facebook.com/mardigrasmobileal/support/?surface=page_top_cta_button&entrypoint_surface=page_top_cta_button";
 
 const footerLinks = [
+  { label: "News", href: "/news" },
   { label: "Schedule", href: "/schedule" },
   { label: "Events", href: "/events" },
   { label: "Balls", href: "/balls" },
   { label: "Arcade", href: "/play" },
   { label: "Profile Studio", href: "/profile-studio" }
-];
-
-const socialLinks = [
-  {
-    label: "Facebook",
-    href: "https://m.facebook.com/mardigrasmobileal/"
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/mardi_gras_mobile_alabama"
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@MobileMardiGras?sub_confirmation=1"
-  },
-  {
-    label: "TikTok",
-    href: "https://www.tiktok.com/@mobilemardigras"
-  },
-  {
-    label: "X",
-    href: "https://x.com/MobMardiGras"
-  }
 ];
 
 const supportLinks = [
