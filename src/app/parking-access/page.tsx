@@ -97,10 +97,10 @@ function ParadeDayAccess() {
         <article id="snasy-beads-and-bowl" aria-labelledby="snasy-beads-and-bowl-title" className="scroll-mt-28 rounded-2xl border border-parade-gold/35 bg-white p-4 lg:col-span-2">
           <p className="inline-flex items-center gap-2 rounded-full bg-parade-goldSoft px-2.5 py-1 text-xs font-black text-parade-purpleDark"><Accessibility className="h-4 w-4" aria-hidden="true" /> Free accessibility support from SNASY</p>
           <h3 id="snasy-beads-and-bowl-title" className="mt-2 text-xl font-black text-parade-purpleDark">SNASY Beads &amp; Bowl · January 29–31, 2027</h3>
-          <p className="mt-2 text-base leading-6 text-parade-muted">SNASY offers free accessibility support for families in downtown Mobile, including accessible family restrooms and an adult changing station. Registration is optional. Registered families get priority for available accessible parking and parade viewing, but spaces are not guaranteed.</p>
-          <p className="mt-2 text-sm leading-6 text-parade-muted">Check with SNASY for final parking directions and station hours. For other parade dates, ask Mobile 311 or contact your venue about drop-off and step-free access.</p>
+          <p className="mt-2 text-base leading-6 text-parade-muted">SNASY offers free accessibility support for families in downtown Mobile, including accessible family restrooms and an adult changing station. SNASY asks individuals with disabilities and their families to <strong>register before January 15, 2027</strong> for weekend support and free Senior Bowl game tickets. Registered families get priority for available accessible parking and parade viewing, but spaces are not guaranteed.</p>
+          <p className="mt-2 text-sm leading-6 text-parade-muted">Check with SNASY for walk-up questions, game ticket details, final parking directions and station hours. For other parade dates, ask Mobile 311 or contact your venue about drop-off and step-free access.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <OfficialLink href={SNASY_MOBILE_URL}>SNASY details &amp; optional registration</OfficialLink>
+            <OfficialLink href={SNASY_MOBILE_URL}>SNASY details &amp; registration</OfficialLink>
             <OfficialLink href={CITY_HELP_URL}>Ask Mobile 311</OfficialLink>
           </div>
         </article>
