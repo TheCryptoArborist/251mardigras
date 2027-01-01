@@ -21,3 +21,4 @@ prisma/dev.db-journal
 
 # Local browser QA captures
 /artifacts/
+/public/sitemap.txt

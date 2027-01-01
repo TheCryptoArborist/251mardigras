@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/write-text-sitemap.ts",
     "build": "next build",
     "lint": "eslint . --max-warnings=0",
     "postinstall": "prisma generate",
