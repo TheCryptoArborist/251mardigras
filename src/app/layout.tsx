@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: DEFAULT_SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   verification: {
+    other: { "msvalidate.01": "C5E9190758DB76BF72A3593D2E1A0AB0" },
     google: "0SvONRmFGTty4cSAExc_nbc4v8YyoRTILYuOtbFvAMI"
   },
   alternates: {

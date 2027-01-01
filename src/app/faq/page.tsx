@@ -23,19 +23,19 @@ export default function VisitorAnswers() {
   };
   const crumbs = breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: title, path: "/faq" }]);
   return (
-    <article className="mx-auto max-w-3xl px-5 py-10 text-white">
+    <article className="mx-auto max-w-3xl px-5 py-10 text-parade-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([faq, crumbs])} />
-      <Link href="/" className="font-bold text-parade-goldSoft hover:underline">MG251 · Mobile, Alabama</Link>
+      <Link href="/" className="font-bold text-parade-purple underline underline-offset-4">MG251 · Mobile, Alabama</Link>
       <h1 className="mt-3 text-3xl font-black sm:text-5xl">{title}</h1>
-      <p className="my-4 text-purple-100">MG251 is an independent guide. All times are Central. Check the city and organizer notices for changes before you head out.</p>
+      <p className="my-4 text-parade-ink">MG251 is an independent guide. All times are Central. Check the city and organizer notices for changes before you head out.</p>
       <nav aria-label="Jump to a question" className="mb-6 flex flex-wrap gap-2">
-        {answers.map(a => <a key={a.id} href={`#${a.id}`} className="rounded-full bg-parade-goldBright px-4 py-2 text-sm font-bold capitalize text-parade-purpleDeep hover:underline">{a.id.replaceAll("-", " ")}</a>)}
+        {answers.map(a => <a key={a.id} href={`#${a.id}`} className="rounded-full bg-parade-goldBright inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold capitalize text-parade-purpleDeep hover:underline">{a.id.replaceAll("-", " ")}</a>)}
       </nav>
       {answers.map(({ id, question, answer, links }) => (
-        <section key={id} id={id} className="scroll-mt-28 border-t border-white/20 py-6">
+        <section key={id} id={id} className="scroll-mt-28 border-t border-parade-muted/50 py-6">
           <h2 className="text-xl font-black">{question}</h2>
-          <p className="mt-2 leading-7 text-purple-100">{answer}</p>
-          <ul className="mt-3 space-y-2 text-sm font-bold leading-6 text-parade-goldSoft">
+          <p className="mt-2 leading-7 text-parade-ink">{answer}</p>
+          <ul className="mt-3 space-y-2 text-sm font-bold leading-6 text-parade-purple">
             {links.map(l => <li key={l.href}><Link href={l.href} prefetch={false} className="underline underline-offset-4">{l.label}</Link></li>)}
           </ul>
         </section>
