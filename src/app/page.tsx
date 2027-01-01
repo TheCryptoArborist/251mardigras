@@ -1,3 +1,4 @@
+import { seasonAnswer } from "@/lib/mobile-answers";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -111,7 +112,8 @@ export default async function HomePage() {
               <span className="block">Mobile Mardi Gras</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm font-semibold leading-6 text-purple-100 sm:text-base">
-              Find parade schedules, route maps, community events, and balls.
+              {seasonAnswer}{" "}
+              <Link href="/faq" className="font-bold text-parade-goldSoft underline underline-offset-4">Mobile Mardi Gras FAQ</Link>
             </p>
             <HomepageParadeCountdown events={paradeEvents} initialNow={now.getTime()} mardiGrasDay={paradeSchedule2027.mardiGrasDay} />
             <nav aria-label="Start planning" className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">

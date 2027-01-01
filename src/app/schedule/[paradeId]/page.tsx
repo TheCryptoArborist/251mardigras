@@ -52,6 +52,7 @@ export async function generateMetadata({ params, searchParams }: ParadePageProps
 
   return {
     ...metadata,
+    description: `${event.name} in Mobile, Alabama is scheduled for ${event.weekdayDateLabel} at ${event.timeLabel} on ${event.route}. See parade details and route information.`,
     openGraph: {
       ...metadata.openGraph,
       url: absoluteUrl(`/schedule/${event.paradeId}?at=${snapshot.at}`),
@@ -97,6 +98,9 @@ function paradeJsonLd(parade: (typeof parades)[number]["parade"], date: string) 
   return {
     "@context": "https://schema.org",
     "@type": "Event",
+    "@id": absoluteUrl(`/schedule/${parade.id}#event`),
+    description: `${parade.name} is scheduled for ${parade.time} Central on ${parade.route} in Mobile, Alabama. ${parade.routeNote ?? ""}`.trim(),
+    subjectOf: { "@type": "WebPage", url: parade.sourceUrl || schedule.source.url },
     name: parade.name,
     startDate: event.startsAt === null ? event.date : new Date(event.startsAt).toISOString(),
     eventStatus: "https://schema.org/EventScheduled",

@@ -4,6 +4,7 @@ import { CoverageLink } from "@/components/NewsLinks";
 import { ArrowUp, CalendarPlus, ChevronDown, Clock3, ExternalLink, MapPinned, Share2, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { MlkConstructionAdvisory } from "@/components/MlkConstructionAdvisory";
@@ -257,8 +258,18 @@ export function ScheduleRouteViewer({
         <section className="rounded-2xl border border-parade-goldBright/65 bg-gradient-to-br from-parade-purpleDeep via-parade-purpleDark to-parade-purple p-3.5 shadow-civic sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
             <div>
-              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-black leading-tight tracking-tight text-white focus:outline-none sm:text-4xl">{locationIds ? "2027 Mardi Gras Parade Schedule" : schedule.title}</h1>
-              <p className="mt-1 text-sm font-semibold text-parade-goldSoft">{shareSchedule.displayDateRange} <span className="text-purple-100">· Central time</span></p>
+              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-black leading-tight tracking-tight text-white focus:outline-none sm:text-4xl">
+                {focusedParade ? `${focusedParade.name} • Mobile Mardi Gras ${schedule.season}` : cityOnly ? schedule.title : "2027 Mardi Gras Parade Schedule"}
+              </h1>
+              <p className="mt-1 text-sm font-semibold text-parade-goldSoft">
+                {focusedParade ? (
+                  <>
+                    {focusedParade.name} is scheduled for <time dateTime={focusedParade.day.date}>{focusedParade.day.label}, {schedule.season}</time> at {focusedParade.time} Central on {focusedParade.route} in Mobile, Alabama.{" "}
+                    <a className="underline" href={focusedParade.sourceUrl || schedule.source.url}>{focusedParade.sourceUrl ? "Organizer details" : "City schedule"}</a>
+                  </>
+                ) : <>{shareSchedule.displayDateRange} <span className="text-purple-100">· Central time</span></>}
+                {" · "}<Link className="underline underline-offset-2" href="/faq">Visitor FAQ</Link>
+              </p>
             </div>
           </div>
           <CoverageLink />
@@ -371,7 +382,11 @@ export function ScheduleRouteViewer({
                                 {parade.time}
                               </div>
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <h4 className="min-w-0 break-words text-base font-black leading-tight text-white sm:text-xl">{parade.name}</h4>
+                                <h4 className="min-w-0 break-words text-base font-black leading-tight text-white sm:text-xl">
+                                  {parade.regional || parade.id === focusParadeId ? parade.name : (
+                                    <Link href={`/schedule/${parade.id}`} prefetch={false} className="hover:underline">{parade.name}</Link>
+                                  )}
+                                </h4>
                                 {paradeStatus ? <ParadeStatusPill status={paradeStatus} /> : null}
                               </div>
                               {parade.location && <p className="mt-1 text-sm font-bold text-parade-goldSoft">{parade.location}</p>}

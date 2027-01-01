@@ -17,7 +17,8 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl("/news"), changeFrequency: "daily", priority: 0.9 },
   { url: absoluteUrl("/balls"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/kingcakeoff"), changeFrequency: "weekly", priority: 0.8 },
-  { url: absoluteUrl("/"), lastModified: new Date(BOWL_CANCELLATION.startsAt), changeFrequency: "daily", priority: 1 },
+  { url: absoluteUrl("/faq"), changeFrequency: "weekly", priority: 0.9 },
+  { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
   { url: absoluteUrl("/countdown"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/links"), changeFrequency: "daily", priority: 0.95 },
   { url: absoluteUrl("/links/support"), changeFrequency: "weekly", priority: 0.82 },
@@ -53,7 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const paradeRoutes = paradeSchedule.days.flatMap((day) => day.parades.map((parade) => ({
     url: absoluteUrl(`/schedule/${parade.id}`),
-    lastModified: new Date(`${paradeSchedule.lastTranscribedAt}T12:00:00-05:00`),
     changeFrequency: "weekly" as const,
     priority: 0.7
   })));

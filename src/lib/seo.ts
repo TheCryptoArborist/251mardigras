@@ -83,6 +83,8 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    publisher: { "@id": absoluteUrl("/#organization") },
     name: SITE_NAME,
     alternateName: SITE_SHORT_NAME,
     url: SITE_URL,
@@ -94,6 +96,8 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": absoluteUrl("/#organization"),
+    alternateName: "MG251",
     name: SITE_NAME,
     url: SITE_URL,
     logo: absoluteUrl(SITE_LOGO_PATH),
