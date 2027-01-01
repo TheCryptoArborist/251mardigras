@@ -12,6 +12,8 @@ const FACEBOOK_SUPPORTER_URL =
   "https://www.facebook.com/mardigrasmobileal/support/?surface=page_top_cta_button&entrypoint_surface=page_top_cta_button";
 
 const footerLinks = [
+  { label: "Visitor guide", href: "/mobile-mardi-gras" },
+  { label: "About MG251", href: "/about" },
   { label: "News", href: "/news" },
   { label: "Schedule", href: "/schedule" },
   { label: "Events", href: "/events" },

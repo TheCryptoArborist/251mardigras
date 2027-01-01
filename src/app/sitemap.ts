@@ -3,6 +3,7 @@ import paradeSchedule2027 from "../../data/parade-schedule-2027.json";
 import type { ParadeSchedule } from "@/components/ScheduleRouteViewer";
 import { getApprovedCommunityEvents } from "@/lib/community-events";
 import { absoluteUrl } from "@/lib/seo";
+import { guidePaths } from "@/lib/visitor-guides";
 import { MLK_CONSTRUCTION } from "@/lib/mlk-construction-notice";
 import { BOWL_CANCELLATION } from "@/lib/homepage-cancellation-notice";
 import { ARCADE_GAMES } from "@/lib/arcade";
@@ -14,6 +15,7 @@ import { MOBILE_MYSTICS_BALL_COUNTDOWN } from "@/lib/mobile-mystics";
 const paradeSchedule = paradeSchedule2027 as ParadeSchedule;
 
 const staticRoutes: MetadataRoute.Sitemap = [
+  ...guidePaths.map(path => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const, priority: 0.85 })),
   { url: absoluteUrl("/news"), changeFrequency: "daily", priority: 0.9 },
   { url: absoluteUrl("/balls"), changeFrequency: "daily", priority: 0.85 },
   { url: absoluteUrl("/kingcakeoff"), changeFrequency: "weekly", priority: 0.8 },

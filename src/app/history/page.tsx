@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
 import { ArrowLeft, ExternalLink, Landmark } from "lucide-react";
 import { MOBILE_CARNIVAL_MUSEUM_URL } from "@/lib/seed-data";
+
+export const metadata = createPageMetadata({ title: "Mobile Mardi Gras history and traditions", path: "/history", description: "Trace Mobile Carnival from its French roots to mystic societies, Joe Cain Day, MAMGA royalty and MoonPie throws." });
 
 export default function HistoryPage() {
   return (
@@ -21,17 +24,25 @@ export default function HistoryPage() {
               Mobile Mardi Gras History
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-purple-100">
-              A brief introduction to the traditions behind Mobile&apos;s Carnival celebrations.
+              Why does Mobile mourn Joe Cain, throw MoonPies and end Carnival with a chase around a broken column?
             </p>
           </header>
 
-          <div className="max-w-3xl space-y-5 py-6 text-base leading-8 text-purple-100 sm:py-8 sm:text-lg sm:leading-8">
-            <p>
-              Mobile is widely known as the birthplace of American Mardi Gras. The city&apos;s Carnival story is often traced to its early French colonial roots and the well-known 1703 tradition, but like much of Carnival, the story includes both history and myth.
-            </p>
-            <p>
-              The organized mystic society culture, balls, symbolism, and traditions that shaped modern Mobile Mardi Gras developed most clearly in the 1830s and 1840s. Today, Mobile Mardi Gras continues through parades, balls, mystic societies, music, costumes, throws, and community celebrations.
-            </p>
+          <div className="max-w-3xl space-y-5 py-6 text-base leading-8 text-purple-100 sm:py-8 sm:text-lg [&_a]:text-parade-goldBright [&_a]:underline [&_h2]:text-2xl [&_h2]:font-black [&_h2]:text-white">
+            <h2>Why is Mobile called the birthplace of American Mardi Gras?</h2>
+            <p>Mobile traces its celebration to French settlers in 1703, long before the elaborate floats visitors see today. The <a href="https://mobilecarnivalmuseum.com/mardi-gras-information/">Mobile Carnival Museum</a> tells the story of those early observances. The organized parades took shape more than a century later.</p>
+            <h2>What is a mystic society?</h2>
+            <p>A mystic society is a social organization that may stage a parade, a masked ball or both. One of Mobile’s earliest groups, the <a href="https://mobilecarnivalmuseum.com/mystic-series/">Cowbellion de Rakin Society</a>, began on New Year’s Eve in 1830. The custom of parading eventually moved into Carnival season.</p>
+            <p>At Government and Royal streets, a <a href="https://www.hmdb.org/m.asp?m=100842">historical marker</a> recalls the first Order of Myths parade. On February 25, 1868, four wagons depicting scenes from Thomas Moore’s <em>Lalla Rookh</em> set out with costumed riders on horseback.</p>
+            <h2>Who was Joe Cain?</h2>
+            <p><a href="https://encyclopediaofalabama.org/article/joe-cain/">Joe Cain</a> helped revive street celebrations after the Civil War. A century later, writer Julian Rayford helped bring Cain’s remains back to Mobile for reburial in Church Street Graveyard in 1966.</p>
+            <p>On the Sunday before Fat Tuesday, the Merry Widows in their black veils turn mourning into Carnival theater. The People’s Parade gives ordinary Mobilians a place in the procession. See the <Link href="/mobile-mardi-gras/joe-cain-day">Joe Cain Day guide</Link>.</p>
+            <h2>Who are King Elexis I and his queen?</h2>
+            <p>The <a href="https://www.mamga.org/history.html">Mobile Area Mardi Gras Association</a> incorporated in 1938. Its royal court, coronation and Mammoth Parade carry on Black Carnival traditions in Mobile. King Elexis I is a title passed from one year’s monarch to the next.</p>
+            <h2>Why do riders throw MoonPies?</h2>
+            <p>A wrapped marshmallow sandwich is soft enough to catch and substantial enough to toss from a float. Stories about who threw the first one differ. <a href="https://www.uapress.ua.edu/blog/moon-pies-mardi-gras-in-mobile/">Food historian Emily Blejwas</a> traces the popular throw back to the 1960s.</p>
+            <h2>How does Carnival end?</h2>
+            <p>On <Link href="/mobile-mardi-gras/fat-tuesday">Fat Tuesday</Link> evening the Order of Myths rolls through downtown. Look for Folly chasing Death around a broken column, a signature scene of <a href="https://encyclopediaofalabama.org/article/mobiles-mardi-gras/">Mobile’s Mardi Gras</a>. For a place to watch, start with the <Link href="/mobile-mardi-gras">visitor guide</Link>.</p>
           </div>
 
           <section aria-labelledby="museum-heading" className="border-t border-parade-gold/25 pt-6 sm:pt-8">

@@ -114,6 +114,7 @@ export default async function HomePage() {
             <p className="mt-3 max-w-xl text-sm font-semibold leading-6 text-purple-100 sm:text-base">
               {seasonAnswer}{" "}
               <Link href="/faq" className="font-bold text-parade-goldSoft underline underline-offset-4">Mobile Mardi Gras FAQ</Link>
+              {" · "}<Link href="/mobile-mardi-gras" className="font-bold text-parade-goldSoft underline underline-offset-4">Visitor guide</Link>
             </p>
             <HomepageParadeCountdown events={paradeEvents} initialNow={now.getTime()} mardiGrasDay={paradeSchedule2027.mardiGrasDay} />
             <nav aria-label="Start planning" className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -277,14 +278,14 @@ function HomepageHistoryCallout() {
           </div>
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-parade-purple">History & Culture</p>
-            <h2 className="mt-1 text-2xl font-black text-parade-purpleDark">Brief History of Mobile Mardi Gras</h2>
+            <h2 className="mt-1 text-2xl font-black text-parade-purpleDark">History of Mobile Mardi Gras</h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-parade-muted">
               Mobile is widely known as the birthplace of American Mardi Gras. Its Carnival story includes French colonial roots, the well-known 1703 tradition, and the mystic society culture that helped shape modern Mobile Mardi Gras in the 1830s and 1840s.
             </p>
           </div>
         </div>
         <Link href="/history" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-parade-purple px-5 py-3 text-sm font-black text-white shadow-civic transition hover:-translate-y-0.5 hover:bg-parade-purpleDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parade-purple lg:shrink-0">
-          Read brief history <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Explore the history <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </section>
